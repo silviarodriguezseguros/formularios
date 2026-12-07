@@ -2494,6 +2494,10 @@ Asegurado Adicional: Frutícola AgriChile S.A., RUT.: 96.618.010-2</p>
     scripts[src] = scripts[src] || new Promise((ok, mal) => {
       const s = document.createElement("script");
       s.src = src;
+      /* La huella de la pieza: si no calza, el navegador no la carga. */
+      s.integrity = ({"https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js":"sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js":"sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css":"sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJnUKESxces60Mpoj+2okopSAcSUIUOseddDm0cxnGQzxIR7vJgsLZbdLE3w==","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js":"sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg=="})[src] || "";
+      if (!s.integrity) { mal(new Error("Pieza sin huella: " + src)); return; }
+      s.crossOrigin = "anonymous";
       s.onload = ok;
       s.onerror = () => { delete scripts[src]; s.remove(); mal(new Error("No cargó " + src)); };
       document.head.appendChild(s);
