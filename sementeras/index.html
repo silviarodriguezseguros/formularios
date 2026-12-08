@@ -1181,6 +1181,29 @@
      arriba aunque el texto sea largo); ese foco no necesita marco. */
   .dlg h2:focus { outline: none; }
   .sin-dialogo dialog { max-height: calc(100% - 32px); overflow: auto; }
+
+  /* ---------- Traer la latitud y la longitud del SII ----------
+     Va dentro de la ventana del «?». Una caja gris con la comuna, las dos
+     partes del rol y el botón; debajo, plegados, los pasos para hacerlo a
+     mano, que se abren solos si la búsqueda no resulta. */
+  .sii-buscar {
+    display: grid; gap: 10px; margin: 0 0 6px; padding: 12px;
+    border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo);
+  }
+  .sii-buscar[hidden] { display: none; }
+  .dlg .sii-buscar p { margin: 0; color: var(--texto); }
+  .sii-rol { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  .dlg .sii-buscar .sii-estado { font-weight: 500; }
+  .dlg .sii-buscar .sii-estado.bien { color: var(--ok); }
+  .dlg .sii-buscar .sii-estado.mal { color: var(--alerta); }
+  .sii-estado[hidden] { display: none; }
+  .sii-a-mano summary {
+    font-size: 0.9062rem; font-weight: 600; cursor: pointer; color: var(--texto);
+    min-height: 2.75rem; line-height: 2.75rem;
+  }
+  .sii-a-mano ol { margin-top: 2px; }
+  .sii-fuente { grid-column: 1 / -1; margin: 0; font-size: 0.8125rem; color: var(--texto-2); }
+  .sii-fuente[hidden] { display: none; }
   .dlg .acciones { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
   .dlg .elegir { display: grid; gap: 8px; margin-top: 4px; }
   .dlg .opcion {
@@ -1490,10 +1513,13 @@
       <!-- HDI pide la latitud y la longitud copiadas del mapa del SII (su
            instructivo, paso 6). El «?» abre una ventana (más abajo, el
            <dialog id="ayuda-coords">) con la explicación de cómo sacarlas.
-           Los pasos se comprobaron el 7 de diciembre de 2026 contra la página
-           del SII: el botón se llama «Buscar Rol», el rol se escribe en
-           «Manzana» y «Predio», y la marca del predio muestra el rol y,
-           debajo, la latitud y después la longitud. -->
+           Los pasos salen de las capturas que Carlos sacó en su teléfono el
+           7 de diciembre de 2026 (carpeta «TUTORIAL SII»): en el teléfono el
+           botón de buscar por rol es una lupa, sin texto; el rol se escribe
+           en «Manzana» y «Predio»; después de «Buscar» sale una ficha con el
+           avalúo que TAPA el mapa, y hay que tocar «Ocultar» para ver el
+           globo con el rol y, debajo, la latitud y después la longitud. Ese
+           «Ocultar» es el paso que nadie adivina. -->
       <label class="celda"><span>Latitud <span class="pista">— cópiala del SII</span>
           <button type="button" class="ayuda-btn" data-ayuda="ayuda-coords" aria-haspopup="dialog"
                   aria-label="De dónde se sacan la latitud y la longitud">?</button></span>
@@ -1502,6 +1528,9 @@
           <button type="button" class="ayuda-btn" data-ayuda="ayuda-coords" aria-haspopup="dialog"
                   aria-label="De dónde se sacan la latitud y la longitud">?</button></span>
         <input type="text" id="pre_lon" inputmode="text" placeholder="-73,041567"></label>
+      <!-- Aparece cuando los números se trajeron con «Traer del SII». El aviso
+           del mapa del SII pide citar la fuente con estas palabras. -->
+      <p class="sii-fuente" id="sii-fuente" hidden></p>
     </div>
   </section>
 
@@ -1846,19 +1875,39 @@
   </div>
 </dialog>
 
-<!-- Ventana del signo «?» de la latitud y la longitud. -->
+<!-- Ventana del signo «?» de la latitud y la longitud.
+     Así como está escrita es la versión sin servicio: sólo los pasos a mano.
+     Si hay servicio (SERVICIO_SII), prepararSII() muestra además la caja para
+     traer los números con el rol y deja los pasos plegados. -->
 <dialog id="ayuda-coords" aria-labelledby="ayuda-coords-tit">
   <div class="dlg">
     <h2 id="ayuda-coords-tit" tabindex="-1">De dónde se sacan la latitud y la longitud</h2>
-    <p>Del mapa del Servicio de Impuestos Internos (SII), buscando el predio por su rol. Los dos datos son obligatorios.</p>
-    <ol>
-      <li>Abre el <a href="https://www4.sii.cl/mapasui/internet/#/contenido/index.html" target="_blank" rel="noopener">mapa del SII</a> y toca «Aceptar» en el aviso.</li>
-      <li>Toca «Buscar Rol». Pon la comuna y escribe el rol en dos partes: lo que va antes del guion en «Manzana» y lo que va después en «Predio». Toca «Buscar».</li>
-      <li>Sobre el predio aparece un recuadro con el rol y, debajo, dos números. El primero es la latitud y el segundo la longitud.</li>
-      <li>Cópialos en el formulario en ese mismo orden y con el signo menos. Por ejemplo: -39,727664 y -73,041567.</li>
-    </ol>
+    <p id="sii-intro">Del mapa del Servicio de Impuestos Internos (SII), buscando el predio por su rol. Los dos datos son obligatorios.</p>
+    <div class="sii-buscar" id="sii-buscar" hidden>
+      <p id="sii-comuna"></p>
+      <p>El rol son dos números separados por un guion, como 123-45.</p>
+      <div class="sii-rol">
+        <label class="celda"><span>Manzana <span class="pista">— el 123</span></span>
+          <input type="text" id="sii_manzana" inputmode="numeric" maxlength="13" autocomplete="off"></label>
+        <label class="celda"><span>Predio <span class="pista">— el 45</span></span>
+          <input type="text" id="sii_predio" inputmode="numeric" maxlength="5" autocomplete="off"></label>
+      </div>
+      <button type="button" class="btn principal" id="sii-traer">Traer del SII</button>
+      <p class="sii-estado" id="sii-estado" role="status" aria-live="polite" hidden></p>
+    </div>
+    <details class="sii-a-mano" id="sii-a-mano" open>
+      <summary>Cómo sacarlas a mano en el mapa del SII</summary>
+      <ol>
+        <li>Abre el <a href="https://www4.sii.cl/mapasui/internet/#/contenido/index.html" target="_blank" rel="noopener">mapa del SII</a>. Si sale un aviso, toca «Aceptar».</li>
+        <li>Toca la lupa, que es el último dibujo de arriba a la derecha.</li>
+        <li>Pon la comuna y escribe el rol en dos partes: lo que va antes del guion en «Manzana» y lo que va después en «Predio». Toca «Buscar».</li>
+        <li>Sale una ficha con el avalúo del predio. Ahí no están los números: <b>toca «Ocultar»</b> para que se vea el mapa.</li>
+        <li>En el mapa queda un globo con el rol y, debajo, dos números. El primero es la latitud y el segundo la longitud.</li>
+        <li>Cópialos en el formulario en ese mismo orden y con el signo menos. Por ejemplo: -39,727664 y -73,041567.</li>
+      </ol>
+    </details>
     <div class="acciones">
-      <button type="button" class="btn principal" data-cerrar>Entendido</button>
+      <button type="button" class="btn principal" id="sii-cerrar" data-cerrar>Entendido</button>
     </div>
   </div>
 </dialog>
@@ -4462,6 +4511,11 @@
      de enviarse. Ver sementeras/PUBLICAR.md. */
   const SERVICIO_ENVIO = "https://script.google.com/macros/s/AKfycby1ks4681zB_RuBTV-PT6lIUjsYl08YArZoRCk2ARaO7WHMW94v2MWwYUBY0WqlSPUFIw/exec";
   const CLAVE_PAGINA = "sm2026-Kp7Qv3xRtY9hLzN4";
+  /* Servicio aparte que trae la latitud y la longitud del SII a partir del
+     rol (scripts/servicio-coordenadas-sii). Con la dirección vacía la ventana
+     del «?» muestra sólo los pasos para sacarlas a mano. */
+  const SERVICIO_SII = "https://script.google.com/macros/s/AKfycbwsu0-b9dYfU2RZJC8i7eEcO4yPO448yv81JKXWTi95Gcj0AAOTE9MxKZM0rtpfX47uaQ/exec";
+  const CLAVE_SII = "sii2026-WiaGS9ZHqHl0iB37";
 
   /* La cinta de "versión de prueba" sólo tiene sentido mientras el servicio no
      esté conectado. Con la dirección puesta, decir que no se envía nada es
@@ -4592,13 +4646,13 @@
     return postear(datos, 60000 + 30000 * (armadas.length - 1));
   }
 
-  async function postear(datos, espera) {
+  async function postear(datos, espera, destino) {
     const control = new AbortController();
     const reloj = setTimeout(() => control.abort(), espera);
     try {
       // text/plain: así el navegador no hace la consulta previa que el
       // servicio de Google no acepta.
-      const r = await fetch(SERVICIO_ENVIO, {
+      const r = await fetch(destino || SERVICIO_ENVIO, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(datos),
@@ -5523,6 +5577,7 @@
     e.preventDefault();
     const v = document.getElementById(b.dataset.ayuda);
     if (!v || v.open) return;
+    if (v.id === "ayuda-coords") prepararSII();
     v.showModal();
     v.scrollTop = 0;
     const tit = v.querySelector("h2");
@@ -5537,6 +5592,161 @@
     // (enviar, empezar de nuevo) no se cierran por un toque perdido.
     v.addEventListener("click", (e) => { if (e.target === v) v.close(); });
   });
+
+  /* ================= LATITUD Y LONGITUD DESDE EL SII =================
+     Idea de Carlos (7-12-2026): quien no sabe los números los pide acá mismo,
+     en la ventana del «?», con la comuna y el rol. El formulario le pregunta
+     a un servicio aparte (SERVICIO_SII), que le pregunta al mapa del SII y
+     devuelve sólo la latitud y la longitud. Al llegar, se escriben solas en
+     los dos campos. Si no llegan —el SII no contesta, cambió, o el servicio
+     está en pausa— se abren los pasos para sacarlas a mano en el SII.
+
+     `traidasSII` recuerda lo que se trajo, para mostrar bajo los campos de
+     dónde salió (el aviso del SII pide citar la fuente). Si la persona cambia
+     cualquiera de los dos números a mano, la nota se va: ya no son los del SII. */
+  /* Con `var` y no con `let`: guardar() lee `traidasSII` y puede correr antes
+     de que la página llegue a esta línea. Con `let` eso sería un error, que
+     guardar() se traga, y el borrador no se guardaría. */
+  var traidasSII = null, buscandoSII = false;
+
+  function pintarFuenteSII() {
+    const nota = $("#sii-fuente");
+    const vale = !!traidasSII && $("#pre_lat").value.trim() === traidasSII.lat
+      && $("#pre_lon").value.trim() === traidasSII.lon;
+    if (!vale) traidasSII = null;
+    nota.hidden = !vale;
+    nota.textContent = vale
+      ? `Traídas del SII para el rol ${traidasSII.rol} de ${traidasSII.comuna}. Fuente: www.sii.cl, Cartografía Digital SII Mapas.`
+      : "";
+  }
+  ["pre_lat", "pre_lon"].forEach((id) => $("#" + id).addEventListener("input", pintarFuenteSII));
+
+  function estadoSII(texto, clase) {
+    const e = $("#sii-estado");
+    e.textContent = texto || "";
+    e.hidden = !texto;
+    e.className = "sii-estado" + (clase ? " " + clase : "");
+  }
+
+  // Deja la ventana lista cada vez que se abre.
+  function prepararSII() {
+    const con = !!SERVICIO_SII;
+    $("#sii-buscar").hidden = !con;
+    $("#sii-a-mano").open = !con;
+    $("#ayuda-coords-tit").textContent = con
+      ? "¿No sabes la latitud y la longitud?"
+      : "De dónde se sacan la latitud y la longitud";
+    $("#sii-intro").textContent = con
+      ? "Las puedes traer acá mismo del mapa del Servicio de Impuestos Internos (SII), con el rol del predio. Los dos datos son obligatorios."
+      : "Del mapa del Servicio de Impuestos Internos (SII), buscando el predio por su rol. Los dos datos son obligatorios.";
+    const traer = $("#sii-traer"), cerrar = $("#sii-cerrar");
+    traer.classList.add("principal");
+    cerrar.classList.toggle("principal", !con);
+    cerrar.textContent = con ? "Cerrar" : "Entendido";
+    if (!con) return;
+
+    const com = comunaCanonica(), linea = $("#sii-comuna");
+    linea.textContent = "";
+    if (com) {
+      const b = document.createElement("b");
+      b.textContent = MAYUS(com);
+      linea.append("Comuna: ", b);
+    } else {
+      linea.textContent = "Primero elige la región y la comuna del predio, que están más arriba en este paso.";
+    }
+    traer.disabled = !com || buscandoSII;
+    // El rol ya escrito en el paso manda: se reparte en sus dos partes.
+    const rol = /^\s*0*(\d{1,5})\s*-\s*0*(\d{1,5})\s*$/.exec(V("pre_rol"));
+    if (rol) { $("#sii_manzana").value = rol[1]; $("#sii_predio").value = rol[2]; }
+    quitarMalo($("#sii_manzana")); quitarMalo($("#sii_predio"));
+    if (!buscandoSII) estadoSII("");
+  }
+
+  async function traerDelSII() {
+    if (buscandoSII || !SERVICIO_SII) return;
+    const m = $("#sii_manzana"), p = $("#sii_predio");
+    const com = comunaCanonica();
+    const numero = (e) => (/^\d{1,5}$/.test(e.value.trim()) ? parseInt(e.value.trim(), 10) : 0);
+    quitarMalo(m); quitarMalo(p);
+    estadoSII("");
+    const queFalta = (e) => (e.value.trim() ? "Sólo números, sin letras" : "Falta este número");
+    if (!numero(m)) ponerMalo(m, queFalta(m));
+    if (!numero(p)) ponerMalo(p, queFalta(p));
+    if (!com || !numero(m) || !numero(p)) return;
+    const manzana = String(numero(m)), predio = String(numero(p));
+
+    const traer = $("#sii-traer"), cerrar = $("#sii-cerrar");
+    buscandoSII = true;
+    traer.disabled = true;
+    traer.textContent = "Buscando en el SII…";
+    estadoSII("");
+    let r = null;
+    try {
+      r = await postear({ clave: CLAVE_SII, comuna: com, manzana, predio, sitio: "" }, 25000, SERVICIO_SII);
+    } catch { r = null; }
+    buscandoSII = false;
+    traer.disabled = false;
+    traer.textContent = "Traer del SII";
+
+    // Sólo se acepta lo que tiene forma de latitud y longitud de Chile.
+    const forma = /^-\d{1,2}\.\d{1,8}$/;
+    if (r && r.ok && forma.test(String(r.latitud)) && forma.test(String(r.longitud))) {
+      const la = $("#pre_lat"), lo = $("#pre_lon");
+      const lat = String(r.latitud).replace(".", ","), lon = String(r.longitud).replace(".", ",");
+      traidasSII = { lat, lon, rol: `${manzana}-${predio}`, comuna: MAYUS(com) };
+      la.value = lat; lo.value = lon;
+      const rolCampo = $("#pre_rol");
+      const cambiados = [la, lo];
+      if (!rolCampo.value.trim()) { rolCampo.value = `${manzana}-${predio}`; cambiados.push(rolCampo); }
+      cambiados.forEach((e) => {
+        quitarMalo(e);
+        e.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      pintarFuenteSII();
+      guardar();
+      estadoSII(`Listo: latitud ${lat} y longitud ${lon}. Ya quedaron escritas en el formulario.`, "bien");
+      // Lo que sigue es cerrar: el botón principal pasa a ser ése.
+      traer.classList.remove("principal");
+      cerrar.classList.add("principal");
+      cerrar.textContent = "Listo";
+      return;
+    }
+    if (r && r.motivo === "no-encontrado") {
+      estadoSII(`El SII no tiene el rol ${manzana}-${predio} en ${MAYUS(com)}. Revisa los dos números y la comuna.`, "mal");
+      return;
+    }
+    // No llegó: quedan los pasos para hacerlo a mano en el mapa del SII.
+    estadoSII("No se pudieron traer en este momento. Las puedes sacar a mano en el mapa del SII, con los pasos de más abajo.", "mal");
+    const pasos = $("#sii-a-mano");
+    pasos.open = true;
+    try { pasos.scrollIntoView({ block: "nearest" }); } catch {}
+  }
+  $("#sii-traer").addEventListener("click", traerDelSII);
+  /* La manzana y el predio son sólo números. Las letras no entran: se sacan
+     al escribirlas y el campo lo dice (Carlos, 7-12-2026: «si alguien pone
+     letras dile que son sólo números»). Y si alguien pega el rol entero en
+     el primer campo («00105-00097»), se reparte en los dos. */
+  ["sii_manzana", "sii_predio"].forEach((id) => $("#" + id).addEventListener("input", (ev) => {
+    const e = ev.target;
+    const rol = /^\s*0*(\d{1,5})\s*-\s*0*(\d{1,5})\s*$/.exec(e.value);
+    if (rol) {
+      $("#sii_manzana").value = rol[1]; $("#sii_predio").value = rol[2];
+      quitarMalo($("#sii_manzana")); quitarMalo($("#sii_predio"));
+      return;
+    }
+    /* Quien escribe el rol de corrido («105-») sigue en el otro campo. */
+    if (e.id === "sii_manzana" && /^\s*\d+\s*-\s*$/.test(e.value)) {
+      e.value = e.value.replace(/\D/g, ""); quitarMalo(e);
+      $("#sii_predio").focus();
+      return;
+    }
+    const limpio = e.value.replace(/\D/g, "");
+    if (limpio !== e.value) { e.value = limpio; ponerMalo(e, "Sólo números, sin letras"); }
+    else quitarMalo(e);
+  }));
+  ["sii_manzana", "sii_predio"].forEach((id) => $("#" + id).addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); traerDelSII(); }
+  }));
 
   /* ================= TODO EN MAYÚSCULAS =================
      Lo que la persona escribe a mano queda en mayúsculas en el campo mismo,
@@ -5580,6 +5790,9 @@
         if (!e.id || e.type === "file" || e.type === "search") return;
         d.campos[e.id] = e.type === "checkbox" ? e.checked : e.value;
       });
+      // Si la latitud y la longitud se trajeron del SII (para la nota de la fuente).
+      pintarFuenteSII();
+      if (traidasSII) d.coordsSII = traidasSII;
       $$(".potrero").forEach((p) => d.potreros.push({
         nombre: p.querySelector(".p-nombre").value,
         cultivo: p.querySelector(".p-cultivo").value,
@@ -5665,6 +5878,10 @@
        que rellenaba el mapa (`coordsDelMapa`). No son las del SII: se borran
        para que la persona escriba las que corresponden. */
     if (d.coordsDelMapa) { $("#pre_lat").value = ""; $("#pre_lon").value = ""; }
+    const s = d.coordsSII;
+    traidasSII = s && typeof s.lat === "string" && typeof s.lon === "string"
+      ? { lat: s.lat, lon: s.lon, rol: String(s.rol || ""), comuna: String(s.comuna || "") } : null;
+    pintarFuenteSII();
     llenarComunas((d.campos || {}).pre_region, (d.campos || {}).pre_comuna);
     /* El modo guardado no se restaura: ya no es un ajuste que la persona
        dejó puesto, sino la forma que eligió para el potrero anterior. Cada
