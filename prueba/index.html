@@ -1631,25 +1631,24 @@ body > .hoja #zona-mapa:not(.completa) #mapa { cursor: pointer; }
 .mx-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mx-nom small { display: block; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; font-size: 0.9375rem; font-weight: 400; color: #4b5675; }
 .mx-est { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: #e6eeff; color: #2442b4; font-size: 1rem; }
-.mx-fila.hecho .mx-est { padding: 0; background: none; color: #4b5675; }
-.mx-est svg { width: 20px; height: 20px; fill: none; stroke: #2442b4; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mx-fila.hecho .mx-est { padding-right: 0; background: none; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.mx-num { position: relative; }
+.mx-num svg { position: absolute; right: -5px; bottom: -4px; width: 18px; height: 18px; padding: 2px; border-radius: 50%; background: #2442b4; box-shadow: 0 0 0 2px #fff; fill: none; stroke: #fff; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.mx-grupo { margin: 18px 0 2px; padding: 0; border: 0; background: none; color: #131a3a; font: 600 1.1875rem/1.2 Geist, sans-serif; letter-spacing: -0.03em; text-transform: none; }
+.mx-grupo ~ .mx-grupo { margin-top: 28px; }
 body > .hoja .btn.mx-otro { width: 100%; margin-top: 16px; border-color: transparent; background: #e6eeff; }
 .mx-via { margin-top: 8px; text-align: center; }
 .mx-via button { min-height: 46px; padding: 0 10px; border: 0; background: none; color: #4b5675; font: 400 1rem/1.2 Geist, sans-serif; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
 .mx-via button[aria-pressed="true"] { display: none; }
 
 #zona-mapa.completa { background: #2442b4; }
-.mx-cab { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: 6px var(--orilla) 0; padding-top: calc(6px + env(safe-area-inset-top, 0px)); color: #fff; }
+.mx-cab { padding-bottom: 6px; flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: 6px var(--orilla); padding-top: calc(6px + env(safe-area-inset-top, 0px)); color: #fff; }
 #btn-salir { display: grid; place-items: center; width: 44px; height: 46px; margin-left: -14px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
 #btn-salir::before { content: ""; width: 12px; height: 12px; border-left: 2.5px solid; border-bottom: 2.5px solid; border-radius: 2px; rotate: 45deg; translate: 3px 0; }
 #mx-tit { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 46px; margin: 0; padding: 0; border: 0; background: none; color: #fff; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.03em; text-transform: none; outline: none; }
 #mx-tit i { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
 #mx-tit span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #mx-cuenta { padding-left: 14px; font-size: 1rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
-#mx-avance { grid-column: 1 / -1; display: flex; gap: 5px; align-items: center; height: 16px; }
-#mx-avance i { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.28); transition: background .2s; }
-#mx-avance i.hecho { background: #ffcc55; }
-#mx-avance i.ahora { background: #fff; }
 #zona-mapa.completa .marco-mapa { border-radius: 26px 26px 0 0; overflow: hidden; background: #dfe3e8; }
 body > .hoja #zona-mapa.completa #mapa { height: auto; border-radius: 0; font-family: inherit; }
 #zona-mapa.completa .leaflet-bottom.leaflet-right { top: auto; bottom: 0; }
@@ -1695,9 +1694,17 @@ body > .hoja .mx-busca input { flex: 1; min-width: 0; min-height: 48px; padding:
 
 #mapa path.tirador:not(.mx-halo) { pointer-events: none; }
 .mx-pie { flex: none; padding: 10px 0 calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; }
-.mx-pie > div { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; padding: 0 var(--orilla); }
-.mx-pie button { min-height: 54px; padding: 0 8px; border: 0; border-radius: 999px; font: 600 1.125rem/1.15 Geist, sans-serif; letter-spacing: -0.015em; cursor: pointer; transition: transform .16s ease-out, background .16s, color .16s; }
-.mx-pie button:active { transform: scale(.97); }
+.mx-circulos { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 5px var(--orilla) 13px; }
+.mx-circulos::-webkit-scrollbar { display: none; }
+.mx-circulos[hidden] { display: none; }
+.mx-circulos button { position: relative; flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 3px solid var(--c); border-radius: 50%; background: #fff; color: #131a3a; font: 600 1.0625rem/1 Geist, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; }
+.mx-circulos button:first-child { margin-left: auto; }
+.mx-circulos button:last-child { margin-right: auto; }
+.mx-circulos .hecho { background: var(--c); }
+.mx-circulos .aqui { outline: 3px solid #2442b4; outline-offset: 2px; }
+.mx-botones { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; padding: 0 var(--orilla); }
+.mx-botones button { min-height: 54px; padding: 0 8px; border: 0; border-radius: 999px; font: 600 1.125rem/1.15 Geist, sans-serif; letter-spacing: -0.015em; cursor: pointer; transition: transform .16s ease-out, background .16s, color .16s; }
+.mx-botones button:active { transform: scale(.97); }
 .mx-no { background: #e6eeff; color: #2442b4; font-size: 1.0625rem !important; font-weight: 500 !important; white-space: nowrap; }
 .mx-si { background: #2442b4; color: #fff; }
 .mx-si[aria-disabled="true"] { background: #e9ecf4; color: #6b7392; }
@@ -1729,10 +1736,10 @@ body > .hoja .mx-busca input { flex: 1; min-width: 0; min-height: 48px; padding:
 body > .hoja #zona-mapa .ficha-pie .btn { min-height: 54px; border: 0; font-size: 1.0625rem; background: #e6eeff; color: #2442b4; }
 body > .hoja #zona-mapa .ficha-pie .btn.principal { background: #2442b4; color: #fff; font-size: 1.125rem; font-weight: 600; opacity: 1; }
 body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4; color: #6b7392; }
-@media (max-width: 359px) { .mx-pie > div { grid-template-columns: 1fr 1fr; } .mx-no { font-size: 1rem !important; } }
+@media (max-width: 359px) { .mx-botones { grid-template-columns: 1fr 1fr; } .mx-no { font-size: 1rem !important; } }
 @media (min-width: 900px) {
   body > .hoja #mapa { height: 320px; }
-  .mx-cab, .mx-pie > div { width: 100%; max-width: 720px; margin-inline: auto; }
+  .mx-cab, .mx-botones { width: 100%; max-width: 720px; margin-inline: auto; }
   .mx-cab { padding-bottom: 8px; }
   #mx-tit { font-size: 1.375rem; }
   .mx-guia { left: 20px; top: 20px; }
@@ -2016,7 +2023,6 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
         <button type="button" id="btn-salir" aria-label="Volver al formulario"></button>
         <h2 id="mx-tit" tabindex="-1"></h2>
         <span id="mx-cuenta"></span>
-        <div id="mx-avance" aria-hidden="true"></div>
       </div>
       <div class="marco-mapa">
         <div id="mapa"></div>
@@ -2067,7 +2073,7 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
         </div>
         
       </div>
-      <div class="mx-pie solo-grande"><div><button type="button" class="mx-no" id="mx-no"></button><button type="button" class="mx-si" id="mx-si"></button></div></div>
+      <div class="mx-pie solo-grande"><div class="mx-circulos" id="mx-circulos" role="group" aria-label="Tus potreros"></div><div class="mx-botones"><button type="button" class="mx-no" id="mx-no"></button><button type="button" class="mx-si" id="mx-si"></button></div></div>
     </div>
     <div class="mx-lista" id="siembras"></div>
     <button type="button" class="btn mx-otro" id="mx-otro">+ Agregar otro potrero</button>
@@ -4576,6 +4582,7 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
      formulario. Estas funciones reemplazan a las de arriba que llevan el mismo nombre. */
   let fase = "marcar";            // marcar · corregir · revisar
   let recien = "";                // el potrero que se acaba de terminar
+  let soloCorregir = false;
   const saltados = new Set();
   const comoSeLlamaPotrero = (i) => nombrePropio(i) || `Potrero ${i + 1}`;
   const indices = () => $$(".potrero").map((_, i) => i);
@@ -4590,7 +4597,9 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
   function rotular() {
     if (!mapa) return;
     siembras.forEach((s) => {
-      const t = esc(comoSeLlamaPotrero(s.potrero));
+      /* Si la figura se ve chica cabe sólo su número, el mismo del circulito. */
+      const c = s.capa.getBounds(), ancho = mapa.latLngToContainerPoint(c.getNorthEast()).x - mapa.latLngToContainerPoint(c.getSouthWest()).x;
+      const t = `<b>${s.potrero + 1}</b>` + (ancho > 80 && nombrePropio(s.potrero) ? ` ${esc(nombrePropio(s.potrero))}` : "");
       if (!s.capa.getTooltip()) s.capa.bindTooltip(t, { permanent: true, direction: "center", className: "mx-rotulo" });
       if (s.capa.mxTexto !== t) { s.capa.mxTexto = t; s.capa.setTooltipContent(t); }
       const tt = s.capa.getTooltip();
@@ -4612,10 +4621,7 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
     poner("#mx-tit", conFicha ? "Nuevo potrero" : enUno
       ? `<i style="background:${colorDe(turno)}"></i><span>${esc(comoSeLlamaPotrero(turno))}</span>` : "Revisa tus potreros");
     poner("#mx-cuenta", enUno ? `${turno + 1} de ${n}` : "");
-    poner("#mx-avance", indices().map((i) => {
-      const hecho = marcado(i) && !(fase === "marcar" && i === turno);
-      return `<i class="${hecho ? "hecho" : enUno && i === turno ? "ahora" : ""}"></i>`;
-    }).join(""));
+    pintarCirculos();
 
     let txt, si = "Listo", no, lista = true;
     const faltan = porMarcar();
@@ -4704,7 +4710,7 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
   function verTodos() {
     if (!siembras.length) { const p = puntoEscrito(); if (p) mapa.setView(p, 16); return; }
     /* Si faltan potreros se deja aire alrededor: el que sigue suele estar al lado. */
-    mapa.fitBounds(L.latLngBounds(siembras.flatMap((x) => x.vertices)).pad(porMarcar().length ? .6 : 0),
+    mapa.fitBounds(L.latLngBounds(siembras.flatMap((x) => x.vertices)).pad(!porMarcar().length ? 0 : siembras.length < 3 ? .6 : .15),
       { paddingTopLeft: [14, 92], paddingBottomRight: [14, 30], maxZoom: ZOOM_TOPE });
   }
 
@@ -4730,7 +4736,11 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
 
   function apretarSi() {
     if (fase === "revisar") { salir(); return; }
-    if (fase === "corregir") { const i = turno; quitarTiradores(); seguir(i + 1); return; }
+    if (fase === "corregir") {
+      const i = turno;
+      if (soloCorregir) { salir(); return; }      // vino de la lista a corregir uno: vuelve a la lista
+      quitarTiradores(); seguir(i + 1); return;
+    }
     if (puntos.length < 3) {
       const g = $("#mx-guia"); g.classList.remove("llama"); void g.offsetWidth; g.classList.add("llama");
       return;
@@ -4767,25 +4777,53 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
     seguir(turno + 1);
   }
 
-  /* En la hoja: todos los potreros, marcados o no. Tocar uno lo abre en el mapa. */
-  function pintarSiembras() {
-    rotular();
-    const cont = $("#siembras");
-    if (!cont) return;
+  /* Todos los potreros: primero los que faltan, después los marcados. La misma lista
+     sale en la hoja y dentro del mapa. */
+  function pintarLista(cont, alTocar) {
     cont.innerHTML = "";
-    $$(".potrero").forEach((p, i) => {
-      const b = document.createElement("button");
+    const faltan = porMarcar(), hechos = indices().filter(marcado);
+    const titulo = (t, n) => {
+      if (!faltan.length || !hechos.length) return;
+      const h = document.createElement("h3");
+      h.className = "mx-grupo"; h.textContent = `${t} (${n})`;
+      cont.appendChild(h);
+    };
+    const fila = (i) => {
+      const p = $$(".potrero")[i], hecho = marcado(i), b = document.createElement("button");
       b.type = "button";
-      const hecho = marcado(i);
       b.className = "mx-fila" + (hecho ? " hecho" : "");
       const v = (c) => p.querySelector(c).value.trim();
       const bajo = [v(".p-cultivo"), v(".p-has") && `${v(".p-has")} ha`].filter(Boolean).join(", ");
-      b.innerHTML = `<span class="mx-num" style="--c:${colorDe(i)}">${i + 1}</span>`
+      b.innerHTML = `<span class="mx-num" style="--c:${colorDe(i)}">${i + 1}${hecho ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ""}</span>`
         + `<span class="mx-nom">${esc(comoSeLlamaPotrero(i))}${bajo ? `<small>${esc(bajo)}</small>` : ""}</span>`
-        + `<span class="mx-est">${hecho ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Marcado' : "Marcar"}</span>`;
-      b.addEventListener("click", () => ampliar(i));
+        + `<span class="mx-est">${hecho ? "Corregir" : "Marcar"}</span>`;
+      b.addEventListener("click", () => alTocar(i));
       cont.appendChild(b);
-    });
+    };
+    titulo("Por marcar", faltan.length); faltan.forEach(fila);
+    titulo("Marcados", hechos.length); hechos.forEach(fila);
+  }
+
+  /* Los circulitos de abajo: todos los potreros, siempre a la vista. Pintado entero = ya
+     marcado. Con muchos, la fila se corre de lado y sigue sola al que toca. */
+  function pintarCirculos() {
+    const cont = $("#mx-circulos"), n = indices().length;
+    cont.hidden = n < 2;
+    const html = indices().map((i) => {
+      const hecho = marcado(i) && !(fase === "marcar" && i === turno), aqui = fase !== "revisar" && i === turno;
+      return `<button type="button" data-i="${i}" class="${hecho ? "hecho" : ""}${aqui ? " aqui" : ""}" style="--c:${colorDe(i)}" `
+        + `aria-label="${esc(comoSeLlamaPotrero(i))}, ${hecho ? "marcado" : "sin marcar"}"${aqui ? ' aria-current="true"' : ""}>${i + 1}</button>`;
+    }).join("");
+    if (cont.mxHtml === html) return;
+    cont.mxHtml = html; cont.innerHTML = html;
+    const b = cont.querySelector(".aqui");
+    if (b) cont.scrollLeft = b.offsetLeft - cont.clientWidth / 2 + b.offsetWidth / 2;
+  }
+
+  function pintarSiembras() {
+    rotular();
+    if (!$("#siembras")) return;
+    pintarLista($("#siembras"), (i) => ampliar(i));
     const f = porMarcar().length, n = indices().length;
     $("#mx-abrir").textContent = f === n ? "Marcar en el mapa" : f ? "Seguir marcando" : "Ver o corregir";
     $("#mx-abrir").classList.toggle("hecho", !f);
@@ -4807,7 +4845,7 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
     mapa.invalidateSize();
     // abajo queda libre el lugar del botón amarillo
     mapa.fitBounds(L.latLngBounds(siembras.flatMap((x) => x.vertices)),
-      { paddingTopLeft: [24, 24], paddingBottomRight: [24, 92], maxZoom: 16, animate: false });
+      { paddingTopLeft: [20, 14], paddingBottomRight: [20, 80], maxZoom: 16, animate: false });
   }
 
   /* En la hoja el mapa es una foto: si se pudiera mover, el dedo que baja por la
@@ -4836,6 +4874,7 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
     mapa.invalidateSize();
     if (siembras.length) verTodos();
     centrarEnElPredio();
+    soloCorregir = typeof cual === "number" && marcado(cual);
     if (typeof cual === "number") { if (marcado(cual)) corregirPotrero(cual, true); else marcarPotrero(cual); }
     else if (porMarcar().length) seguir(0);
     else revisar();
@@ -4880,7 +4919,7 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
       const s = siembraEn(lat, lng);
       if (s && !(fase === "corregir" && s.potrero === turno)) corregirPotrero(s.potrero);
     });
-    mapa.on("zoomend", () => { if (editando) mostrarTiradores(editando); });
+    mapa.on("zoomend", () => { rotular(); if (editando) mostrarTiradores(editando); });
 
     $("#btn-salir").addEventListener("click", () => {
       if (!$("#ficha-potrero").hidden) cerrarFicha(); else salir();
@@ -4889,6 +4928,14 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
     $("#mx-otro").addEventListener("click", () => ampliar("nuevo"));
     $("#mx-si").addEventListener("click", apretarSi);
     $("#mx-no").addEventListener("click", apretarNo);
+    $("#mx-circulos").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const i = +b.dataset.i;
+      if (fase !== "revisar" && i === turno) return;
+      recien = ""; soloCorregir = false;
+      if (marcado(i)) corregirPotrero(i, true); else marcarPotrero(i);
+    });
     $("#mx-ir").addEventListener("click", verTodos);
     $("#mx-lupa").addEventListener("click", () => abrirBuscador($("#mx-busca").hidden));
     $("#mx-cerrar-busca").addEventListener("click", () => abrirBuscador(false));
@@ -7279,6 +7326,9 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
       { nombre: "La Vega", cultivo: "Avena", has: "8", rinde: "60" },
       { nombre: "El Robledal", cultivo: "Cebada", has: "9,5", rinde: "55" },
     ];
+    const MUCHOS = /[?&]muchos/.test(location.search);
+    if (MUCHOS) ["Los Maitenes", "La Quebrada", "El Peumo", "Santa Rosa", "El Bajo", "La Loma", "Los Aromos", "El Estero", "La Puntilla", "El Alto", "Las Pataguas", "El Molino"]
+      .forEach((nombre, i) => EJEMPLOS.push({ nombre, cultivo: ["Trigo", "Avena", "Cebada"][i % 3], has: String(6 + i), rinde: "60" }));
     /* Para dos propuestas basta agrandar dos potreros: El Llano y Los
        Maitenes pasan de UF 12.000 cada uno y no caben juntos en una. */
     if (dosPropuestas) { EJEMPLOS[0].has = "250"; EJEMPLOS[3].has = "150"; }
@@ -7309,7 +7359,7 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
     $("#firma-estado").textContent = "Firmado";
 
     // Cinco potreros marcados alrededor de Coihueco, uno por ficha.
-    const CENTRO = [-36.627664, -71.841567];
+    const CENTRO = [-36.6175, -71.852];
     const cuadro = (dLat, dLon, alto, ancho) => {
       const la = CENTRO[0] + dLat, lo = CENTRO[1] + dLon;
       return [[la, lo], [la, lo + ancho], [la - alto, lo + ancho], [la - alto, lo]];
@@ -7329,6 +7379,7 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
     siembras.length = 0;
     cambiarVia("mapa");
     if (sinCroquis) marcas.length = 0;
+    if (MUCHOS) for (let i = 0; i < 9; i++) marcas.push(cuadro(.0062 - Math.floor(i / 3) * .0036, -.0056 + (i % 3) * .0038, .0028, .0031));
     if (mapa) {
       marcas.forEach((vertices, i) => {
         const color = colorDe(i);
