@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CtQCKYJmN0O/Yh1K+nSKaepHK1T8tEEyOoyVM0vcFKk=' 'sha256-W4vsoh3+MkbAxWz1eDrconzq6BJOhiGBXKlyeJ2UYpE=' 'sha256-MLRRBAE4taTmKVk4QzDwY+5PA3LbDsWu1XcWgbbUt6c=' 'sha256-kQ+lSpjPkFCzTGu6kFlKD02k2OmuzLJPgrwjbP09zoc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CtQCKYJmN0O/Yh1K+nSKaepHK1T8tEEyOoyVM0vcFKk=' 'sha256-W4vsoh3+MkbAxWz1eDrconzq6BJOhiGBXKlyeJ2UYpE=' 'sha256-MLRRBAE4taTmKVk4QzDwY+5PA3LbDsWu1XcWgbbUt6c=' 'sha256-6OQNwqKiwrvKTMrUOsBrmG0pXa3Z7qg5JWA8OP+2zMU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2442b4">
@@ -1867,7 +1867,7 @@ main > .cierre { padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)
 .solicitud-pie { min-height: 48px; }
 .solicitud-pie img { position: absolute; right: 14px; bottom: 28px; width: 152px; height: 152px !important; max-width: 48%; object-fit: contain; object-position: right bottom; transform-origin: 50% 100%; }
 .solicitud-boton { position: relative; z-index: 1; }
-@media (max-width: 599px) { .solicitud { min-height: 236px; } .solicitud-pie img { width: 140px; height: 140px !important; max-width: 44%; } }
+@media (max-width: 599px) { .solicitud { min-height: 224px; } .solicitud-pie img { right: 16px; bottom: 18px; width: 112px; height: 112px !important; max-width: 36%; } }
 
 /* --- Hablar con Silvia sin salir del sitio --- */
 .cotizar.hablar { --orilla: 32px; width: min(100% - 48px, 520px); height: min(100dvh - 48px, 600px); font-family: var(--letra-texto); }
@@ -1895,16 +1895,37 @@ main > .cierre { padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)
   .hablar .cotizar-caja { padding: 22px var(--orilla) 16px; }
 }
 
-/* --- Menú del teléfono: se esconde al bajar y vuelve al subir --- */
-.mm-abre, .mm { display: none; }
+/* --- Menú del teléfono y flecha para volver arriba --- */
+.mm-abre, .mm, .sube { display: none; }
 @media (max-width: 899px) {
-  .mm-abre { position: fixed; z-index: 40; top: calc(14px + env(safe-area-inset-top, 0px)); right: clamp(16px, 5vw, 24px); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--azul); box-shadow: 0 4px 16px rgba(9, 20, 82, 0.16); cursor: pointer; transition: transform 0.24s cubic-bezier(0.23, 1, 0.32, 1); }
-  .mm-abre.fuera:not(:focus-visible) { transform: translateY(-90px); }
-  .mm:popover-open { position: fixed; inset: calc(14px + env(safe-area-inset-top, 0px)) clamp(16px, 5vw, 24px) auto auto; display: flex; flex-direction: column; width: min(300px, 100vw - 40px); max-height: calc(100dvh - 28px); margin: 0; padding: 14px 8px 12px; overflow: auto; border: 0; border-radius: 28px; background: #fff; color: var(--tinta); box-shadow: 0 24px 60px rgba(9, 20, 82, 0.3); }
-  .mm::backdrop { background: rgba(19, 26, 58, 0.45); }
-  .mm .cotizar-cerrar { align-self: flex-end; margin: -10px -4px 0 0; width: 48px; height: 48px; }
-  .mm a { display: flex; align-items: center; min-height: 52px; padding: 0 18px; border-radius: 16px; color: inherit; font: 500 1.1875rem/1.2 var(--letra-texto); letter-spacing: -0.02em; text-decoration: none; }
-  .mm a:active { background: #e6eeff; }
+  .mm-abre { position: absolute; z-index: 5; top: 14px; right: calc(var(--orilla) - 10px); display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+  .mm-abre svg, .mm-x svg { width: 30px; height: 30px; }
+  .mm:popover-open { --orilla: clamp(20px, 6.2vw, 28px); position: fixed; inset: 0; display: flex; flex-direction: column; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden auto; border: 0; background: var(--azul); color: #fff; font-family: var(--letra-texto); }
+  html:has(.mm:popover-open) { overflow: hidden; }
+  .mm-arriba { flex: none; display: flex; align-items: center; justify-content: space-between; height: 78px; padding: 0 calc(var(--orilla) - 10px) 0 var(--orilla); }
+  .mm-marca { display: flex; align-items: center; gap: 12px; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; }
+  .mm-marca i { width: 22px; height: 35px; background: #ffcc55; -webkit-mask: url(img/icono.png) center / contain no-repeat; mask: url(img/icono.png) center / contain no-repeat; }
+  .mm-x { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+  .mm-lista { flex: none; display: flex; flex-direction: column; padding: 4px var(--orilla) 0; }
+  .mm-lista a { display: flex; align-items: center; min-height: clamp(48px, 7.6svh, 62px); color: #fff; font-size: clamp(1.625rem, min(8vw, 4.4svh), 2.125rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.045em; text-decoration: none; }
+  .mm-lista a:active { color: #ffcc55; }
+  .mm-pepe { position: relative; flex: 1; min-height: 0; container-type: size; }
+  .mm-pepe img { --w: min(52cqw, 108cqh, 240px); position: absolute; right: calc(var(--orilla) - 6px); bottom: calc(var(--w) * -0.11); width: var(--w); height: auto; max-width: none; }
+  @container (max-height: 70px) { .mm-pepe img { display: none; } }
+  .mm-hoja { position: relative; flex: none; padding: 22px var(--orilla) calc(18px + env(safe-area-inset-bottom, 0px)); border-radius: 34px 34px 0 0; background: #fff; }
+  .sube { position: fixed; z-index: 39; right: var(--margen); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--azul); color: #fff; visibility: hidden; opacity: 0; translate: 0 12px; transition: opacity 0.2s, translate 0.28s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 0.28s; cursor: pointer; }
+  .sube.va { visibility: visible; opacity: 1; translate: none; transition-delay: 0s; }
+  body:has(.ws-fijo.a-mano) .sube { right: calc(var(--margen) + 72px); }
+  .sube:active { transform: scale(0.95); }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .mm:popover-open { animation: mm-entra 0.22s ease-out; }
+  .mm:popover-open .mm-lista a { animation: mm-sube 0.42s calc(var(--n, 0) * 30ms) cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .mm-lista a:nth-child(2) { --n: 1; } .mm-lista a:nth-child(3) { --n: 2; } .mm-lista a:nth-child(4) { --n: 3; } .mm-lista a:nth-child(5) { --n: 4; } .mm-lista a:nth-child(6) { --n: 5; }
+  .mm:popover-open .mm-pepe img { animation: mm-pepe 0.5s 0.1s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+  @keyframes mm-entra { from { opacity: 0; } }
+  @keyframes mm-sube { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes mm-pepe { from { transform: translateY(60%); } }
 }
 </style>
 </head>
@@ -1926,6 +1947,7 @@ main > .cierre { padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)
 <div class="mv-todo">
 <section class="mv mv-c" aria-labelledby="t-mv">
   <span class="mv-icono pf-marca" aria-hidden="true"></span>
+  <button class="mm-abre" type="button" popovertarget="menu-movil" aria-label="Abrir el menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8.5h16M10 15.5h10"/></svg></button>
   <div class="mv-escena"><img src="img/portada-chaleco.webp" width="1201" height="949" alt="Silvia Rodríguez trabajando en su notebook, con Pepe asomado detrás de la butaca"></div>
   <div class="mv-hoja">
     <h1 id="t-mv">Silvia Rodríguez <svg class="pf-ver" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 1.5 2.7 2 3.35-.1.95 3.2 2.75 1.9L20.6 12l1.15 3.5L19 17.4l-.95 3.2-3.35-.1-2.7 2-2.7-2-3.35.1L5 17.4l-2.75-1.9L3.4 12 2.25 8.5 5 6.6l.95-3.2 3.35.1z"/><path d="m8 12.2 2.8 2.8 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
@@ -2684,16 +2706,20 @@ main > .cierre { padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)
   pon(+(new URLSearchParams(location.search).get('ver') || 0));
 })();
 </script>
-<button class="mm-abre" type="button" popovertarget="menu-movil" aria-label="Abrir el menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8.5h16M4 15.5h16"/></svg></button>
 <nav class="mm" id="menu-movil" popover aria-label="Menú">
-  <button class="cotizar-cerrar" type="button" popovertarget="menu-movil" popovertargetaction="hide" aria-label="Cerrar el menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <a href="#elige">Seguros</a>
-  <a href="#como">Cómo cotizar</a>
-  <a href="#silvia">Quién soy</a>
-  <a href="#solicitudes">Seguros agrícolas</a>
-  <a href="#aprende">Aprende con Pepe</a>
-  <a href="#preguntas">Preguntas</a>
+  <div class="mm-arriba"><span class="mm-marca"><i aria-hidden="true"></i>Silvia Rodríguez</span><button class="mm-x" type="button" popovertarget="menu-movil" popovertargetaction="hide" aria-label="Cerrar el menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="mm-lista">
+    <a href="#elige">Seguros</a>
+    <a href="#como">Cómo cotizar</a>
+    <a href="#silvia">Quién soy</a>
+    <a href="#solicitudes">Seguros agrícolas</a>
+    <a href="#aprende">Aprende con Pepe</a>
+    <a href="#preguntas">Preguntas</a>
+  </div>
+  <div class="mm-pepe" aria-hidden="true"><img src="img/pepe-asoma-grande.webp" width="1179" height="978" alt=""></div>
+  <div class="mm-hoja"><a class="mv-boton" href="#elige">Asegúrate</a></div>
 </nav>
+<button class="sube" type="button" aria-label="Volver arriba"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5.5M5.5 12 12 5.5l6.5 6.5"/></svg></button>
 
 <dialog class="cotizar hablar" id="hablar" data-via="whatsapp" aria-label="Hablar con Silvia">
   <div class="ha-arriba">
@@ -2784,11 +2810,13 @@ main > .cierre { padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)
   var vv = window.visualViewport;   // con el teclado abierto, el botón queda a la vista
   if (vv) vv.addEventListener('resize', function () { var k = innerHeight - vv.height; d.style.setProperty('--teclado', (k > 120 && vv.scale < 1.05 ? k : 0) + 'px'); });
 
-  /* Menú del teléfono */
-  var mb = document.querySelector('.mm-abre'), m = document.getElementById('menu-movil'), y0 = scrollY;
-  if (!m.showPopover) { mb.hidden = true; return; }
-  m.addEventListener('click', function (e) { if (e.target.closest('a')) m.hidePopover(); });
-  addEventListener('scroll', function () { var y = scrollY; if (Math.abs(y - y0) < 8) return; mb.classList.toggle('fuera', y > y0 && y > 80); y0 = y; }, { passive: true });
+  /* Menú del teléfono y flecha para volver arriba */
+  var m = document.getElementById('menu-movil'), sube = document.querySelector('.sube');
+  if (m.showPopover) m.addEventListener('click', function (e) { if (e.target.closest('a')) m.hidePopover(); });
+  else document.querySelector('.mm-abre').hidden = true;
+  function flecha() { sube.classList.toggle('va', scrollY > innerHeight * 1.3); }
+  addEventListener('scroll', flecha, { passive: true }); flecha();
+  sube.addEventListener('click', function () { scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 })();
 </script>
 </body>
