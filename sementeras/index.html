@@ -274,8 +274,20 @@
   /* «Paso 3 de 7», en palabras. Los círculos ya lo muestran, pero las guías
      de formularios para público general (GOV.UK, USWDS) y Cal.com lo
      escriben: no todos leen un dibujo de círculos como «voy en el tercero». */
-  .paso-cuenta { margin: 8px 0 0; font-size: 0.8125rem; color: var(--texto-2); }
-  .paso-cuenta + .paso-titulo { margin-top: 1px; }
+  .paso-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; }
+  .paso-cuenta { margin: 0; font-size: 0.8125rem; color: var(--texto-2); }
+  .paso-fila + .paso-titulo { margin-top: 1px; }
+  /* Letra chica, pero el dedo tiene 44 px: el área que se toca baja hacia el
+     lado del título, donde no hay nada, y no sube hacia los círculos. */
+  .limpiar {
+    position: relative; z-index: 1; flex: none;
+    font: inherit; font-size: 0.8125rem; color: var(--texto-2);
+    background: none; border: 0; cursor: pointer;
+    padding: 4px 0 22px 14px; margin: -4px 0 -22px;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .limpiar:hover { color: var(--texto); }
+  .limpiar:focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; border-radius: 4px; }
 
   .paso-titulo {
     /* 20 y no 18: contra los 16 del texto que se escribe, 18 daba un salto de
@@ -1408,7 +1420,15 @@
       <span class="pasos-avance" id="pasos-avance" aria-hidden="true"></span>
       <ol class="pasos-lista" id="pasos-lista"></ol>
     </div>
-    <p class="paso-cuenta" id="paso-cuenta"></p>
+    <!-- «Limpiar formulario» (8-12-2026). Antes había un «Borrar todo y
+         empezar de nuevo» al pie de cada paso: confundía, parecía parte de lo
+         que había que llenar. Acá arriba queda a mano y fuera del camino. Va
+         en la línea de «Paso N de 7» y no en la del título porque en un
+         teléfono de 360 px «Dónde está cada potrero» ocupa casi todo el ancho. -->
+    <div class="paso-fila">
+      <p class="paso-cuenta" id="paso-cuenta"></p>
+      <button type="button" class="limpiar" id="btn-limpiar">Limpiar formulario</button>
+    </div>
     <h2 class="paso-titulo" id="paso-titulo"></h2>
     <p class="pasos-pista" id="pasos-pista" hidden>Toca un número para volver a un paso ya hecho.</p>
   </nav>
@@ -1819,20 +1839,6 @@
     </div>
   </section>
 
-  <!-- Esto estaba JUSTO DEBAJO de la firma, al lado de «Terminar y enviar»:
-       dos botones de término pegados, y el de al lado borra la solicitud. Se
-       bajó hasta el final, en letra chica, y sigue preguntando antes de
-       borrar nada. Empezar otra después de enviar se ofrece en la pantalla
-       del final, que es cuando corresponde.
-       8-12-2026: sólo salía en el último paso y con el nombre «Empezar una
-       solicitud nueva», y quien quería limpiar el formulario no lo encontraba.
-       Ahora va al pie de todos los pasos y dice lo que hace. -->
-  <section class="seccion" id="seccion-extra">
-    <button type="button" class="btn sutil" id="btn-nueva">Borrar todo y empezar de nuevo</button>
-    <p class="nota">Pregunta antes de borrar. Lo que ya enviaste no se toca.
-      Cada predio lleva su propia solicitud.</p>
-  </section>
-
   <!-- Esto vivía arriba y empujaba los pasos fuera de la primera pantalla.
        Acá abajo sigue disponible para quien lo quiera, plegado. -->
   <details class="info-seguro">
@@ -1891,22 +1897,13 @@
   </div>
 </div>
 
-<dialog id="dlg-nueva" aria-labelledby="dlg-nueva-tit">
+<dialog id="dlg-limpiar" aria-labelledby="dlg-limpiar-tit">
   <div class="dlg">
-    <h2 id="dlg-nueva-tit">Borrar y empezar de nuevo</h2>
-    <p id="dlg-nueva-aviso"></p>
-    <div class="elegir">
-      <button type="button" class="opcion" id="nueva-mismo">
-        <b>Otro predio con mis mismos datos</b>
-        <span>Quedan tu nombre, tu RUT, tu contacto, el beneficiario y la vigencia. Se borran el predio, los potreros y el croquis.</span>
-      </button>
-      <button type="button" class="opcion" id="nueva-otro">
-        <b>Una solicitud para otra persona</b>
-        <span>Se borra todo y el formulario queda en blanco.</span>
-      </button>
-    </div>
+    <h2 id="dlg-limpiar-tit">¿Limpiar el formulario?</h2>
+    <p id="dlg-limpiar-aviso"></p>
     <div class="acciones">
-      <button type="button" class="btn" id="nueva-no">Cancelar</button>
+      <button type="button" class="btn" id="limpiar-no">Cancelar</button>
+      <button type="button" class="btn principal" id="limpiar-si">Sí, borrar todo</button>
     </div>
   </div>
 </dialog>
@@ -4552,16 +4549,14 @@
   /* El aviso cambia según lo que de verdad pasó: si todavía no envió nada,
      lo que se pierde es todo; si ya envió, lo enviado está a salvo. Decir
      siempre lo mismo haría que una de las dos veces fuera mentira. */
-  $("#btn-nueva").addEventListener("click", () => {
-    $("#dlg-nueva-aviso").innerHTML = enviadas
-      ? (enviadas === 1
-          ? "La solicitud que ya enviaste no se toca: quedó con su folio."
-          : `Las <b>${enviadas}</b> solicitudes que ya enviaste no se tocan: quedaron con su folio.`)
-        + " Lo que se borra es lo que hay escrito ahora en pantalla."
-      : "<b>Todavía no has enviado nada.</b> Lo que está escrito en pantalla se borra y no se puede recuperar.";
-    $("#dlg-nueva").showModal();
+  $("#btn-limpiar").addEventListener("click", () => {
+    $("#dlg-limpiar-aviso").innerHTML =
+      "Se borrará <b>todo</b> lo que has escrito: tus datos, el predio, los potreros, el croquis y la firma. "
+      + "El formulario queda en blanco y no se puede recuperar."
+      + (enviadas ? " Lo que ya enviaste no se toca." : "");
+    $("#dlg-limpiar").showModal();
   });
-  $("#nueva-no").addEventListener("click", () => $("#dlg-nueva").close());
+  $("#limpiar-no").addEventListener("click", () => $("#dlg-limpiar").close());
   /* Un cliente con tres fundos llena tres solicitudes. Volver a escribir su
      nombre, su RUT y su beneficiario cada vez es la clase de trabajo que hace
      que la gente abandone el formulario. */
@@ -4593,8 +4588,7 @@
     location.replace(location.pathname);
   }
 
-  $("#nueva-mismo").addEventListener("click", () => empezarDeNuevo(true));
-  $("#nueva-otro").addEventListener("click", () => empezarDeNuevo(false));
+  $("#limpiar-si").addEventListener("click", () => empezarDeNuevo(false));
 
   /* ================= EL PDF =================
      Se arma una hoja de papel fuera de la pantalla, se le saca una foto con
@@ -6317,9 +6311,6 @@
   function pintarPasos() {
     pasos.forEach((s, i) => { s.hidden = i !== paso; });
     const ultimo = paso === pasos.length - 1;
-    // «Borrar todo y empezar de nuevo» va al pie de todos los pasos.
-    const extra = $("#seccion-extra");
-    if (extra) extra.hidden = false;
     const n = pasos.length;
     maxPaso = Math.max(maxPaso, paso);
     $("#paso-titulo").textContent = pasos[paso].dataset.titulo || "";
