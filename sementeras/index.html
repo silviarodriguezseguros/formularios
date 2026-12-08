@@ -5804,9 +5804,23 @@
       quitarMalo(e);
       e.dispatchEvent(new Event("input", { bubbles: true }));
     });
+    /* El nombre del predio sólo se pone si la persona no escribió ninguno
+       (8-12-2026). Si ya escribió el suyo, se respeta: el del SII es de
+       catastro («BARROS BLANCOS LT A Y B») y la gente y la corredora conocen
+       el fundo por otro nombre. */
+    const nom = $("#pre_nombre");
+    let pusoNombre = false;
+    if (dato.predio && !nom.value.trim()) {
+      nom.value = dato.predio;
+      quitarMalo(nom);
+      nom.dispatchEvent(new Event("input", { bubbles: true }));
+      pusoNombre = true;
+    }
+    dato.pusoNombre = pusoNombre;
     pintarFuenteSII();
     guardar();
-    estadoRol(`Listo: ya quedaron escritas la latitud y la longitud ${dato.predio ? "de " + dato.predio : "del rol " + dato.rol}.`, "bien");
+    estadoRol(`Listo: ya quedaron escritas la latitud y la longitud ${dato.predio ? "de " + dato.predio : "del rol " + dato.rol}.`
+      + (pusoNombre ? " También quedó puesto el nombre del predio, como figura en el SII: cámbialo si le dices de otra forma." : ""), "bien");
   }
 
   // «El predio de este rol es tal. ¿Es el tuyo?»
@@ -5909,6 +5923,13 @@
     if (traidasSII && otro(traidasSII)) {
       const la = $("#pre_lat"), lo = $("#pre_lon");
       const sonLasDelSII = la.value.trim() === traidasSII.lat && lo.value.trim() === traidasSII.lon;
+      // El nombre que puso el formulario era del otro rol: se va con él, salvo
+      // que la persona ya lo haya cambiado.
+      const nom = $("#pre_nombre");
+      if (traidasSII.pusoNombre && nom.value.trim() === traidasSII.predio) {
+        nom.value = "";
+        nom.dispatchEvent(new Event("input", { bubbles: true }));
+      }
       traidasSII = null;
       if (sonLasDelSII) {
         la.value = ""; lo.value = "";
@@ -6085,7 +6106,7 @@
     if (d.coordsDelMapa) { $("#pre_lat").value = ""; $("#pre_lon").value = ""; }
     const s = d.coordsSII;
     traidasSII = s && typeof s.lat === "string" && typeof s.lon === "string"
-      ? { lat: s.lat, lon: s.lon, rol: String(s.rol || ""), comuna: String(s.comuna || ""), predio: String(s.predio || "") } : null;
+      ? { lat: s.lat, lon: s.lon, rol: String(s.rol || ""), comuna: String(s.comuna || ""), predio: String(s.predio || ""), pusoNombre: !!s.pusoNombre } : null;
     pintarFuenteSII();
     llenarComunas((d.campos || {}).pre_region, (d.campos || {}).pre_comuna);
     /* El modo guardado no se restaura: ya no es un ajuste que la persona
