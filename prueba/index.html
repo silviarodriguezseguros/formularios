@@ -1621,14 +1621,23 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
 .chip-prueba { display: none !important; }
 
 /* Quién recibe el pago: ya viene resuelto, no hay nada que marcar */
-.fx-ben { margin-top: 20px; }
-.fx-ben-linea { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; border-top: 1px solid #e4ebfd; font-size: 1rem; line-height: 1.35; }
-.fx-ben + .nota { margin-top: 6px !important; }
-.fx-ben button { flex: none; min-height: 46px; padding: 0; border: 0; background: none; color: #4b5675; font: 400 1rem/1.2 Geist, sans-serif; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
-.fx-ben .campos { margin-top: 14px !important; }
-.fx-ben:has(#hay-beneficiario:checked) .fx-ben-linea { padding-top: 14px; }
-.fx-ben:has(#hay-beneficiario:checked) .fx-ben-no, .fx-ben:not(:has(#hay-beneficiario:checked)) .fx-ben-si { display: none; }
 html:has(#zona-mapa.completa) { overflow: hidden; }
+.fx-ben { margin-top: 24px; padding-top: 22px; border-top: 1px solid #e4ebfd; }
+.fx-ben + .nota { margin-top: 22px !important; }
+.fx-ben-q { margin: 0; padding: 0; border: 0; min-width: 0; }
+.fx-ben-q legend { padding: 0; font: 500 1.0625rem/1.3 Geist, sans-serif; color: #131a3a; }
+.fx-ben-q p { margin: 3px 0 14px; font-size: 1rem; line-height: 1.4; color: #4b5675; }
+.fx-ben-ops { display: grid; gap: 10px; }
+.fx-ben-ops label { position: relative; display: flex; align-items: center; gap: 13px; min-height: 70px; margin: 0; padding: 12px 16px; box-sizing: border-box; border: 1px solid #7f8fc4; border-radius: 18px; background: #fff; cursor: pointer; }
+.fx-ben-ops input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.fx-ben-ops i { flex: none; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid #7f8fc4; border-radius: 50%; background: #fff; }
+.fx-ben-ops span { font: 400 .9375rem/1.35 Geist, sans-serif; color: #4b5675; }
+.fx-ben-ops b { display: block; font: 500 1.0625rem/1.3 Geist, sans-serif; color: #131a3a; }
+.fx-ben-ops label:has(input:checked) { border-color: #2442b4; background: #eef3ff; box-shadow: inset 0 0 0 1px #2442b4; }
+.fx-ben-ops label:has(input:checked) i { border: 7px solid #2442b4; }
+.fx-ben-ops label:has(input:focus-visible) { outline: 3px solid #a9bdf5; outline-offset: 2px; }
+.fx-ben .campos { margin-top: 16px !important; }
+@media (min-width: 620px) { .fx-ben-ops { grid-template-columns: 1fr 1fr; } }
 
 /* ===== Mapa: igual que el resto del formulario ===== */
 body > .hoja #mapa { height: 250px; }
@@ -1886,15 +1895,18 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
          seguidas parecían la misma pregunta hecha dos veces. Son distintas:
          una es de quién es el seguro, la otra es quién cobra si se quema. -->
     <div class="fx-ben"><input type="checkbox" id="hay-beneficiario" hidden>
-      <div class="fx-ben-linea fx-ben-no"><span>El pago del seguro es para ti.</span><button type="button" data-ben="si">Cambiar</button></div>
-      <div class="fx-ben-linea fx-ben-si"><span>Sólo si un banco, o quien financió la siembra, te pidió recibir el pago.</span></div>
+      <fieldset class="fx-ben-q"><legend>¿Quién es el beneficiario?</legend>
+        <p>Es quien recibe el pago del seguro.</p>
+        <div class="fx-ben-ops">
+          <label><input type="radio" name="fx-ben" value="no" checked><i aria-hidden="true"></i><span><b>Yo</b>Contrato el seguro y recibo el pago</span></label>
+          <label><input type="radio" name="fx-ben" value="si"><i aria-hidden="true"></i><span><b>Otro</b>Un banco o quien financió la siembra</span></label>
+        </div></fieldset>
       <div class="campos" id="campos-beneficiario" hidden>
         <label class="celda"><span>Nombre del beneficiario</span>
           <input type="text" id="ben_nombre" data-mayus autocapitalize="characters"></label>
         <label class="celda"><span>RUT del beneficiario</span>
           <input type="text" id="ben_rut" data-mayus autocapitalize="characters"></label>
-      </div>
-      <button type="button" class="fx-ben-si" data-ben="no">No, el pago es para mí</button></div>
+      </div></div>
   <p class="nota" style="margin:20px 0 0">Lo que escribas le llega a Silvia Rodríguez, corredora de seguros,
       que lo usa para cotizar y tramitar tu seguro con HDI Seguros.</p></section>
 
@@ -7008,12 +7020,13 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
   function sincronizarBeneficiario() {
     const hay = $("#hay-beneficiario").checked;
     $("#campos-beneficiario").hidden = !hay;
+    $(`input[name="fx-ben"][value="${hay ? "si" : "no"}"]`).checked = true;
     if (!hay) { $("#ben_nombre").value = ""; $("#ben_rut").value = ""; }
   }
-  $$("[data-ben]").forEach((b) => b.addEventListener("click", () => {
-    const c = $("#hay-beneficiario"), si = b.dataset.ben === "si";
-    c.checked = si; c.dispatchEvent(new Event("change", { bubbles: true }));
-    (si ? $("#ben_nombre") : $('[data-ben="si"]')).focus();
+  $$('input[name="fx-ben"]').forEach((r) => r.addEventListener("change", () => {
+    const c = $("#hay-beneficiario");
+    c.checked = r.value === "si"; c.dispatchEvent(new Event("change", { bubbles: true }));
+    if (c.checked) $("#campos-beneficiario").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }));
   $("#hay-beneficiario").addEventListener("change", () => { sincronizarBeneficiario(); guardar(); });
 
