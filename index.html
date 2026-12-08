@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DwIM+gfa2wrd19Vp9yHm1Jii6IXbRSBZtVygSa/Werg=' 'sha256-W4vsoh3+MkbAxWz1eDrconzq6BJOhiGBXKlyeJ2UYpE=' 'sha256-MLRRBAE4taTmKVk4QzDwY+5PA3LbDsWu1XcWgbbUt6c=' 'sha256-d7i8KkaAb4BYVslbszVmhlplKy6lg/RAC3u9XGuXa7g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WgCtRiKPgvtBpN7r8Ywcm4lqxkMgr0FDYbDRVwlqyn4=' 'sha256-W4vsoh3+MkbAxWz1eDrconzq6BJOhiGBXKlyeJ2UYpE=' 'sha256-MLRRBAE4taTmKVk4QzDwY+5PA3LbDsWu1XcWgbbUt6c=' 'sha256-d7i8KkaAb4BYVslbszVmhlplKy6lg/RAC3u9XGuXa7g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2442b4">
@@ -2001,7 +2001,7 @@ main > .cierre { padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)
         <li class="paso">
           <div class="vi vi--1" aria-hidden="true"><div class="vi-hoja"><b>Tu auto</b><i>Patente</i><span class="vi-campo">BCDF 12</span><span class="vi-ops"><u class="si">Particular</u><u>Para trabajar</u></span><span class="vi-bot">Continuar</span></div></div>
           <h3>Llena el formulario</h3>
-          <p>Son pocos datos y lo envías por WhatsApp.</p>
+          <p>Son pocos datos y lo envías por WhatsApp o correo.</p>
         </li>
         <li class="paso">
           <div class="vi vi--2" aria-hidden="true"><div class="vi-chat"><p><img src="img/silvia-cara.webp" width="160" height="160" alt="">Tenemos tres alternativas para ti</p><ul><li><b>Alternativa 1</b><s></s></li><li class="si"><b>Alternativa 2</b><s></s></li><li><b>Alternativa 3</b><s></s></li></ul></div></div>
@@ -2348,7 +2348,7 @@ main > .cierre { padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)
             <p class="falta" id="e-comuna"></p>
           </div>
         </div>
-        <fieldset class="campo" style="display:none">
+        <fieldset class="campo">
           <legend>¿Cómo lo quieres enviar?</legend>
           <div class="opciones">
             <label class="opcion"><input type="radio" name="via" value="whatsapp" checked><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ws"/></svg>WhatsApp</span></label>
@@ -2471,7 +2471,7 @@ main > .cierre { padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)
   var TITULO = { auto: 'Tu auto', casa: 'Tu casa', campo: 'Tu campo', salud: 'Tu seguro de salud o vida', empresa: 'Tu empresa', edificio: 'Tu edificio' };
   var FONO = '56998864212';
   // Dirección del servicio de Google (termina en /exec). Vacía = todavía sin conectar. Ver servicio-cotizar/INSTALAR.md
-  var SERVICIO = '';
+  var SERVICIO = 'https://script.google.com/macros/s/AKfycbwRwQg70ujTaSETYHOxwexuOX2eokcF8UKuDW2kC1VwslC9hq1hQLxdrusnZ5BZZrJpuw/exec';
   var CLAVE = 'cotiza-nutria-2026';
 
   function v(n) { var e = f.elements[n]; return (e && e.value || '').trim().replace(/\s+/g, ' '); }
@@ -2624,7 +2624,7 @@ main > .cierre { padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)
 
   var ultimo = '', id = '';
   function porCorreo() {
-    if (!SERVICIO) { fallo('Esta maqueta todavía no está conectada al correo de Silvia.'); return; }
+    if (!SERVICIO) { fallo('No se pudo enviar por correo. Mándalos así:'); return; }
 
     // Sólo viaja lo que se ve en pantalla
     var o = { clave: CLAVE, sitio: f.elements.sitio.value, tipo: v('tipo'), nombre: v('nombre'), comuna: v('comuna'), algo: f.elements.algo.value.trim(),
