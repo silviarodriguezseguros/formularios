@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AK7a2wAdHW4G6QoAB2ehejvrmcHYmXofLTOgB+/fgH4=' 'sha256-2MiqrlSchFFkMJZuOgVRX5BAVcw14OvTXCDagSpwPxU=' 'sha256-LHLQbUnpkOYJb57s5rtBFALOxB/hLJaVi3seIz2hxco=' https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js; style-src 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css; font-src data: https://fonts.gstatic.com; img-src 'self' data: blob: https://server.arcgisonline.com https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/; connect-src https://script.google.com https://script.googleusercontent.com https://mindicador.cl https://nominatim.openstreetmap.org; frame-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Solicitud · Seguro de Incendio de Sementeras</title>
@@ -1420,7 +1422,8 @@
   }
   .hoja-pdf .croquis-pdf { width: 100%; border: .3mm solid var(--regla); }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" media="print" id="fx-letra">
+<script>document.getElementById("fx-letra").onload=function(){this.media="all"}</script>
 <style>
 /* ===== Formulario con la cara del sitio =====
    Sólo lo que se ve en pantalla. El documento que se envía (#taller) no se toca. */
@@ -3227,11 +3230,41 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
 
   /* ---------- Croquis subido a mano (sigue existiendo como salida de emergencia) ---------- */
   $("#btn-croquis").addEventListener("click", () => $("#croquis").click());
-  $("#croquis").addEventListener("change", (e) => {
+  let turnoFoto = 0;
+  $("#croquis").addEventListener("change", async (e) => {
     const f = e.target.files[0];
+    e.target.value = "";
     if (!f) return;
-    ponerCroquis(f);
+    const turno = ++turnoFoto, rotulo = $("#via-imagen .croquis-caja p");
+    rotulo.textContent = "Preparando la foto…";
+    try {
+      const limpia = await fotoLimpia(f);
+      if (turno === turnoFoto) ponerCroquis(limpia);
+    } catch (err) {
+      if (turno === turnoFoto) rotulo.textContent = "No pudimos abrir esa foto. Elige otra o sácale una captura de pantalla.";
+    }
   });
+
+  async function fotoLimpia(archivo) {
+    const url = URL.createObjectURL(archivo);
+    try {
+      const foto = new Image();
+      await new Promise((listo, falla) => { foto.onload = listo; foto.onerror = falla; foto.src = url; });
+      const k = Math.min(1, 2400 / Math.max(foto.naturalWidth, foto.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(foto.naturalWidth * k));
+      c.height = Math.max(1, Math.round(foto.naturalHeight * k));
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff";
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(foto, 0, 0, c.width, c.height);
+      const jpg = await new Promise((listo) => c.toBlob(listo, "image/jpeg", 0.88));
+      if (!jpg) throw new Error("no se pudo preparar la foto");
+      return new File([jpg], archivo.name.replace(/[.][^.]*$/, "") + ".jpg", { type: "image/jpeg" });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
 
   function ponerCroquis(archivo) {
     croquisArchivo = archivo;
