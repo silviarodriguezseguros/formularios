@@ -1672,10 +1672,9 @@ html.mueve .pildora, .pildora { animation: none !important; }
   .mv-b .mv-titular { padding-top: clamp(30px, 6.4svh, 60px); }
 }
 @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
-  .mv-c .mv-escena img { transform-origin: 60% 100%; animation: mv-sube 1s cubic-bezier(0.23, 1, 0.32, 1) both; }
-  .mv-c .mv-hoja { animation: mv-hoja 0.85s 0.5s cubic-bezier(0.23, 1, 0.32, 1) both; }
-  @keyframes mv-sube { from { transform: translateY(36px) scale(1.04); } }
-  @keyframes mv-hoja { from { transform: translateY(72%); } }
+  .mv-c .mv-escena img { transform-origin: 60% 100%; animation: mv-sube 0.9s 0.25s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .mv-c .mv-hoja { animation: mv-sube 0.9s 0.25s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  @keyframes mv-sube { from { transform: translateY(min(24svh, 200px)); } }
 }
 @media (min-width: 900px) { #t-silvia > .en-movil-t { display: none; } }
 @media (max-width: 899px) { #t-silvia > .en-ancho-t { display: none; } }
@@ -1696,6 +1695,7 @@ html.mueve .pildora, .pildora { animation: none !important; }
 /* #########################################################
    VERSIÓN FINAL
    ######################################################### */
+html { scroll-padding-top: 0; }
 :root { --letra-titular: var(--letra-texto); --peso-titular: 600; --traza-titular: -0.045em; --peso-seccion: 600; --traza-seccion: -0.045em; --cielo: radial-gradient(90% 110% at 78% 8%, #3f66ea 0%, #2c4ecb 34%, #2442b4 62%, #1c3596 100%); }
 .marca { font-weight: 600; font-size: 1.125rem; letter-spacing: -0.02em; }
 .mv-cubre, .mv-elige span { display: none; }
