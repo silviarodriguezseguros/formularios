@@ -305,6 +305,25 @@
   .celda > span { font-size: 0.8125rem; color: var(--etiqueta); font-weight: 500; }
   .celda .pista { font-size: 0.8125rem; color: var(--texto-2); font-weight: 400; }
 
+  /* ---------- El signo «?» que explica un campo ----------
+     Abre una ventana con la explicación, que se cierra con «Entendido», con
+     la tecla Escape o tocando fuera (pedido de Carlos, 7-12-2026). Es una
+     ventana centrada y no un globo pegado al signo: en el teléfono un globo
+     se corta contra el borde o queda debajo del dedo. El dibujo mide 20 px
+     y no agranda el renglón del rótulo (por eso los márgenes negativos); la
+     zona de toque es más grande, pero hacia abajo crece poco para no pisar
+     el campo. */
+  .ayuda-btn {
+    position: relative; display: inline-grid; place-items: center;
+    width: 1.25rem; height: 1.25rem; margin: -0.25rem 0 -0.25rem 0.25rem; padding: 0;
+    vertical-align: middle;
+    border: 1px solid var(--borde-marcado); border-radius: 50%;
+    background: var(--panel); color: var(--texto);
+    font: inherit; font-size: 0.8125rem; font-weight: 700; line-height: 1; cursor: pointer;
+  }
+  .ayuda-btn::after { content: ""; position: absolute; inset: -12px -12px -3px -12px; }
+  .ayuda-btn:hover { border-color: var(--tinta); }
+
   input[type=text], input[type=email], input[type=tel], input[type=date],
   input[type=number], select, textarea {
     width: 100%; font: inherit; font-size: 1rem; color: var(--texto);
@@ -322,22 +341,27 @@
      coordenadas son justo lo que hay que poder leer. Va escrito, y con
      opacity:1 porque Firefox se lo baja solo. */
   ::placeholder { color: var(--texto-2); opacity: 1; }
-  /* Sin el tinte celeste, el foco lo dice el borde: pasa a tinta y a 2 px
-     (el segundo píxel va por dentro, con sombra, para que el campo no cambie
-     de tamaño), más un halo suave. En tinta y no en azul: es el anillo oscuro
+  /* Sin el tinte celeste, el foco lo dice el borde: pasa de gris a tinta,
+     con un halo suave alrededor. En tinta y no en azul: es el anillo oscuro
      que usan las bibliotecas que se tomaron de referencia (Cal.com), se ve
-     más contra el blanco, y el azul queda sólo para los enlaces. */
+     más contra el blanco, y el azul queda sólo para los enlaces.
+
+     El borde se queda en 1 px. Antes el campo donde se escribía llevaba el
+     borde a 2 px y además un contorno sólido de 2 px separado por fuera (el
+     de teclado, que los navegadores aplican a todo campo de texto con foco,
+     también al tocarlo): cuatro píxeles de línea negra. Carlos, 7-12-2026:
+     «que no sea tan gruesa, se siente raro». */
   input:focus, select:focus, textarea:focus {
     outline: none; background: var(--panel); border-color: var(--tinta);
-    box-shadow: inset 0 0 0 1px var(--tinta), 0 0 0 3px rgba(22,22,22,.14);
+    box-shadow: 0 0 0 3px rgba(22,22,22,.14);
   }
-  /* El anillo de arriba va al 16% de opacidad: contra el blanco queda en
-     1,2:1 y con sol en la pantalla no se ve. Quien navega con teclado tiene
-     que saber dónde está parado, así que va un contorno sólido, y para todo
-     lo que recibe foco, no sólo los campos. */
-  input:focus-visible, select:focus-visible, textarea:focus-visible,
+  /* Quien navega con teclado tiene que saber dónde está parado: lo que no es
+     un campo de texto lleva un contorno sólido. Los campos no lo llevan: ya
+     lo dice su borde en tinta. */
   button:focus-visible, summary:focus-visible, a:focus-visible,
-  [tabindex]:focus-visible {
+  [tabindex]:focus-visible,
+  input[type=checkbox]:focus-visible, input[type=radio]:focus-visible,
+  input[type=file]:focus-visible, input[type=range]:focus-visible {
     outline: 2px solid var(--tinta);
     outline-offset: 2px;
   }
@@ -395,10 +419,8 @@
   .con-prefijo input:focus { background: none; box-shadow: none; }
   .con-prefijo:focus-within {
     background: var(--panel); border-color: var(--tinta);
-    box-shadow: inset 0 0 0 1px var(--tinta), 0 0 0 3px rgba(22,22,22,.14);
+    box-shadow: 0 0 0 3px rgba(22,22,22,.14);
   }
-  /* Por dentro, para que el contorno del teclado no se monte sobre el +56 9. */
-  .con-prefijo input:focus-visible { outline-offset: -2px; }
   .con-prefijo:has(input.malo) {
     border-color: var(--alerta); background: #fdf1f0;
     box-shadow: inset 0 0 0 1px var(--alerta);
@@ -432,6 +454,19 @@
   .sugerencias li small { display: block; font-size: 0.8125rem; color: var(--texto-2); }
   .sugerencias li:hover { background: var(--fondo); }
   .sugerencias li.aviso { color: var(--texto-2); cursor: default; font-size: 0.8125rem; }
+
+  /* Todo lo que se escribe queda en mayúsculas (decisión de Carlos, 7 de
+     diciembre de 2026): así nadie duda entre «juan», «Juan» y «JUAN», y el
+     documento sale parejo. Lo escrito a mano se guarda de verdad en
+     mayúsculas (ver TODO EN MAYÚSCULAS, más abajo). Lo que sale de una lista
+     —comuna, región, cultivo— acá sólo se muestra así: por dentro sigue como
+     está en la lista, que es de donde sale el precio, y se pasa a mayúsculas
+     al armar el documento y el envío. El correo no: va como se escribe. */
+  input[data-mayus], .desplegable input, #pre_region:valid,
+  .sugerencias li, .ficha-sug li { text-transform: uppercase; }
+  input[data-mayus]::placeholder, .desplegable input::placeholder,
+  .sugerencias li small, .ficha-sug li small,
+  .sugerencias li.aviso, .ficha-sug li.aviso { text-transform: none; }
 
   /* ---------- Campo con lista desplegable propia ----------
      Cultivo y comuna. La lista del navegador (datalist) sólo muestra lo que
@@ -1139,6 +1174,13 @@
   .dlg h2 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.25; }
   .dlg p { margin: 0 0 10px; font-size: 0.9062rem; color: var(--texto-2); overflow-wrap: anywhere; }
   .dlg ul { margin: 0 0 12px; padding-left: 20px; font-size: 0.9062rem; overflow-wrap: anywhere; }
+  .dlg ol { margin: 0 0 12px; padding-left: 22px; font-size: 0.9062rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .dlg ol li + li { margin-top: 6px; }
+  .dlg a { color: inherit; font-weight: 600; text-underline-offset: 2px; }
+  /* La ventana de ayuda lleva el foco al título al abrirse (para que parta
+     arriba aunque el texto sea largo); ese foco no necesita marco. */
+  .dlg h2:focus { outline: none; }
+  .sin-dialogo dialog { max-height: calc(100% - 32px); overflow: auto; }
   .dlg .acciones { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
   .dlg .elegir { display: grid; gap: 8px; margin-top: 4px; }
   .dlg .opcion {
@@ -1350,13 +1392,13 @@
 
     <div class="campos">
       <label class="celda ancho"><span id="et-nombre">Nombres</span>
-        <input type="text" id="ase_nombre" maxlength="50" autocomplete="given-name" required></label>
+        <input type="text" id="ase_nombre" data-mayus autocapitalize="characters" maxlength="50" autocomplete="given-name" required></label>
       <label class="celda solo-persona"><span>Apellido paterno</span>
-        <input type="text" id="ase_apat" maxlength="50" autocomplete="family-name"></label>
+        <input type="text" id="ase_apat" data-mayus autocapitalize="characters" maxlength="50" autocomplete="family-name"></label>
       <label class="celda solo-persona"><span>Apellido materno</span>
-        <input type="text" id="ase_amat" maxlength="50" autocomplete="additional-name"></label>
+        <input type="text" id="ase_amat" data-mayus autocapitalize="characters" maxlength="50" autocomplete="additional-name"></label>
       <label class="celda"><span id="et-rut">RUT</span>
-        <input type="text" id="ase_rut" inputmode="text" placeholder="12.345.678-9" required></label>
+        <input type="text" id="ase_rut" data-mayus autocapitalize="characters" inputmode="text" placeholder="12.345.678-9" required></label>
       <!-- El +56 9 no se escribe: lo mismo en los 20 millones de teléfonos
            del país, y escribirlo a mano son cinco toques más y cinco formas
            distintas de equivocarse (+569, 56 9, 09, sin el 9). Va impreso al
@@ -1375,11 +1417,11 @@
       <label class="celda ancho"><span>Correo electrónico <span class="pista">— acá te llega tu copia</span></span>
         <input type="email" id="ase_mail" inputmode="email" autocomplete="email" required></label>
       <label class="celda ancho"><span>Dirección comercial <span class="pista solo-persona">— o la de tu casa</span></span>
-        <input type="text" id="ase_dir" maxlength="100" autocomplete="street-address"></label>
+        <input type="text" id="ase_dir" data-mayus autocapitalize="characters" maxlength="100" autocomplete="street-address"></label>
       <label class="celda"><span>N° <span class="pista">— o s/n</span></span>
-        <input type="text" id="ase_num" maxlength="10" placeholder="s/n"></label>
+        <input type="text" id="ase_num" data-mayus autocapitalize="characters" maxlength="10" placeholder="s/n"></label>
       <label class="celda"><span>Depto., casa u otro</span>
-        <input type="text" id="ase_depto" maxlength="15"></label>
+        <input type="text" id="ase_depto" data-mayus autocapitalize="characters" maxlength="15"></label>
       <!-- La comuna del asegurado no mueve el precio —la del predio sí—, así
            que acá basta con sugerir mientras escribe, sin pedir la región. -->
       <label class="celda sugerible desplegable"><span>Comuna</span>
@@ -1406,9 +1448,9 @@
       </div>
       <div class="campos" id="campos-beneficiario" hidden>
         <label class="celda"><span>Nombre del beneficiario</span>
-          <input type="text" id="ben_nombre"></label>
+          <input type="text" id="ben_nombre" data-mayus autocapitalize="characters"></label>
         <label class="celda"><span>RUT del beneficiario</span>
-          <input type="text" id="ben_rut"></label>
+          <input type="text" id="ben_rut" data-mayus autocapitalize="characters"></label>
       </div>
     </div>
   </section>
@@ -1419,7 +1461,7 @@
       ésta empiezas otra sin volver a escribir tus datos.</p>
     <div class="campos">
       <label class="celda ancho"><span>Nombre del predio</span>
-        <input type="text" id="pre_nombre" required></label>
+        <input type="text" id="pre_nombre" data-mayus autocapitalize="characters" required></label>
       <!-- Primero la región y después la comuna, que es como se ubica un
            predio: del país hacia adentro. Las dos listas van escritas en esta
            misma página, no se piden a ningún servicio: de la comuna sale el
@@ -1435,16 +1477,30 @@
                placeholder="Elige primero la región">
         <button type="button" class="abre-lista" tabindex="-1" aria-label="Ver las comunas de la región"></button>
         <ul class="sugerencias" id="sug-pre-comuna" hidden></ul></label>
-      <label class="celda ancho sugerible"><span>Dirección del predio</span>
-        <input type="text" id="pre_dir" maxlength="60" autocomplete="off">
-        <ul class="sugerencias" id="sug-dir" hidden></ul></label>
+      <!-- Sin buscador de direcciones (decisión de Carlos, 7 de diciembre de
+           2026): el predio se ubica por la latitud y la longitud, y un camino
+           rural casi nunca aparece en un buscador. Lo que se escribe acá no
+           sale del teléfono hasta que se envía la solicitud. -->
+      <label class="celda ancho"><span>Dirección del predio</span>
+        <input type="text" id="pre_dir" data-mayus autocapitalize="characters" maxlength="60" autocomplete="off"></label>
       <label class="celda"><span>N° del predio <span class="pista">— o s/n</span></span>
-        <input type="text" id="pre_num" maxlength="10" placeholder="s/n"></label>
+        <input type="text" id="pre_num" data-mayus autocapitalize="characters" maxlength="10" placeholder="s/n"></label>
       <label class="celda"><span>Rol del predio <span class="pista">— sale en el aviso de contribuciones</span></span>
-        <input type="text" id="pre_rol" placeholder="Ej. 123-45"></label>
-      <label class="celda"><span>Latitud <span class="pista">— se llena sola al dibujar en el mapa</span></span>
+        <input type="text" id="pre_rol" data-mayus autocapitalize="characters" placeholder="Ej. 123-45"></label>
+      <!-- HDI pide la latitud y la longitud copiadas del mapa del SII (su
+           instructivo, paso 6). El «?» abre una ventana (más abajo, el
+           <dialog id="ayuda-coords">) con la explicación de cómo sacarlas.
+           Los pasos se comprobaron el 7 de diciembre de 2026 contra la página
+           del SII: el botón se llama «Buscar Rol», el rol se escribe en
+           «Manzana» y «Predio», y la marca del predio muestra el rol y,
+           debajo, la latitud y después la longitud. -->
+      <label class="celda"><span>Latitud <span class="pista">— cópiala del SII</span>
+          <button type="button" class="ayuda-btn" data-ayuda="ayuda-coords" aria-haspopup="dialog"
+                  aria-label="De dónde se sacan la latitud y la longitud">?</button></span>
         <input type="text" id="pre_lat" inputmode="text" placeholder="-39,727664"></label>
-      <label class="celda"><span>Longitud <span class="pista">— también</span></span>
+      <label class="celda"><span>Longitud <span class="pista">— también del SII</span>
+          <button type="button" class="ayuda-btn" data-ayuda="ayuda-coords" aria-haspopup="dialog"
+                  aria-label="De dónde se sacan la latitud y la longitud">?</button></span>
         <input type="text" id="pre_lon" inputmode="text" placeholder="-73,041567"></label>
     </div>
   </section>
@@ -1504,8 +1560,7 @@
     </div>
 
     <div id="via-imagen" hidden>
-      <p class="nota">Sube la foto donde se vea dónde está la siembra. Por este
-        camino la latitud y la longitud no se llenan solas: escríbelas en el paso «El predio».</p>
+      <p class="nota">Sube la foto donde se vea dónde está la siembra.</p>
       <div class="croquis-caja">
         <button type="button" class="btn principal" id="btn-croquis">Elegir la foto</button>
         <p id="croquis-nombre-2">Todavía no hay croquis.</p>
@@ -1568,7 +1623,7 @@
         <div class="ficha-potrero" id="ficha-potrero" hidden>
           <b id="ficha-tit">Potrero nuevo</b>
           <label><span>Nombre</span>
-            <input type="text" id="ficha-nombre" autocomplete="off" enterkeyhint="next"></label>
+            <input type="text" id="ficha-nombre" data-mayus autocapitalize="characters" autocomplete="off" enterkeyhint="next"></label>
           <!-- Los mismos cinco datos del formulario, ni uno menos: son los que
                hacen el monto. La lista de cultivos es propia y no la del
                navegador, para que ocupe el ancho del campo y para poder decir
@@ -1787,6 +1842,23 @@
     </div>
     <div class="acciones">
       <button type="button" class="btn" id="nueva-no">Cancelar</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Ventana del signo «?» de la latitud y la longitud. -->
+<dialog id="ayuda-coords" aria-labelledby="ayuda-coords-tit">
+  <div class="dlg">
+    <h2 id="ayuda-coords-tit" tabindex="-1">De dónde se sacan la latitud y la longitud</h2>
+    <p>Del mapa del Servicio de Impuestos Internos (SII), buscando el predio por su rol. Los dos datos son obligatorios.</p>
+    <ol>
+      <li>Abre el <a href="https://www4.sii.cl/mapasui/internet/#/contenido/index.html" target="_blank" rel="noopener">mapa del SII</a> y toca «Aceptar» en el aviso.</li>
+      <li>Toca «Buscar Rol». Pon la comuna y escribe el rol en dos partes: lo que va antes del guion en «Manzana» y lo que va después en «Predio». Toca «Buscar».</li>
+      <li>Sobre el predio aparece un recuadro con el rol y, debajo, dos números. El primero es la latitud y el segundo la longitud.</li>
+      <li>Cópialos en el formulario en ese mismo orden y con el signo menos. Por ejemplo: -39,727664 y -73,041567.</li>
+    </ol>
+    <div class="acciones">
+      <button type="button" class="btn principal" data-cerrar>Entendido</button>
     </div>
   </div>
 </dialog>
@@ -2206,6 +2278,7 @@
       .catch(() => { /* sin internet: queda lo guardado, o nada */ });
   })();
 
+  const MAYUS = (s) => String(s == null ? "" : s).toUpperCase();
   const sinTilde = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
   const uf = (n) => "UF " + n.toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const nX = (n) => n.toLocaleString("es-CL", { maximumFractionDigits: 1 });
@@ -2369,7 +2442,7 @@
       <div class="fila-cab"><b>Potrero ${nPotrero}</b>
         <button type="button" class="quitar">Quitar</button></div>
       <div class="campos tres">
-        <label class="celda media"><span>Nombre</span><input type="text" class="p-nombre"></label>
+        <label class="celda media"><span>Nombre</span><input type="text" class="p-nombre" data-mayus autocapitalize="characters"></label>
         <label class="celda media sugerible desplegable"><span>Cultivo</span>
           <input type="text" class="p-cultivo" autocomplete="off"
                  placeholder="Trigo, avena, cebada…">
@@ -2944,7 +3017,7 @@
     nacidos.forEach((i) => nacidosEnElMapa.add(correr(i)));
     turno = Math.max(0, Math.min(correr(turno), $$(".potrero").length - 1));
     quitarTiradores();
-    seguirPredio();
+    alCambiarLoDibujado();
     marcadorTotal();
   }
 
@@ -3029,56 +3102,21 @@
       : "";
   }
 
-  /* HDI pide que la latitud y la longitud se copien del SII (su instructivo,
-     paso 6). Si la persona ya las escribió, el mapa no se las toca: le estaría
-     cambiando justo el dato que le pidieron. Sólo rellena si están vacías, y
-     sólo las reemplaza si arrastró el pin a propósito. */
-  /* El punto azul del predio ya NO se dibuja en el mapa. Era un alfiler más
-     sobre una foto donde todo lo que importa son los potreros, y lo primero
-     que se preguntaba cualquiera es si había que marcar ahí. Lo que hacía
-     —guardar la latitud y la longitud que pide HDI— lo sigue haciendo: el
-     punto existe, se calcula con el centro del primer potrero y se puede
-     corregir a mano en los campos del paso del predio. En el croquis del PDF
-     sí sale, que es donde sirve para ubicar el fundo.
+  /* LA LATITUD Y LA LONGITUD LAS ESCRIBE LA PERSONA, SIEMPRE. HDI pide que se
+     copien del mapa del SII (su instructivo, paso 6) y son obligatorias.
+     Antes este mapa las rellenaba con el centro del primer potrero cuando
+     estaban vacías. Se quitó el 7 de diciembre de 2026, por pedido de Carlos:
+     ese número no es el del SII. El mapa no escribe nunca en esos dos campos.
 
-     EL PUNTO SIGUE AL PRIMER POTRERO, siempre. Antes se clavaba la primera
-     vez que había una figura y no se movía más: quien empezaba a marcar en el
-     lugar equivocado, borraba y marcaba donde correspondía, mandaba la
-     latitud y la longitud del primer intento —48 km más allá, en la prueba—
-     y un croquis alejado hasta que entraran los dos lugares.
+     Tampoco se dibuja en el mapa un punto del predio: era un alfiler más
+     sobre una foto donde todo lo que importa son los potreros. En el croquis
+     del PDF sí sale, con lo que la persona escribió.
 
-     Los campos se escriben sólo si están vacíos o si lo que tienen lo puso
-     este mismo mapa (`delMapa`). Lo que escribió la persona no se toca. Y si
-     se borra la última figura, lo que había puesto el mapa se borra con ella.
-     Se llama cada vez que cambia lo marcado. */
-  function seguirPredio() {
-    const la = $("#pre_lat"), lo = $("#pre_lon");
-    const delMapa = la.dataset.delMapa === "si";
-    const primera = [...siembras].sort((a, b) => a.potrero - b.potrero)[0];
-    // Con un potrero ya dibujado, la marca de «acá es» dejó de hacer falta.
-    if (primera) quitarReferencia();
-    if (!primera) {
-      if (delMapa) { la.value = ""; lo.value = ""; la.dataset.delMapa = ""; }
-      return;
-    }
-    const n = primera.vertices.length;
-    const lat = primera.vertices.reduce((a, q) => a + q[0], 0) / n;
-    const lon = primera.vertices.reduce((a, q) => a + q[1], 0) / n;
-    if (delMapa || !la.value.trim() || !lo.value.trim()) {
-      la.value = lat.toFixed(6).replace(".", ",");
-      lo.value = lon.toFixed(6).replace(".", ",");
-      la.dataset.delMapa = "si";
-      quitarMalo(la); quitarMalo(lo);
-    }
+     Lo único que queda por hacer cuando cambia lo marcado: con un potrero ya
+     dibujado, la marca de «acá es» dejó de hacer falta y se saca. */
+  function alCambiarLoDibujado() {
+    if (siembras.length) quitarReferencia();
   }
-  // En cuanto la persona escribe en cualquiera de los dos, son suyos.
-  ["pre_lat", "pre_lon"].forEach((id) =>
-    $("#" + id).addEventListener("input", () => { $("#pre_lat").dataset.delMapa = ""; }));
-  // Y si los borra los dos habiendo algo dibujado, vuelven a salir del mapa.
-  ["pre_lat", "pre_lon"].forEach((id) =>
-    $("#" + id).addEventListener("change", () => {
-      if (!V("pre_lat") && !V("pre_lon")) seguirPredio();
-    }));
 
   /* EL PUNTO DEL PREDIO ES UNO SOLO: el que va escrito en los dos campos.
      Antes el croquis usaba su propio punto —el centro del primer potrero— y
@@ -3113,15 +3151,13 @@
      en el paso del predio, el mapa se abre justo ahí en vez de en el centro de
      la comuna, y deja una marca para que reconozca el lugar.
 
-     Sólo valen las escritas a mano y bien escritas: las que puso el propio
-     mapa salieron de un dibujo y no dicen nada nuevo.
+     Sólo valen las bien escritas.
 
      La marca NO es el alfiler azul que se sacó (ver más arriba): aquél estaba
      siempre y parecía algo que había que marcar. Ésta aparece sólo cuando la
      persona dio el punto, lleva su rótulo y se va sola al dibujar el primer
      potrero. No se puede tocar ni arrastrar: no estorba al dibujo. */
   function puntoEscrito() {
-    if ($("#pre_lat").dataset.delMapa === "si") return null;
     if (!V("pre_lat") || !V("pre_lon") || coordenadasMalas()) return null;
     return [num(V("pre_lat")), num(V("pre_lon"))];
   }
@@ -3177,7 +3213,7 @@
             if (k < 0) return;
             mapa.removeLayer(s.capa);
             siembras.splice(k, 1);
-            seguirPredio();
+            alCambiarLoDibujado();
             pintarSiembras(); volcarHectareas(); marcadorTotal(); pintarTurnos();
             guardar();
           });
@@ -3244,9 +3280,7 @@
       capa.opciones = { color };
       siembras.push({ capa, color, has: hectareas(puntos), vertices: puntos.slice(), potrero: indice });
     }
-    /* El punto del predio va en el centro del primer potrero: así la latitud
-       y la longitud nunca quedan vacías, que es un dato que HDI exige. */
-    seguirPredio();
+    alCambiarLoDibujado();
     pintarSiembras(); volcarHectareas(); marcadorTotal(); pintarTurnos();
     /* Guardar a mano y no esperar a que algún campo cambie: cuando las
        hectáreas están escritas a mano, volcarHectareas no toca nada y el
@@ -3504,7 +3538,7 @@
     /* El botón dice «Dibujar de nuevo»: entra a dibujar. Antes volvía a
        «mover» y había que apretar además «Dibujar el potrero X». */
     accion = "dibujando";
-    seguirPredio();
+    alCambiarLoDibujado();
     pintarSiembras(); volcarHectareas(); marcadorTotal(); pintarTurnos(); botonesDibujo();
     ayuda(instruccionBase(), true);
     guardar();
@@ -3615,7 +3649,7 @@
        las hectáreas escritas a mano, una esquina corregida quedaba sin
        escribirse hasta que otra cosa disparara el guardado. */
     const alSoltar = () => {
-      seguirPredio();
+      alCambiarLoDibujado();
       pintarSiembras(); volcarHectareas(); marcadorTotal();
       mostrarTiradores(s);      // los medios quedaron corridos: se rehacen
       guardar();
@@ -3913,63 +3947,12 @@
     }
   }
 
-  /* ---------- Sugerir la comuna mientras escribe ----------
-     Reemplaza la lista desplegable del navegador: pocas opciones, del ancho
-     del campo, y al elegir una se completa también la región. */
-  function conectarSugerencias(campoId, listaId, alElegir) {
-    const campo = $("#" + campoId), lista = $("#" + listaId);
-    let reloj = null, ultimo = "";
-
-    const cerrar = () => { lista.hidden = true; };
-    document.addEventListener("click", (e) => { if (!lista.contains(e.target) && e.target !== campo) cerrar(); });
-    /* Sólo se abre con el campo enfocado (si el valor lo puso el programa, no),
-       y se cierra al salir. Tocar una opción no le quita el foco al campo. */
-    campo.addEventListener("blur", cerrar);
-    lista.addEventListener("mousedown", (e) => e.preventDefault());
-
-    campo.addEventListener("input", () => {
-      const q = campo.value.trim();
-      clearTimeout(reloj);
-      if (q.length < 3 || q === ultimo) { if (q.length < 3) cerrar(); return; }
-      reloj = setTimeout(async () => {
-        ultimo = q;
-        if (document.activeElement !== campo) return;
-        lista.hidden = false;
-        lista.innerHTML = '<li class="aviso">Buscando…</li>';
-        try {
-          const url = "https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=cl&limit=5&q="
-            + encodeURIComponent(q);
-          const datos = await (await fetch(url, { headers: { Accept: "application/json" } })).json();
-          if (document.activeElement !== campo) { cerrar(); return; }
-          if (!datos.length) { lista.innerHTML = '<li class="aviso">No aparece. Puedes escribirla igual.</li>'; return; }
-          lista.innerHTML = "";
-          datos.forEach((d) => {
-            const partes = String(d.display_name).split(",").map((x) => x.trim());
-            const li = document.createElement("li");
-            li.innerHTML = `${esc(partes[0])}<small>${esc(partes.slice(1, 3).join(" · "))}</small>`;
-            li.addEventListener("click", () => {
-              campo.value = partes[0];
-              ultimo = partes[0].trim();   // que el input de abajo no reabra la lista
-              campo.dispatchEvent(new Event("input", { bubbles: true }));
-              cerrar();
-              if (alElegir) alElegir(d, partes);
-            });
-            lista.appendChild(li);
-          });
-        } catch {
-          lista.innerHTML = '<li class="aviso">Sin conexión. Escríbela a mano.</li>';
-        }
-      }, 550);
-    });
-  }
-
-  // Coordenadas de lo último que eligió: así el mapa parte ahí sin volver a
-  // consultar, y la dirección manda sobre la comuna por ser más precisa.
+  /* Acá vivía el buscador de direcciones del predio (sugería mientras se
+     escribía, preguntándole a un servicio de mapas). Se quitó el 7 de
+     diciembre de 2026: el predio se ubica por la latitud y la longitud.
+     `puntoElegido` queda sólo para los borradores guardados antes, que
+     pueden traer el punto de una dirección elegida de esa lista. */
   let puntoElegido = null;
-
-  conectarSugerencias("pre_dir", "sug-dir", (d) => {
-    puntoElegido = { lat: +d.lat, lon: +d.lon, zoom: 16, de: "dir" };
-  });
 
   /* La primera vez que se abre el mapa, si ya escribió la comuna del predio
      se parte ahí en vez de en Chillán: era lo más incómodo de todo. */
@@ -4002,15 +3985,16 @@
     if (puntoElegido) {
       yaCentrado = true;
       mapa.setView([puntoElegido.lat, puntoElegido.lon], puntoElegido.zoom);
-      ayuda(`El mapa quedó en ${esc(V("pre_comuna") || V("pre_dir"))}. ` + instruccionBase(), true);
+      ayuda(`El mapa quedó en ${esc(V("pre_comuna") || "el lugar que elegiste")}. ` + instruccionBase(), true);
       return;
     }
-    const dir = V("pre_dir"), com = V("pre_comuna");
+    const com = V("pre_comuna");
     const reg = V("pre_region").replace(/^(?:[IVX]+|RM)\s*/, "");
-    // De lo más preciso a lo más general: "Sector X, Comuna, Región" casi
-    // nunca existe en el mapa, pero la comuna sola sí.
+    // Sólo la comuna: la dirección del predio ya no se le pregunta a ningún
+    // buscador (ver más arriba). Quien quiera llegar justo a su campo escribe
+    // la latitud y la longitud.
     const intentos = [
-      [dir, com, reg], [dir, com], [com, reg], [com],
+      [com, reg], [com],
     ].map((p) => p.filter(Boolean).join(", ")).filter((q, i, a) => q && a.indexOf(q) === i);
     if (!intentos.length) return;
     yaCentrado = true;
@@ -4036,7 +4020,7 @@
     if (typeof L === "undefined") {
       $("#mapa").innerHTML = '<p style="padding:20px;font-size:14px;color:#5c616a">' +
         'No se pudo cargar el mapa; puede que no haya internet. ' +
-        'Elige «Subo una foto» y escribe la latitud y la longitud en el paso «El predio».</p>';
+        'Elige «Subo una foto» para entregar el croquis.</p>';
       return;
     }
     mapa = L.map("mapa", { center: CHILLAN, zoom: 13, zoomControl: true });
@@ -4127,7 +4111,7 @@
       mapa.removeLayer(s.capa);
       quitarTiradores();
       turno = s.potrero;
-      seguirPredio();
+      alCambiarLoDibujado();
       pintarSiembras(); volcarHectareas(); marcadorTotal(); pintarTurnos(); botonesDibujo();
       ayuda(`Se borró ${cual}. ` + instruccionBase(), true);
       guardar();
@@ -4555,14 +4539,14 @@
       portal: {
         rut: rutPortal(),
         nombre: V("ase_nombre"), apellidoPaterno: V("ase_apat"), apellidoMaterno: V("ase_amat"),
-        comuna: V("ase_comuna"), direccion: V("ase_dir"), numero: V("ase_num"), depto: V("ase_depto"),
+        comuna: VM("ase_comuna"), direccion: V("ase_dir"), numero: V("ase_num"), depto: V("ase_depto"),
         telefono: fonoPortal(),
         predioDireccion: V("pre_dir"), predioNumero: V("pre_num"),
       },
       beneficiario: V("ben_nombre") + (V("ben_rut") ? " · " + V("ben_rut") : ""),
       predio: V("pre_nombre"),
       direccion: conNumero(V("pre_dir"), V("pre_num")),
-      comuna: V("pre_comuna"), region: V("pre_region"), rol: V("pre_rol"),
+      comuna: VM("pre_comuna"), region: VM("pre_region"), rol: V("pre_rol"),
       latitud: V("pre_lat"), longitud: V("pre_lon"),
       desde: fechaBonita(V("vig_desde")), hasta: V("vig_hasta"), dias: dias,
       estanque: estanque === "no" ? "NO (10% adicional de deducible)" : "Sí",
@@ -4629,7 +4613,14 @@
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
   }
-  const V = (id) => $("#" + id).value.trim();
+  /* Los campos de mayúsculas se leen siempre en mayúsculas, aunque un
+     borrador viejo o el teclado del teléfono los hayan dejado a medias. */
+  const V = (id) => {
+    const e = $("#" + id), v = e.value.trim();
+    return e.hasAttribute("data-mayus") ? MAYUS(v) : v;
+  };
+  // Lo que sale de una lista (comuna, región): en mayúsculas al mostrarlo o mandarlo.
+  const VM = (id) => MAYUS(V(id));
 
   /* ---------- Campo malo, con su mensaje ----------
      Un borde rojo de 1 px era todo lo que quedaba en la pantalla después de
@@ -4742,11 +4733,11 @@
 
   /* La latitud y la longitud eran texto libre: pasaba "hola". Tienen que ser
      dos números y caer dentro de Chile, donde las dos son negativas; así
-     también se pilla el signo menos olvidado. Vacías no es problema de acá:
-     eso se revisa aparte, porque marcando en el mapa se llenan solas. */
+     también se pilla el signo menos olvidado. Que falte una no es problema de
+     acá: las dos son obligatorias y eso se revisa con los demás campos. */
   function coordenadasMalas() {
     const la = V("pre_lat"), lo = V("pre_lon");
-    if (!la && !lo) return false;
+    if (!la || !lo) return false;
     const esNumero = (t) => /^-?\d{1,3}([.,]\d+)?$/.test(t);
     if (!esNumero(la) || !esNumero(lo)) return true;
     const lat = num(la), lon = num(lo);
@@ -4822,8 +4813,8 @@
       const pre = num(p.querySelector(".p-precio").value);
       return {
         n: i + 1,
-        nombre: p.querySelector(".p-nombre").value.trim() || `Potrero ${i + 1}`,
-        cultivo: p.querySelector(".p-cultivo").value.trim() || "—",
+        nombre: MAYUS(p.querySelector(".p-nombre").value.trim() || `Potrero ${i + 1}`),
+        cultivo: MAYUS(p.querySelector(".p-cultivo").value.trim() || "—"),
         has, rin, pre, monto: has * rin * pre,
       };
     }).filter((p) => p.has > 0);
@@ -4894,7 +4885,7 @@
         <tr><td class="et">Nombre asegurado</td><td class="v">${oRaya(nombreCompleto())}</td>
             <td class="et">RUT asegurado</td><td class="v">${oRaya(V("ase_rut"))}</td></tr>
         <tr><td class="et">Dirección comercial</td><td class="v">${oRaya(conNumero(V("ase_dir"), V("ase_num"), V("ase_depto")))}</td>
-            <td class="et">Comuna</td><td class="v">${oRaya(V("ase_comuna"))}</td></tr>
+            <td class="et">Comuna</td><td class="v">${oRaya(VM("ase_comuna"))}</td></tr>
         <tr><td class="et">E-mail</td><td class="v">${oRaya(V("ase_mail"))}</td>
             <td class="et">Teléfono</td><td class="v">${oRaya(fonoCompleto())}</td></tr>
       </table>
@@ -4914,7 +4905,7 @@
       <table class="bloque">${COLS}
         <tr><td class="et">Nombre del predio(s)</td><td class="v" colspan="3">${oRaya(V("pre_nombre"))}</td></tr>
         <tr><td class="et">Dirección</td><td class="v">${oRaya(conNumero(V("pre_dir"), V("pre_num")))}</td>
-            <td class="et">Comuna</td><td class="v">${oRaya(V("pre_comuna"))}</td></tr>
+            <td class="et">Comuna</td><td class="v">${oRaya(VM("pre_comuna"))}</td></tr>
         <tr><td class="et">Coordenadas geográficas</td>
             <td class="v">Lat ${oRaya(V("pre_lat"))} &nbsp;&nbsp; Long ${oRaya(V("pre_lon"))}</td>
             <td class="et">Rol del predio</td><td class="v">${oRaya(V("pre_rol"))}</td></tr>
@@ -5044,11 +5035,11 @@
         <img src="${$(".cab img").src}" alt="">
       </div>
       <h1>Croquis de ubicación del predio</h1>
-      <p class="legal" style="margin:2mm 0 3mm"><b>${oRaya(V("pre_nombre"))}</b>${V("pre_comuna") ? " · comuna de " + esc(V("pre_comuna")) : ""}${rotuloPropuesta(prop) ? " · " + rotuloPropuesta(prop) : ""}</p>
+      <p class="legal" style="margin:2mm 0 3mm"><b>${oRaya(V("pre_nombre"))}</b>${V("pre_comuna") ? " · comuna de " + esc(VM("pre_comuna")) : ""}${rotuloPropuesta(prop) ? " · " + rotuloPropuesta(prop) : ""}</p>
       <img class="croquis-pdf" src="${croquisUrl}" alt="">
       <table class="pares" style="margin-top:4mm">
         ${filaPar("Latitud", V("pre_lat"), "Longitud", V("pre_lon"))}
-        ${filaPar("Rol del predio", V("pre_rol"), "Comuna", V("pre_comuna"))}
+        ${filaPar("Rol del predio", V("pre_rol"), "Comuna", VM("pre_comuna"))}
       </table>
       <div class="pie-pdf"><span>Silvia Rodríguez Arriagada · Corredora de Seguros · Chillán · +56 9 9886 4212 · silvia.rodriguez@seguroschile.net</span><span>Página</span></div>`;
     return d;
@@ -5066,7 +5057,7 @@
         <img src="${$(".cab img").src}" alt="">
       </div>
       <h1>Croquis de ubicación de las siembras</h1>
-      <p class="legal" style="margin:2mm 0 3mm"><b>${oRaya(V("pre_nombre"))}</b>${V("pre_comuna") ? " · comuna de " + esc(V("pre_comuna")) : ""}${rotuloPropuesta(prop) ? " · " + rotuloPropuesta(prop) : ""}</p>
+      <p class="legal" style="margin:2mm 0 3mm"><b>${oRaya(V("pre_nombre"))}</b>${V("pre_comuna") ? " · comuna de " + esc(VM("pre_comuna")) : ""}${rotuloPropuesta(prop) ? " · " + rotuloPropuesta(prop) : ""}</p>
       <img class="croquis-pdf" src="${croquisUrl}" alt="">
       <table class="pares" style="margin-top:4mm">
         ${filaPar("Latitud", V("pre_lat"), "Longitud", V("pre_lon"))}
@@ -5164,6 +5155,9 @@
     ["pre_nombre", "el nombre del predio"],
     ["pre_region", "la región del predio"],
     ["pre_comuna", "la comuna del predio"],
+    // Se copian del mapa del SII; nada las llena por la persona.
+    ["pre_lat", "la latitud del predio", "la latitud"],
+    ["pre_lon", "la longitud del predio", "la longitud"],
     ["vig_desde", "la fecha de inicio"],
   ];
 
@@ -5202,7 +5196,7 @@
       <ul>
         <li><b>${esc(nombreCompleto())}</b> · ${esc(V("ase_rut"))}</li>
         ${$("#hay-beneficiario").checked ? `<li>Beneficiario: ${esc(V("ben_nombre"))}</li>` : ""}
-        <li>Predio ${esc(V("pre_nombre"))}, ${esc(V("pre_comuna"))}</li>
+        <li>Predio ${esc(V("pre_nombre"))}, ${esc(VM("pre_comuna"))}</li>
         <li>${cuantos(ps.length, "potrero", "potreros")} · ${dias} días desde el ${esc(fechaBonita(V("vig_desde")))}</li>
         <li>Monto asegurado <b>${uf(suma)}</b> ${esc(enPesos(suma))}</li>
         ${pr ? `<li>Prima estimada <b>${uf(prima)}</b> con IVA ${esc(enPesos(prima))}</li>` : ""}
@@ -5452,7 +5446,7 @@
           <h3>${enviado ? "Lo que enviaste" : "Lo que dicen los documentos"}</h3>
           <ul>
             <li><b>${esc(nombreCompleto())}</b> · ${esc(V("ase_rut"))}</li>
-            <li>Predio ${esc(V("pre_nombre"))}, ${esc(V("pre_comuna"))}</li>
+            <li>Predio ${esc(V("pre_nombre"))}, ${esc(VM("pre_comuna"))}</li>
             ${lineas}
             <li>Monto asegurado total: <b>${uf(total)}</b></li>
             ${sobreTope.map((p) => `<li><b>La propuesta ${p.n} pasa de UF 20.000</b>: además hace falta la carta de límite de indemnización firmada.</li>`).join("")}
@@ -5474,7 +5468,7 @@
         <h3>${enviado ? "Lo que enviaste" : "Lo que dice el documento"}</h3>
         <ul>
           <li><b>${esc(nombreCompleto())}</b> · ${esc(V("ase_rut"))}</li>
-          <li>Predio ${esc(V("pre_nombre"))}, ${esc(V("pre_comuna"))}</li>
+          <li>Predio ${esc(V("pre_nombre"))}, ${esc(VM("pre_comuna"))}</li>
           <li>${cuantos(datosPotreros().length, "potrero", "potreros")} · ${dias} días de vigencia</li>
           <li>Monto asegurado: <b>${uf(total)}</b></li>
           ${total > TOPE ? "<li><b>Pasa de UF 20.000</b>: además hace falta la carta de límite de indemnización firmada.</li>" : ""}
@@ -5521,6 +5515,55 @@
     }
   });
 
+  /* ================= EL SIGNO «?» =================
+     Cada botón abre la ventana que nombra en data-ayuda. Puede haber más de
+     un botón para la misma ventana (latitud y longitud). La ventana se
+     cierra con su botón «Entendido», con Escape o tocando fuera de ella. */
+  $$(".ayuda-btn").forEach((b) => b.addEventListener("click", (e) => {
+    e.preventDefault();
+    const v = document.getElementById(b.dataset.ayuda);
+    if (!v || v.open) return;
+    v.showModal();
+    v.scrollTop = 0;
+    const tit = v.querySelector("h2");
+    if (tit) { try { tit.focus({ preventScroll: true }); } catch { tit.focus(); } }
+  }));
+  $$("dialog").forEach((v) => {
+    $$("[data-cerrar]").filter((x) => v.contains(x))
+      .forEach((x) => x.addEventListener("click", () => v.close()));
+    if (!v.querySelector("[data-cerrar]")) return;
+    // Tocar el fondo oscuro cierra: el toque cae en el <dialog> mismo, no en
+    // su contenido. Sólo en las ventanas de ayuda; las que preguntan algo
+    // (enviar, empezar de nuevo) no se cierran por un toque perdido.
+    v.addEventListener("click", (e) => { if (e.target === v) v.close(); });
+  });
+
+  /* ================= TODO EN MAYÚSCULAS =================
+     Lo que la persona escribe a mano queda en mayúsculas en el campo mismo,
+     no sólo a la vista: así el borrador, el documento y el envío llevan lo
+     mismo que ella ve. Mientras el teclado del teléfono está armando una
+     palabra (isComposing) no se toca el campo, porque cambiarle el texto en
+     ese momento hace que algunos teclados repitan letras; se arregla al
+     terminar la palabra y al salir del campo. Va en la fase de captura para
+     que el guardado y las cuentas ya lean el texto en mayúsculas. */
+  function aMayus(e) {
+    const v = MAYUS(e.value);
+    if (v === e.value) return;
+    let a = null, b = null;
+    if (document.activeElement === e) {
+      try { a = e.selectionStart; b = e.selectionEnd; } catch { /* da igual */ }
+    }
+    e.value = v;
+    if (a !== null) { try { e.setSelectionRange(a, b); } catch { /* da igual */ } }
+  }
+  const esDeMayus = (e) => !!(e && e.matches && e.matches("input[data-mayus]"));
+  document.addEventListener("input", (ev) => {
+    if (esDeMayus(ev.target) && !ev.isComposing) aMayus(ev.target);
+  }, true);
+  ["compositionend", "change"].forEach((tipo) => document.addEventListener(tipo, (ev) => {
+    if (esDeMayus(ev.target)) aMayus(ev.target);
+  }, true));
+
   /* ================= GUARDAR LO ESCRITO =================
      Un agricultor llena esto en el campo, con mala señal y el teléfono
      apagándose. Si cierra la página y pierde todo, no vuelve a empezar.
@@ -5551,8 +5594,6 @@
       siembras.forEach((s) => d.siembras.push({ vertices: s.vertices, potrero: s.potrero }));
       // Lo que quedó con uno o dos puntos también se guarda.
       d.borradores = [...borradores.entries()];
-      // Si la latitud y la longitud las puso el mapa o la persona: ver seguirPredio().
-      d.coordsDelMapa = $("#pre_lat").dataset.delMapa === "si";
       /* El identificador del envío viaja con el borrador. Vivía sólo en la
          memoria de la página: se cortaba la señal, la persona recargaba, y el
          reintento salía con otro identificador, o sea duplicado. */
@@ -5592,6 +5633,8 @@
       if (!e) return;
       if (e.type === "checkbox") e.checked = !!v; else e.value = v;
     });
+    // Un borrador de antes de las mayúsculas trae los nombres como se escribieron.
+    $$("input[data-mayus]").forEach(aMayus);
     /* Un borrador de antes trae el teléfono entero escrito a mano, cuando el
        +56 9 todavía se tecleaba: se deja sólo lo que ahora va en el campo. */
     $("#ase_fono").value = formatoFono($("#ase_fono").value);
@@ -5618,7 +5661,10 @@
        tampoco se recupera, para que el próximo envío saque identificador. */
     if (typeof d.repartoEnvio === "string" && !Array.isArray(d.idsEnvio)) repartoEnvio = d.repartoEnvio;
     if (d.repartoVisto) repartoVisto = d.repartoVisto;
-    $("#pre_lat").dataset.delMapa = d.coordsDelMapa ? "si" : "";
+    /* Un borrador de antes del 7-12-2026 puede traer la latitud y la longitud
+       que rellenaba el mapa (`coordsDelMapa`). No son las del SII: se borran
+       para que la persona escriba las que corresponden. */
+    if (d.coordsDelMapa) { $("#pre_lat").value = ""; $("#pre_lon").value = ""; }
     llenarComunas((d.campos || {}).pre_region, (d.campos || {}).pre_comuna);
     /* El modo guardado no se restaura: ya no es un ajuste que la persona
        dejó puesto, sino la forma que eligió para el potrero anterior. Cada
@@ -5650,7 +5696,7 @@
       const capa = L.polygon(s.vertices, { color, weight: 3, fillOpacity: .25, interactive: false }).addTo(mapa);
       siembras.push({ capa, color, has: hectareas(s.vertices), vertices: s.vertices, potrero: s.potrero });
     });
-    seguirPredio();
+    alCambiarLoDibujado();
     if (siembras.length) {
       const todos = siembras.flatMap((s) => s.vertices);
       mapa.fitBounds(L.polygon(todos).getBounds(), { padding: [40, 40], maxZoom: ZOOM_TOPE });
@@ -5826,7 +5872,7 @@
         + ($("#hay-beneficiario").checked
             ? `<br>Beneficiario: ${esc(V("ben_nombre")) || "falta el nombre"}` : ""), 0)
       + fila("El predio",
-        `<b>${esc(V("pre_nombre")) || "Falta"}</b><br>${esc(V("pre_comuna"))}`, 1)
+        `<b>${esc(V("pre_nombre")) || "Falta"}</b><br>${esc(VM("pre_comuna"))}`, 1)
       + fila("Desde cuándo y por cuántos días",
         `${esc(V("vig_desde") ? fechaBonita(V("vig_desde")) : "Falta la fecha")}`
         + `${V("vig_hasta") ? " al " + esc(V("vig_hasta")) : ""} · ${dias || "—"} días`, 2)
@@ -5898,8 +5944,7 @@
      listas escritas por separado y no pedían lo mismo: la del final dejaba
      pasar cosas que la de cada paso no miraba, y al revés.
      `alEnviar` agrega lo que sólo se puede exigir al final: la firma, la
-     declaración, las hectáreas de todos los potreros y las coordenadas, que
-     marcando en el mapa se llenan solas recién en el paso 5. */
+     declaración y las hectáreas de todos los potreros. */
   function faltaEnPaso(i, alEnviar) {
     const s = pasos[i], faltan = [];
     // El segundo dato es lo que se lee bajo el campo; sin él, sale de la etiqueta.
@@ -5945,19 +5990,10 @@
         faltan.push("la latitud y la longitud: son dos números como -36,627664 y -71,841567, las dos con el signo menos");
         marcar("pre_lat", "Revisa: un número como -36,627664");
         marcar("pre_lon", "Revisa: un número como -71,841567");
-      } else if (alEnviar && croquisObligatorio() && (!V("pre_lat") || !V("pre_lon"))) {
-        /* HDI las pide en su instructivo, paso 6. Marcando en el mapa se
-           llenan solas; subiendo una foto no las llena nadie. Cuando el
-           croquis es opcional tampoco se exigen: pedirlas obligaría a
-           dibujar igual, que es justo lo que se quiso evitar. */
-        faltan.push("la latitud y la longitud del predio");
-        // Se marca la que falta, no la que ya está escrita.
-        if (!V("pre_lat")) marcar("pre_lat", "Falta la latitud");
-        if (!V("pre_lon")) marcar("pre_lon", "Falta la longitud");
       } else if (alEnviar && viaCroquis === "mapa" && puntoDelPredio()
                  && kmALoDibujado(puntoDelPredio()) > PUNTO_LEJOS_KM) {
         // El documento diría un lugar y el croquis mostraría otro.
-        faltan.push(`la latitud y la longitud: quedan a ${Math.round(kmALoDibujado(puntoDelPredio()))} km de los potreros que dibujaste. Corrígelas, o bórralas y se llenan solas`);
+        faltan.push(`la latitud y la longitud: quedan a ${Math.round(kmALoDibujado(puntoDelPredio()))} km de los potreros que dibujaste. Revisa que estén bien copiadas del SII y que no estén cambiadas una por la otra`);
         marcar("pre_lat", "Queda lejos de lo que dibujaste");
         marcar("pre_lon", "Queda lejos de lo que dibujaste");
       }
@@ -6041,8 +6077,8 @@
      que depende del monto:
        1. una propuesta: UF 2.998, con los cinco potreros dibujados;
        2. dos propuestas: UF 25.435 (pasa de UF 20.000 y se reparte sola);
-       3. sin croquis: UF 2.998, sin dibujo ni coordenadas (hasta UF 10.000
-          el croquis es opcional). */
+       3. sin croquis: UF 2.998, sin dibujo (hasta UF 10.000 el croquis es
+          opcional; la latitud y la longitud van igual, son obligatorias). */
   const EN_PRUEBAS = /(^|[?&])prueba($|[=&])/.test(location.search);
   const CASOS_DE_PRUEBA = ["una propuesta", "dos propuestas", "sin croquis"];
   let casoDePrueba = -1;
@@ -6086,10 +6122,8 @@
     poner("pre_dir", "Camino El Roble");
     poner("pre_num", "s/n");
     poner("pre_rol", "123-45");
-    // Sin croquis tampoco van las coordenadas: es el camino más corto que
-    // puede tomar alguien de hasta UF 10.000.
-    poner("pre_lat", sinCroquis ? "" : "-36,627664");
-    poner("pre_lon", sinCroquis ? "" : "-71,841567");
+    poner("pre_lat", "-36,627664");
+    poner("pre_lon", "-71,841567");
 
     // Arranca la semana que viene, que es lo más parecido a un caso real.
     const f = new Date(); f.setDate(f.getDate() + 7);
@@ -6169,7 +6203,7 @@
         yaCentrado = true;
       }
       pintarSiembras(); marcadorTotal();
-      seguirPredio();
+      alCambiarLoDibujado();
     } else {
       // Leaflet todavía no carga: se dejan guardadas y se pintan al llegar.
       guardadas = { siembras: marcas.map((vertices, i) => ({ vertices, potrero: i })) };
