@@ -1420,8 +1420,379 @@
   }
   .hoja-pdf .croquis-pdf { width: 100%; border: .3mm solid var(--regla); }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* ===== Formulario con la cara del sitio =====
+   Sólo lo que se ve en pantalla. El documento que se envía (#taller) no se toca. */
+body > .hoja, body > .barra, #final, body > dialog, .fx-inicio {
+  --azul: #2442b4; --tinta: #131a3a; --regla: #131a3a; --etiqueta: #131a3a; --fondo: #eef3ff; --borde: #d6e0fb; --borde-marcado: #7f8db8;
+  --texto: #131a3a; --texto-2: #4b5675; --accion: #2442b4; --foco: #2442b4; --aviso: #fff1cc; --ok: #2442b4; --orilla: clamp(20px, 6.2vw, 28px);
+  font-family: Geist, system-ui, sans-serif; letter-spacing: -0.01em; color: var(--texto);
+}
+html { background: #2442b4; }
+body { background: #2442b4; padding: 0 0 calc(76px + env(safe-area-inset-bottom, 0px)); }
+body > .hoja { display: flex; flex-direction: column; max-width: none; padding: 0; background: none; box-shadow: none; min-height: calc(100dvh - 76px); }
+body > .hoja > .cab { border: 0; padding: 14px var(--orilla) 2px; }
+.fx-marca { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
+.fx-marca i { width: 18px; height: 29px; background: #ffcc55; -webkit-mask: url(img/icono.png) center / contain no-repeat; mask: url(img/icono.png) center / contain no-repeat; }
+body > .hoja > .cab .logo-silvia { display: none; }
+body > .hoja > .cab .logo-hdi { order: 3; height: 42px; margin-left: auto; padding: 8px 12px; border-radius: 14px; background: #fff; }
+body > .hoja > .cab .chip-prueba { order: 2; }
+body > .hoja > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+/* Arriba: volver, título y avance, en una sola franja baja */
+.fx-lado { display: contents; }
+.fx-tit { display: none; }
+body > .hoja > .cab { display: none; }
+body > .hoja .pasos { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; margin: 0; padding: 6px var(--orilla) 0; border: 0; background: #2442b4; }
+body > .hoja .pasos .paso-fila { display: contents; }
+body > .hoja .paso-titulo { grid-column: 2; grid-row: 1; display: flex; align-items: center; min-height: 46px; margin: 0 !important; color: #fff; font-size: 1.1875rem; font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; outline: none; }
+body > .hoja .paso-cuenta { grid-column: 3; grid-row: 1; padding-left: 14px; font-size: 1rem; font-weight: 500; color: rgba(255,255,255,.92); font-variant-numeric: tabular-nums; white-space: nowrap; }
+body > .hoja .paso-cuenta .fx-larga { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body > .hoja #btn-atras { grid-column: 1; grid-row: 1; width: 44px; min-height: 44px; margin: 0 0 0 -14px; padding: 0; border: 0; background: none; color: #fff; font-size: 0; }
+body > .hoja #btn-atras::before { content: ""; width: 12px; height: 12px; border-left: 2.5px solid; border-bottom: 2.5px solid; border-radius: 2px; rotate: 45deg; translate: 3px 0; }
+body > .hoja .pasos-riel { grid-column: 1 / -1; grid-row: 2; height: 16px; display: flex; align-items: center; }
+body > .hoja .pasos-riel::before, body > .hoja .pasos-avance, body > .hoja .pasos-alcance, body > .hoja .pasos-pista { display: none; }
+body > .hoja .pasos-lista { width: 100%; gap: 5px; }
+body > .hoja .pasos-lista > li { flex: 1; width: auto; }
+body > .hoja .pasos-lista button { width: 100%; min-height: 32px; margin: -12px 0 -4px; }
+body > .hoja .pasos-lista button .pasos-punto { width: 100% !important; height: 4px !important; transform: none !important; border: 0 !important; border-radius: 4px; box-shadow: none !important; background: rgba(255,255,255,.28) !important; font-size: 0; color: transparent; overflow: hidden; }
+body > .hoja .pasos-lista button:is([data-estado="hecho"], [data-estado="ahora"]) .pasos-punto { background: #ffcc55 !important; }
+body > .hoja .pasos-lista li:has([data-estado="ahora"]) ~ li .pasos-punto { background: rgba(255,255,255,.28) !important; }
+.fx-pepe { position: absolute; left: 10px; bottom: -34px; width: 300px; height: auto; }
+
+/* La hoja blanca */
+.fx-hoja { position: relative; flex: 1; padding: 20px var(--orilla) 28px; border-radius: 26px 26px 0 0; background: #fff; }
+.fx-hoja .limpiar { display: block; min-height: 44px; margin: 12px 0 0; padding: 0; font-size: 1rem; color: var(--texto-2); }
+.fx-hoja .fx-conf { display: none; }
+body > .hoja .seccion.paso { margin: 0; }
+body > .hoja .nota { font-size: 1rem; line-height: 1.5; color: var(--texto-2); }
+body > .hoja .seccion > .nota { margin-bottom: 16px; }
+.fx-grupo { grid-column: 1 / -1; margin: 18px 0 -2px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+.fx-grupo:first-child { display: none; }
+body > .hoja .campos { gap: 14px 10px; margin-top: 16px; }
+body > .hoja .celda { gap: 6px; align-content: start; }
+body > .hoja .celda > span:not(.con-prefijo):not(.msj-malo):not(.rol-fila), body > .hoja .eleccion-rotulo { font-size: 1rem; font-weight: 500; line-height: 1.3; }
+body > .hoja .celda .pista { font-size: 0.9375rem; }
+body > .hoja .eleccion-rotulo { margin-bottom: 8px; }
+body > .hoja :is(input[type=text], input[type=email], input[type=tel], input[type=date], input[type=number], select, textarea) { min-height: 50px; padding: 0 14px; border: 1.5px solid var(--borde-marcado); border-radius: 14px; font-size: 1.0625rem; }
+body > .hoja select { padding-right: 36px; }
+body > .hoja .con-prefijo { min-height: 50px; border: 1.5px solid var(--borde-marcado); border-radius: 14px; }
+body > .hoja .con-prefijo input { border: 0; min-height: 0; }
+body > .hoja .con-prefijo .prefijo { padding: 0 12px 0 14px; font-size: 1.0625rem; }
+body > .hoja :is(input, select, textarea):focus, body > .hoja .con-prefijo:focus-within { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(36,66,180,.18); }
+body > .hoja .con-prefijo input:focus { box-shadow: none; }
+body > .hoja .abre-lista { height: 48px; }
+body > .hoja .sugerencias { border-radius: 16px; padding: 6px; box-shadow: 0 18px 40px rgba(9,20,82,.2); }
+body > .hoja #vig_hasta { border-style: solid; border-color: transparent; background: var(--fondo); }
+body > .hoja .pildoras button { min-height: 50px; border: 1.5px solid var(--borde-marcado); font-size: 1.0625rem; font-weight: 500; transition: transform .16s ease-out; }
+body > .hoja .pildoras button[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); }
+body > .hoja .pildoras button:active, body .btn:active { transform: scale(.97); }
+body > .hoja #dias button { min-height: 76px; border-radius: 20px; font-size: 1.125rem; }
+body > .hoja .aparte { margin-top: 32px; padding: 20px; border: 0; border-radius: 24px; background: var(--fondo); }
+body > .hoja .aparte-tit { font-size: 1.25rem; letter-spacing: -0.03em; }
+body > .hoja .confirmo label { font-size: 1rem; line-height: 1.4; }
+body > .hoja .confirmo input { accent-color: var(--azul); }
+body > .hoja .confirmo .pista { font-size: 0.9375rem; }
+body > .hoja .btn:not(.redondo) { border: 1.5px solid var(--borde); border-radius: 999px; min-height: 52px; font-size: 1rem; font-weight: 500; color: var(--azul); background: #fff; }
+body > .hoja .fx-hoja > .seccion .btn.principal { background: #e6eeff; border-color: #e6eeff; color: var(--azul); }
+body > .hoja #btn-potrero { width: 100%; border-color: transparent; background: #e6eeff; }
+body > .hoja .potrero { padding: 18px; border: 0; border-radius: 24px; background: var(--fondo); margin-bottom: 12px; }
+body > .hoja .potrero .fila-cab b { font-size: 1.125rem; letter-spacing: -0.02em; }
+body > .hoja .potrero .campos.tres { gap: 14px 10px; margin-top: 0; }
+body > .hoja .potrero .celda > span { font-size: 0.9375rem !important; }
+body > .hoja .potrero input { padding: 0 12px; background: #fff; }
+body > .hoja .potrero .monto { border-top: 1px solid var(--borde); font-size: 1rem; }
+body > .hoja .total { margin-top: 24px; border: 0; border-radius: 28px; background: var(--azul); color: #fff; display: flex; flex-direction: column; padding: 8px 4px; }
+body > .hoja .total .linea { padding: 14px 18px; border-color: rgba(255,255,255,.18); font-size: 1rem; }
+body > .hoja .total .linea small { color: rgba(255,255,255,.88); font-size: 0.9375rem; margin-top: 3px; white-space: normal; }
+body > .hoja .total .linea.fuerte { order: -1; background: none; border-bottom: 1px solid rgba(255,255,255,.18); font-size: 1.0625rem; }
+body > .hoja .total .linea.fuerte .cifra b { color: #ffcc55; font-size: 2rem; line-height: 1.1; letter-spacing: -0.045em; }
+body > .hoja .total .linea:nth-child(2) { border-bottom: 0; }
+body > .hoja .uf-del-dia { background: none; border: 0; color: rgba(255,255,255,.88); padding: 8px 18px; font-size: 0.9375rem; }
+body > .hoja .aviso { border: 0; border-radius: 20px; padding: 16px 18px; font-size: 1rem; }
+body > .hoja #mapa { border: 0; border-radius: 24px; height: 340px; }
+body > .hoja .mapa-ayuda { border-radius: 16px; background: var(--fondo); font-size: 0.9375rem; }
+body > .hoja .croquis-caja { border: 2px dashed #b9c8f3; border-radius: 24px; padding: 28px; }
+body > .hoja .repaso { border: 0; border-radius: 24px; background: var(--fondo); }
+body > .hoja .repaso .fila { padding: 14px 18px; }
+body > .hoja .repaso .et { font-size: 0.9375rem; }
+body > .hoja .repaso .v { font-size: 1.0625rem; }
+body > .hoja .repaso .plata { background: #dfe9ff; }
+body > .hoja .repaso .cambiar { font-size: 1rem; text-underline-offset: 3px; }
+body > .hoja .firma-caja { border: 2px dashed #b9c8f3; border-radius: 24px; overflow: hidden; }
+body > .hoja .firma-pie { border: 0; font-size: 0.9375rem; padding: 4px 16px 8px; }
+body > .hoja .firma-pie button { font-size: 0.9375rem; }
+.fx-hoja .info-seguro { margin-top: 36px; }
+.fx-hoja .info-seguro summary, .fx-hoja .info-seguro p { font-size: 1rem; }
+.fx-hoja .info-seguro summary { font-weight: 500; color: var(--azul); }
+.fx-conf { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 16px 18px; border-radius: 24px; background: var(--fondo); font-size: 1rem; line-height: 1.35; }
+.fx-conf img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
+.fx-conf b { display: flex; align-items: center; gap: 6px; font-weight: 600; letter-spacing: -0.02em; }
+.fx-conf a { white-space: nowrap; color: var(--azul); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.fx-hoja .pie-corredora { display: none; }
+
+/* Abajo: un solo botón, siempre en el mismo lugar */
+body > .barra { border: 0; padding: 10px 0 calc(12px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -1px 0 #e4ebfd; }
+body > .barra .barra-dentro { padding: 0 var(--orilla); }
+body > .barra .resumen { display: none; }
+body > .barra .btn.principal, #final .btn { width: 100%; min-height: 54px; border-radius: 999px; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.015em; }
+body > dialog:not(.cotizar) { border-radius: 28px; }
+body > dialog .btn { border-radius: 999px; min-height: 52px; flex: 1; }
+body > dialog .dlg h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.035em; }
+body > dialog .dlg :is(p, li) { font-size: 1rem; }
+
+/* Envío y final */
+#final { background: #2442b4; }
+#final .hoja { max-width: none; padding: 0; background: none; box-shadow: none; display: flex; flex-direction: column; }
+#final .cab, #final .rotulo-hoja { display: none; }
+#final .final-dentro { position: relative; flex: 1; width: 100%; margin: min(34vh, 290px) 0 0; padding: 32px var(--orilla); border-radius: 34px 34px 0 0; background: #fff; }
+#final .final-dentro::before { content: ""; position: absolute; left: 50%; bottom: calc(100% - 26px); width: 168px; height: 245px; translate: -50% 0; background: url(img/pepe-entrega.webp) center bottom / contain no-repeat; z-index: -1; }
+#final .final-dentro h2 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.04em; }
+#final .final-folio { border: 0; border-radius: 20px; background: #eef3ff; padding: 16px 18px; }
+#final .final-visto { display: none; }
+#final .barra-final { box-shadow: none; border: 0; padding-top: 12px; }
+
+/* Bienvenida */
+.fx-inicio { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; overflow-y: auto; background: radial-gradient(110% 60% at 80% 12%, #3f66ea 0, #2c4ecb 40%, #2442b4 75%); color: #fff; }
+.fx-inicio[hidden] { display: none; }
+html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
+.fx-inicio .fx-cab { display: flex; align-items: center; padding: 14px var(--orilla) 0; }
+.fx-inicio .fx-cab img { height: 42px; margin-left: auto; padding: 8px 12px; border-radius: 14px; background: #fff; }
+.fx-inicio .fx-escena { position: relative; flex: 1 1 auto; min-height: 130px; }
+.fx-inicio .fx-escena img { position: absolute; }
+.fx-inicio .fx-escena { container-type: size; }
+.fx-inicio .fx-p { --w: min(54vw, 74cqh); left: 50%; bottom: calc(var(--w) * -.105); width: var(--w); height: auto; margin-left: calc(var(--w) / -2); }
+.fx-inicio .fx-t { left: 50%; bottom: calc(min(54vw, 74cqh) * .74 + 10px); height: 28cqh; max-height: 110px; translate: -50% 0; width: auto; }
+.fx-inicio .fx-carta { position: relative; padding: 28px var(--orilla) 0; border-radius: 34px 34px 0 0; background: #fff; color: #131a3a; }
+.fx-inicio h2 { margin: 0; font-size: clamp(1.75rem, 8vw, 2.125rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.045em; text-wrap: balance; }
+.fx-inicio .fx-carta > p { margin: 10px 0 0; font-size: 1.0625rem; line-height: 1.42; color: #4b5675; text-wrap: pretty; }
+.fx-lista { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; font-size: 1.0625rem; }
+.fx-lista li { display: flex; gap: 12px; align-items: center; }
+.fx-lista svg { flex: none; width: 24px; height: 24px; color: #2442b4; }
+.fx-inicio .fx-boton { position: sticky; bottom: 0; margin: 8px calc(var(--orilla) * -1) 0; padding: 12px var(--orilla) calc(18px + env(safe-area-inset-bottom, 0px)); background: #fff; }
+.fx-inicio button { width: 100%; min-height: 60px; border: 0; border-radius: 999px; background: #2442b4; color: #fff; font: 600 1.125rem/1.2 Geist, sans-serif; letter-spacing: -0.015em; cursor: pointer; }
+.fx-inicio .fx-conf { margin-top: 18px; padding: 12px 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-hoja > .seccion.paso { animation: fx-entra .28s cubic-bezier(.23,1,.32,1); }
+  @keyframes fx-entra { from { opacity: 0; transform: translateX(18px); } }
+  .fx-pepe.fx-salta { animation: fx-salta .5s cubic-bezier(.3,1.4,.5,1); }
+  @keyframes fx-salta { from { transform: translateY(34px); } }
+}
+
+/* Computador: a la izquierda el avance, a la derecha la hoja */
+@media (min-width: 900px) {
+  html { overflow-y: scroll; overscroll-behavior-y: none; }
+  body { --cab: 82px; --pie: 98px; padding: 0; }
+  body > .hoja { display: grid; grid-template: auto 1fr / minmax(280px, 380px) minmax(0, 640px); column-gap: clamp(40px, 6vw, 96px); justify-content: center; padding: 0 40px; min-height: 100dvh; }
+  body > .hoja > .cab { display: flex; grid-column: 1 / -1; position: sticky; top: 0; z-index: 21; box-sizing: border-box; height: var(--cab); margin: 0; padding: 24px 0 16px; background: #2442b4; }
+  .fx-lado { display: block; position: sticky; top: var(--cab); align-self: start; height: calc(100dvh - var(--cab)); overflow: clip; }
+  .fx-pepe { bottom: calc(var(--pie) - 34px); }
+  body > .hoja .pasos { position: static; margin-top: 24px; padding: 0; background: none; }
+  body > .hoja .paso-cuenta { grid-column: 2; padding: 0; }
+  body > .hoja .paso-titulo { grid-column: 1 / -1; grid-row: 3; margin-top: 24px !important; font-size: clamp(2.5rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.045em; }
+  .fx-tit { display: block; }
+  .fx-hoja { padding: 44px 48px 48px; border-radius: 40px; margin-bottom: calc(var(--pie) + 24px); align-self: start; }
+  .fx-hoja .seccion.paso { min-height: 300px; }
+  body > .barra { background: #fff; box-sizing: border-box; height: var(--pie); padding: 22px 0; }
+  body > .barra .barra-dentro { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 640px); column-gap: clamp(40px, 6vw, 96px); justify-content: center; max-width: none; padding: 0 40px; }
+  body > .barra .btn.principal { grid-column: 2; }
+  .fx-inicio { flex-direction: row; align-items: center; justify-content: center; gap: 6vw; padding: 0 6vw; }
+  .fx-inicio .fx-cab { position: absolute; top: 10px; left: 0; right: 0; padding: 14px 6vw 0; }
+  .fx-inicio .fx-escena { flex: 0 1 420px; align-self: flex-end; height: 70vh; }
+  .fx-inicio .fx-p { --w: min(34vw, 400px); }
+  .fx-inicio .fx-t { height: 150px; max-height: none; bottom: calc(min(34vw, 400px) * .74 + 16px); }
+  .fx-inicio .fx-carta { flex: 0 0 520px; padding: 44px 44px 40px; border-radius: 40px; }
+  .fx-inicio .fx-boton { position: static; margin: 28px 0 0; padding: 0; }
+  .fx-inicio h2 { font-size: 2.5rem; }
+}
+
+.fx-inicio .fx-t { animation: none; }
+
+@media (max-width: 640px) {
+  .fx-grupo { display: none; }
+  body > .hoja .fx-hoja > .seccion > .campos { grid-template-columns: 1fr 1fr; }
+  body > .hoja .fx-hoja > .seccion > .campos > .celda:not(:has(#ase_apat, #ase_amat, #ase_num, #ase_depto, #pre_lat, #pre_lon)) { grid-column: 1 / -1; }
+  body > .hoja .celda:has(#pre_lat, #pre_lon) .pista { display: none; }
+}
+.fx-inicio button.fx-segundo { min-height: 46px; margin-top: 4px; background: none; color: #2442b4; font-size: 1rem; font-weight: 500; }
+
+/* Quién recibe el pago: ya viene resuelto, no hay nada que marcar */
+html:has(#zona-mapa.completa) { overflow: hidden; }
+.fx-ben { margin-top: 24px; padding-top: 22px; border-top: 1px solid #e4ebfd; }
+.fx-ben + .nota { margin-top: 22px !important; }
+.fx-ben-q { margin: 0; padding: 0; border: 0; min-width: 0; }
+.fx-ben-q legend { padding: 0; font: 500 1.0625rem/1.3 Geist, sans-serif; color: #131a3a; }
+.fx-ben-q p { margin: 3px 0 14px; font-size: 1rem; line-height: 1.4; color: #4b5675; }
+.fx-ben-ops { display: grid; gap: 10px; }
+.fx-ben-ops input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.fx-ben-ops b { display: block; font: 500 1.0625rem/1.3 Geist, sans-serif; color: #131a3a; }
+.fx-ben .campos { margin-top: 16px !important; }
+@media (min-width: 620px) { .fx-ben-ops { grid-template-columns: 1fr 1fr; } }
+.fx-ben-ops label { position: relative; display: flex; margin: 0; cursor: pointer; }
+.fx-ben-ops .fx-caja { flex: 1; display: flex; align-items: center; gap: 13px; min-height: 70px; padding: 12px 16px; box-sizing: border-box; border: 1px solid #7f8fc4; border-radius: 18px; background: #fff; }
+.fx-ben-ops .fx-caja i { flex: none; box-sizing: border-box; width: 22px; height: 22px; border: 2px solid #7f8fc4; border-radius: 50%; background: #fff; }
+.fx-ben-ops .fx-caja span { font: 400 .9375rem/1.35 Geist, sans-serif; color: #4b5675; }
+.fx-ben-ops input:checked + .fx-caja { border-color: #2442b4; background: #eef3ff; box-shadow: inset 0 0 0 1px #2442b4; }
+.fx-ben-ops input:checked + .fx-caja i { border: 7px solid #2442b4; }
+.fx-boton button[hidden] { display: none !important; }
+.fx-ben-ops input:focus-visible + .fx-caja { outline: 3px solid #a9bdf5; outline-offset: 2px; }
+
+/* La pantalla final en computador y tableta: una hoja centrada, con los
+   botones del mismo ancho que el texto, uno bajo otro como en el teléfono. */
+html:has(#final:not([hidden])) { overflow: hidden; }
+@media (min-width: 40em) {
+  #final { padding-top: 0; }
+  #final .hoja, #final .barra-final { box-sizing: border-box; width: min(100%, 720px); max-width: 720px; margin-left: auto; margin-right: auto; }
+  #final .hoja { margin-top: 0; margin-bottom: 0; border: 0; }
+  #final .final-dentro { box-sizing: border-box; margin-top: min(25vh, 250px); padding: 40px 48px 28px; border-radius: 40px 40px 0 0; }
+  #final .final-dentro h2 { font-size: 2.25rem; }
+  #final .final-dentro::before { height: min(27vh, 245px); }
+  #final .barra-final { background: #fff; padding: 14px 0 28px; }
+  #final .barra-final .barra-dentro { flex-wrap: wrap; gap: 8px; max-width: none; padding: 0 48px; }
+  #final .barra-final .btn, #final .barra-final .btn:last-child:not(:first-child) { flex: 1 1 100%; margin: 0; }
+}
+
+/* ===== Mapa: igual que el resto del formulario ===== */
+body > .hoja #mapa { height: 250px; }
+body > .hoja #zona-mapa:not(.completa) #mapa { cursor: pointer; }
+#zona-mapa:not(.completa) :is(.leaflet-control-zoom, .mx-rotulo) { display: none; }
+.mx-abrir { position: absolute; left: 50%; bottom: 26px; z-index: 1000; translate: -50% 0; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #ffcc55; color: #131a3a; font: 600 1.0625rem/1.1 Geist, sans-serif; letter-spacing: -0.015em; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 20px rgba(9,20,60,.35); }
+.mx-abrir.hecho { background: #fff; color: #2442b4; }
+#zona-mapa:not(.completa) .leaflet-bottom.leaflet-right { right: 16px; }
+.mx-lista { margin-top: 14px; }
+.mx-fila { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 64px; padding: 8px 0; border: 0; border-bottom: 1px solid #e4ebfd; background: none; color: #131a3a; font: 500 1.0625rem/1.25 Geist, sans-serif; letter-spacing: -0.01em; text-align: left; cursor: pointer; }
+.mx-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); font-weight: 600; font-size: 1rem; color: #131a3a; }
+.mx-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-nom small { display: block; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; font-size: 0.9375rem; font-weight: 400; color: #4b5675; }
+.mx-est { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: #e6eeff; color: #2442b4; font-size: 1rem; }
+.mx-fila.hecho .mx-est { padding-right: 0; background: none; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.mx-num { position: relative; }
+.mx-num svg { position: absolute; right: -5px; bottom: -4px; width: 18px; height: 18px; padding: 2px; border-radius: 50%; background: #2442b4; box-shadow: 0 0 0 2px #fff; fill: none; stroke: #fff; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.mx-grupo { margin: 18px 0 2px; padding: 0; border: 0; background: none; color: #131a3a; font: 600 1.1875rem/1.2 Geist, sans-serif; letter-spacing: -0.03em; text-transform: none; }
+.mx-grupo ~ .mx-grupo { margin-top: 28px; }
+body > .hoja .btn.mx-otro { width: 100%; margin-top: 16px; border-color: transparent; background: #e6eeff; }
+.mx-via { margin-top: 8px; text-align: center; }
+.mx-via button { min-height: 46px; padding: 0 10px; border: 0; background: none; color: #4b5675; font: 400 1rem/1.2 Geist, sans-serif; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+.mx-via button[aria-pressed="true"] { display: none; }
+
+#zona-mapa.completa { background: #2442b4; }
+.mx-cab { padding-bottom: 6px; flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: 6px var(--orilla); padding-top: calc(6px + env(safe-area-inset-top, 0px)); color: #fff; }
+#btn-salir { display: grid; place-items: center; width: 44px; height: 46px; margin-left: -14px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+#btn-salir::before { content: ""; width: 12px; height: 12px; border-left: 2.5px solid; border-bottom: 2.5px solid; border-radius: 2px; rotate: 45deg; translate: 3px 0; }
+#mx-tit { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 46px; margin: 0; padding: 0; border: 0; background: none; color: #fff; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.03em; text-transform: none; outline: none; }
+#mx-tit i { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+#mx-tit span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#mx-cuenta { padding-left: 14px; font-size: 1rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#zona-mapa.completa .marco-mapa { border-radius: 26px 26px 0 0; overflow: hidden; background: #dfe3e8; }
+body > .hoja #zona-mapa.completa #mapa { height: auto; border-radius: 0; font-family: inherit; }
+#zona-mapa.completa .leaflet-bottom.leaflet-right { top: auto; bottom: 0; }
+#zona-mapa .leaflet-top.leaflet-left { top: auto; bottom: 12px; left: 2px; }
+#zona-mapa .leaflet-control-zoom, #zona-mapa .leaflet-control-zoom a { border: 0; }
+#zona-mapa .leaflet-control-zoom a { width: 46px !important; height: 46px !important; line-height: 46px !important; background: #fff !important; color: #131a3a; }
+#zona-mapa .leaflet-control-zoom { border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(9,20,60,.28); }
+@media (pointer: coarse) { #zona-mapa .leaflet-control-zoom { display: none; } }
+
+.mx-guia { position: absolute; left: 12px; right: 70px; top: 12px; z-index: 1000; display: flex; align-items: center; gap: 12px; min-height: 64px; max-width: 420px; padding: 10px 16px 10px 12px; border-radius: 20px; background: #fff; color: #131a3a; pointer-events: none; box-shadow: 0 6px 22px rgba(9,20,60,.28); }
+.mx-guia p { margin: 0; font-size: 1.0625rem; line-height: 1.28; letter-spacing: -0.01em; text-wrap: pretty; }
+.mx-guia b { font-weight: 600; }
+.mx-dibujo { flex: none; width: 40px; height: 40px; overflow: visible; }
+.mx-dibujo path { fill: #dfe9ff; stroke: #2442b4; stroke-width: 2; stroke-linejoin: round; opacity: 0; }
+.mx-dibujo circle { fill: #fff; stroke: #b9c8f3; stroke-width: 2.2; }
+.mx-dibujo:is(.k1,.k2,.k3,.k4) circle:nth-of-type(1), .mx-dibujo:is(.k2,.k3,.k4) circle:nth-of-type(2), .mx-dibujo:is(.k3,.k4) circle:nth-of-type(3), .mx-dibujo.k4 circle:nth-of-type(4) { fill: #2442b4; stroke: #2442b4; }
+.mx-dibujo.k4 path { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .mx-dibujo.k0 circle { animation: mx-toca 3.6s infinite; }
+  .mx-dibujo.k0 circle:nth-of-type(2) { animation-delay: .45s; }
+  .mx-dibujo.k0 circle:nth-of-type(3) { animation-delay: .9s; }
+  .mx-dibujo.k0 circle:nth-of-type(4) { animation-delay: 1.35s; }
+  .mx-dibujo.k0 path { animation: mx-cierra 3.6s infinite; }
+  @keyframes mx-toca { 0% { fill: #fff; stroke: #b9c8f3; } 5%, 50% { fill: #2442b4; stroke: #2442b4; } 62%, 100% { fill: #fff; stroke: #b9c8f3; } }
+  @keyframes mx-cierra { 0%, 44% { opacity: 0; } 50%, 76% { opacity: 1; } 84%, 100% { opacity: 0; } }
+  .mx-guia.llama { animation: mx-llama .36s; }
+  @keyframes mx-llama { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+}
+.mx-lado { position: absolute; right: 12px; top: 12px; z-index: 1000; display: grid; gap: 10px; }
+.mx-lado button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #131a3a; cursor: pointer; box-shadow: 0 4px 16px rgba(9,20,60,.28); }
+.mx-lado svg, .mx-busca svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mx-busca { position: absolute; left: 12px; right: 12px; top: 12px; z-index: 1100; max-width: 520px; padding: 8px; border-radius: 22px; background: #fff; box-shadow: 0 10px 30px rgba(9,20,60,.35); }
+.mx-busca[hidden] { display: none !important; }
+.mx-busca > div { display: flex; gap: 4px; }
+body > .hoja .mx-busca input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 0; border-radius: 14px; background: #eef3ff; font: 400 1.0625rem Geist, sans-serif; }
+.mx-busca button { display: grid; place-items: center; width: 46px; border: 0; background: none; color: #131a3a; cursor: pointer; }
+.mx-busca ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 46vh; overflow-y: auto; }
+.mx-busca li { padding: 11px 14px; border-radius: 14px; font-size: 1.0625rem; line-height: 1.3; cursor: pointer; }
+.mx-busca li + li { border-top: 1px solid #e4ebfd; }
+.mx-busca li small { display: block; font-size: 0.9375rem; color: #4b5675; }
+.mx-busca li.aviso { color: #4b5675; cursor: default; }
+.con-busca :is(.mx-guia, .mx-lado) { visibility: hidden; }
+
+#mapa path.tirador:not(.mx-halo) { pointer-events: none; }
+.mx-pie { flex: none; padding: 10px 0 calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; }
+.mx-circulos { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 5px var(--orilla) 13px; }
+.mx-circulos::-webkit-scrollbar { display: none; }
+.mx-circulos[hidden] { display: none; }
+.mx-circulos button { position: relative; flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 3px solid var(--c); border-radius: 50%; background: #fff; color: #131a3a; font: 600 1.0625rem/1 Geist, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; }
+.mx-circulos button:first-child { margin-left: auto; }
+.mx-circulos button:last-child { margin-right: auto; }
+.mx-circulos .hecho { background: var(--c); }
+.mx-circulos .aqui { outline: 3px solid #2442b4; outline-offset: 2px; }
+.mx-botones { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; padding: 0 var(--orilla); }
+.mx-botones button { min-height: 54px; padding: 0 8px; border: 0; border-radius: 999px; font: 600 1.125rem/1.15 Geist, sans-serif; letter-spacing: -0.015em; cursor: pointer; transition: transform .16s ease-out, background .16s, color .16s; }
+.mx-botones button:active { transform: scale(.97); }
+.mx-no { background: #e6eeff; color: #2442b4; font-size: 1.0625rem !important; font-weight: 500 !important; white-space: nowrap; }
+.mx-si { background: #2442b4; color: #fff; }
+.mx-si[aria-disabled="true"] { background: #e9ecf4; color: #6b7392; }
+
+.leaflet-tooltip.mx-rotulo { padding: 4px 10px; border: 0; border-radius: 999px; background: #fff; color: #131a3a; font: 600 0.875rem/1.2 Geist, sans-serif; letter-spacing: -0.01em; box-shadow: 0 2px 10px rgba(9,20,60,.35); }
+.leaflet-tooltip.mx-rotulo.mx-callado { visibility: hidden; }
+.leaflet-tooltip.rotulo-referencia { border-radius: 999px; padding: 6px 12px; background: #131a3a; font-size: 0.875rem; }
+.leaflet-tooltip-top.rotulo-referencia::before { border-top-color: #131a3a; }
+
+/* Agregar un potrero: una pantalla más del formulario */
+#zona-mapa .ficha-potrero { inset: 0; z-index: 1200; max-height: none; display: flex; flex-direction: column; gap: 14px; padding: 22px var(--orilla) 0; border: 0; border-radius: 26px 26px 0 0; background: #fff; color: #131a3a; box-shadow: none; }
+#zona-mapa .ficha-potrero[hidden] { display: none; }
+#zona-mapa .ficha-potrero > b { display: none; }
+#zona-mapa.con-ficha .mx-pie { display: none !important; }
+#zona-mapa .ficha-potrero label, #zona-mapa .ficha-monto { gap: 6px; font-size: 1rem; font-weight: 500; color: #131a3a; }
+#zona-mapa .ficha-potrero input { background: #fff; color: #131a3a; width: 100%; }
+#zona-mapa .ficha-potrero input::placeholder { color: #6b7392; }
+#zona-mapa .ficha-par { gap: 10px; }
+#zona-mapa .ficha-monto b { min-height: 50px; color: #131a3a; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; }
+#zona-mapa .ficha-monto { align-self: start; }
+#zona-mapa .ficha-aviso { font-size: 1rem; line-height: 1.4; color: #4b5675; }
+#zona-mapa .ficha-sug { background: #fff; border: 0; border-radius: 16px; padding: 6px; box-shadow: 0 18px 40px rgba(9,20,82,.28); }
+#zona-mapa .ficha-sug li { color: #131a3a; border-radius: 12px; font-size: 1rem; }
+#zona-mapa .ficha-sug li small { color: #4b5675; }
+#zona-mapa .ficha-sugerible li.activa, #zona-mapa .ficha-sug li:hover { background-color: #eef3ff; }
+#zona-mapa .ficha-sugerible li.puesta { background-image: none; font-weight: 600; }
+#zona-mapa .ficha-sugerible .abre-lista { height: 48px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%232442b4' stroke-width='1.7'/></svg>"); }
+#zona-mapa .ficha-pie { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; margin: auto calc(var(--orilla) * -1) 0; padding: 10px var(--orilla) calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; }
+body > .hoja #zona-mapa .ficha-pie .btn { min-height: 54px; border: 0; font-size: 1.0625rem; background: #e6eeff; color: #2442b4; }
+body > .hoja #zona-mapa .ficha-pie .btn.principal { background: #2442b4; color: #fff; font-size: 1.125rem; font-weight: 600; opacity: 1; }
+body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4; color: #6b7392; }
+@media (max-width: 359px) { .mx-botones { grid-template-columns: 1fr 1fr; } .mx-no { font-size: 1rem !important; } }
+@media (min-width: 900px) {
+  body > .hoja #mapa { height: 320px; }
+  .mx-cab, .mx-botones { width: 100%; max-width: 720px; margin-inline: auto; }
+  .mx-cab { padding-bottom: 8px; }
+  #mx-tit { font-size: 1.375rem; }
+  .mx-guia { left: 20px; top: 20px; }
+  .mx-lado { right: 20px; top: 20px; }
+  .mx-busca { left: auto; right: 20px; top: 20px; width: 420px; }
+  #zona-mapa .ficha-potrero { padding-inline: max(var(--orilla), calc(50% - 300px)); }
+  #zona-mapa .ficha-pie { margin-inline: 0; padding-inline: 0; }
+}
+</style>
 </head>
 <body>
+<div class="fx-inicio" id="fx-inicio"><div class="fx-cab"><a class="fx-marca" href="/"><i aria-hidden="true"></i>Silvia Rodríguez</a><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATUAAADACAMAAABS6QQoAAAAwFBMVEX///////7+/////v/+/v/+/v7+/v39/v3+/f39/f79/f39/fz9+/r8/fz7/fz6+/vx8vLj7efa5t/a3ty+18i9vr6Sq52impyUlZeTlZeTlJeTlJaTlJVgm3iTk5WSk5aSk5WSk5SRk5WQkZSPkJKNjpCMjY9+i4UPbjQGaiwFaSsEaSsFaCoCbC0CaCkCaCgCZygBaSoBZykBZygBZycAainHDSLWABXLABjIAAsCZScAZicAZSUAYyMAXhwYVR2q3LCdAAAVlElEQVR42u1dC3fiOLI2EOHgjPEbO+3QOBj78BriTbI799KB+f//aqsk2fgFyOlke7ej6knP6WDKpU+leqlkK8r/PBHdGI91Ve3/J29qWIJkCLHrK6YgP7M69r6wICcOpmHoJxYqwKcS0u/13oNDvxMQ9nIlQMvlylFUgZuPlelehONyP63wMxR3u+pES0ZToMnEdfis3hrGWBt0B03tWcuVkOArF1Hbvv14EyFh1I47AW5PxwZqBzE5SnQAOjL6gfhNXGuMzPSx2hk1xVoKCfDjSFFbZbtMgJ7EUVsJsFvVUBsDatusEz29ZLvdbrvZrNabXfaG+B0Au4lL1/5YhYXa64TamwgQuwNFbf3j6eUqZa/PtjBq6+v8XjY11HRAbffyE7TbbdarHWL3BsjZ4BtUo4PKMdRE7vNbocbl3K03GSC3mk6cG5BG70vUBIHbrNdvaOkmtqIMBHH76qi9vLy+vmSb9evxuJy6Y2Vg6ESiJkzb7Ru4h4mJDlqiJrxUs6ftBhRuYig3qkStk8JtDselB+qm3t5I1MRpsz0cpzBSQ5OodfAN2XZ93E9NxehL1MRR2728bp6PS1fpX4hCJGpttD4cwCsYPYlaF3rebo9TSxlL1DqGIStcpcaZ6qVE7RytDitPMYhErVuCun07TBRdotbJtGXZJjtOlPFAotbVvAFsbYtUonZpHNvs4LVl8xK1y4nCfuu22DaJ2pU7H5Z2c5FK1K6o2/q4NMd3ErWODmEN9zYkah1R222PnjIeqhK1bqXKw9Iaj4cStW7qhmtUl7rWOf6AsRsSta7hx3E6rmRWvz1quxNlPwGbV4l1f3fUMtpKhPT29rJbrzcbwO75uXusa5BSre13R+1pWdDqFZuwDi+b1bazaUNlK2UIvzdqIIhrcrJs151MpssVILfbZB3T+OMS2lJ7XwW1nV3vkbW96fJwfNuAkF1iXRj++Kvo2kvmEJ1QUlVNB8Kvm+50eXxbZd3caGmL9PdHTanuovdVgzYYT1fHTYfgZfe2tPrql0VNgeYXCpw9hWXaRdkmpyX6Kai9ZM/OQBtcp/HgF6AGNFBUQGCyFLr5SQTyqahBPGkrfaHzBtDN/AtQQ+DGhuIsj8Lalr0uT+vnc1Zo9ue/BOnvf25/DWr90ciAsR83r6Klj+Npn+9zUNv/+a//F6K//v5z/2tQUwb9PoNNMNDdYuVj8Mmo/fV/IvTX3//8Vagxb2Qv9zvBZqPD0lR4oPu1USOG4h23otvKewh0JWpKnwBsU7E1mu1XuKUsVyjl1LdXe7EaUmnb5aujpqGyrTPBiO2mTyRqOH4DlU0INeoOJGr5ahPLT16yH+v8JKJETe97x82z2BLNq0USNSKKALiD3IlK1JQhEQw+1kVOJVFTDFHDhlLIFVqkVZ6YrknUaofod6KoyRVaMLPFINgcl4rMQ4uAzVwKcdsdlwYrtkrUlMGNIYjaQaJ2Qk1Xlkdh1IhEjdWLOqBmStQ49RC1jVyhn6drErXTbrwoatAiI1Er0ndBH4rxmqyvcbrDx4LtZG7QOTdYv2YStc556FHmod1Rm8j62jtQE6yvrYtmLIlaX9SFvpy6TCVqquLud0JNeT9WttyjKnhNxBYopqF9iRrv9YAFuhV0oX31RqKGiQHuGmwz0aN7vA1cdizcTcV6sbKt7Ck6besJqhq0zW7tvMX0a/ev9TXVQqsm0pv7BLsGPSJR66t3wk1/2M08/fxu5v8FXbs1MOrIRFHzimMaX7cHHBo8ALTD9ikTPhL0yecN9v/wPTGaHn7VeQMVHlM6ObzuOpxt0T73HFW2txXlv/tsi2oo4+nxafeuQ9yfhFrm/CFCxh9iwdKHo4bHqBy4d/YqfmbP7JMvfGZvOB4DZtZkdVwLaxp9L4WhfFHUCLzkZoTjgPN6+02Hp+g+VR7p8fujZlAC/dJ1lS0xawJHag+r3etLh3PvUzhW+mWeFpBZlRuatjuF09vHt/XuNev4QI+x8mVQ20xOBHgt4WH8cAS54yMW8AFPBul/naegvB4rdHiBB6Hs5LNjromywZdprdf4s93u8G1IXSEDhYXnFOk9+XSnbg+u21ce5iFRE1rkGKvpo75ErZMrgLydyKfWvcMVqPJpnJ0fWdd40YFE7fqj10xNk6h1ol3rI60lapdHXX72iURNkE5HQiVqnZ6Ua9xK1Dpq2hSec9eTqHUEzVD1W1Wi1skRTHX1rqcOJGodQg5svBr35DuCOgW3e2jCHY3kW7zE3/n7zN58ppG+fGOcaLzxDG9JvvSWPYlaCz1tj9vJ7SXQJGr11fm8pi+r1cfyXbWifhNitD19obQu3yYtbtE2L8ctWDRVl+/gFvSb2W7zBm9EdqBXV1claiK0z9Zgz1b49m19qAwUiZoIf4g1jsspNN3pImJL1F52m/XLAczZxAR5xiLP4f7iqIEpW4MxO+6XEwfPHmjX1+YXR22Hr77ZH3FhThzwmbc6UYTpy6GW7XabzWa9eztAr8xqOfWwVevG0IeK8nmordbQZnKdNuKoifBb1VAz4EznuiOt8LVKu+z1cKDNRUvQMZc2t90Z+uimP+iKWiYk+J6idjiKkSOMmhg1UDu+iw5vW4BrOvFci0WyupjTbJwptTLBOyJq1lSQLIUIzZknyG9S4TfqO9OuhH1/nuvalpE3NUM021feRfDINtHb2u+8xcfQTeUf6s+wGmKbrjrsk5+QZtBJcF2MNFGeRBNhpzbXkd6RxmODNjSr5OZDZlETvK8iSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIk6SOJ0D+fwRjpv2ugovIQ/nN+aBqjcwzJRTrPVkeOlDlRLnIW/qiTAPUx4pXkgjDlXUq87CIkNe4fNqu1/3+iyl1FLv+cCMlS/ZiMSENfcZPYdNgzDl2HtkzcDqrb0T1iWuZZssxzmFG2vo9PWKSMidZ8Sbt1loXBuVeGoLdJQPsWUIHImTWpsYdBcWFcx+TXn4FsyK+mkNjNi0EHFcP1H9KcIt+z8ddVloafxOdolnpKYxWBmKbrB0maJkjA+NHHPqnaHGuKk87jOGqywNfOLoD7PPVLD10jihk0BAgDgAKB0Fs1CMwEvAPH8XyUggmTBJ5jnLVZML0Wu5pSwpiXVyq5VRw/TeZBEMIf+C9K0oXv3Cl11OLoHAUtQ4ap8II0jUPkGdK/o0W6wAm5rULjJCGwSJosoNUH7xkmfmmiEbV5XQAADoYY4KS0NVcQHTDzURgqCkoTwhd812iHDbplvAVeTUWHH7g48MwSyKRveOkCPwnjKA4jkBOuBJaWUkctFEWN+mIQM76nX+Fwx1EYzAA3s3It6lp4DvgCNdKr6FqLDDDEOI08vQUH+I3twxiD2hfi1Hda1K2nKXaQAlila/HiwNVLC9RLw5DfF6HlLJO5Z5QXaRfUYM1rdCr4LcOcLf4j9e2y4eaohZdRU66iRuWAdW70RjVDDr097iJhwoQR030+yEXiaUrdReqKM18EHCykE8gWv5QoXsquiOgyThZ0hI84PEdpQW3eQg3UiHGaipjzjbisIKpdWkfvRy0sU/DA7pZ6es0ga0T30ogLEy0SNsh7dv03gHlQXdTkxgwWeIvwfsGsWsynP0h9xhsMbjz/ht9PH9iThMEGxiFbMpUGrBy1oI1qRglB4zMEBoHy9f04XVDc7hPPIB+BWlIQjo0KHdEJ1KrOTs2FuQcRqDf36SDxVzNAwqjpJtOjORgzjkiQJsgcLBhrfoQlTC8BQ+ZxO2bYYMTj+/vYN5UGamEc2NciD/CePcoUxgZK7ZpMJsNyfRQVMDCUpl3rjFrsO5adk+N6PschDsp2E7xnsZhAGI93VtJBzsJ2m2xRRvfgEdnFBEKBJAlARJch0uMiAGh0uMzgmMAyWDjVCIXpGsp0NaRWXC5nErhGHsojC3AQoPyt3qArauHCr15seo90tDVlQ/YBMwwxesEivQMvyRcPgFG684jrEWoNyyUwCATJI7CBrLVcY24fRNAJb9DH8A1Ywr2rsQ+g9kBRo9hWqZKfwFgfqBkJEvDDPW5m4Fs65Rvbyh/Kh6BmlO6PQjthzMZilFnA1YUwis71gg7SCRb4yWweV7uOfQoJWHUel9DhaU4A080w4jOB86NWtEVxTEJaIo+4pimtmYiXcjnNWvQE//Kcxu/ejVpTxdkaLYHALRDyMKtrB663KKAhGNqb0kc0MA1RPUgleLEK50jYYgIlrWY6Lam+MGqKnXADYzVOs5JmyvNRqAFvplZBepoYzC5mwOKhTRgIy6hbicOk/A3GPq6z18tZNUUtrDsepRHEdECNqRpV8UEzSteUT0IN78zWllvCwEu/cWGaR4TgmAP/1Cshwp1NUFtsJTOUG240ffrwIhyCqOUJDw3oRUoVH4oaXzinpQTXPlAObfmpNjJ8atoqo2IDRez1W9L61JQR8wZs2Sv6paKTMGouNyTOr0AtZKhpFd5nhdH551U3Sr3B9yiCbOu2FZEiZATJXBpTjM6VnQrUGj5UJS3LpDmoT0eNj7dk1zSGI/W37TESq0mUb174j5iHsM263Q3Oz/2cxYABLYcgs3pxrYyace2lxH4c1qOmvEyc05128+Go9e4UkyU+hQ9FYZKGMNUiA4MImZGTAwl5xhz7LguLtbrftxbRjKVkMRSdWCFJ0bQzqEVBy8taSgUXwkUvu6VWdG8+GLWelivWyftpeQyfnhMmX8Jlw0NuinSQ1sygmqrW3SONcsK8HgGZNq/ANdSSRbmQIzXp0Szpt01ztji0SkgaLTh/AGol7cWvUtNQjj21XG3m1hnUCLsD3KIkLjH9JMirSSFk8DMo0+pKpTKKSrrIyyhYR6AVuGZ5L8/ewwbNShN1x91LZfIUc1HD2Tc+OqMiFgVtDtWaAgCtRZh2u152FwRe4u2XNImWaRNawayEvZBkLcoVMKgkYe1QI0SoKlkW6qTyRkW0sFIiiT8ANcjeTwTJe5w0ah7DEmrnziYz1IKKkyW0lBuhKsW5yiW0gqmVPQJsG8AKPlUvQX/SoDV7b9O1eQm1UQm1/rk6YsUmvbtSVLUVSZhXMPRSNHpN15SS5avmT7b3ALsCZUgWUIqr2ja+FZHExWX3cc2e56glTbsWVXStbYWedO3jUIv4HgDjC2WfkNVyT5FCIUx0TteKFZra9WI0brdEabqIckSw4mmQlj04qL/lk3aqwVVRC9veglZGzUrqKXTFrsV11PhuS5j87L4BiJfGlYJnHkSEUPUanUuaF1E94z9th1q48kHmgG6nsFJc5TIWayByizSvO3mENKuSpnItoWI3KCfEJR/qxx+GWmEiOGzpIzgxopMWYdyzkQfPKFvWMIMfiqlQbVzwUGRRd8aEMOB023tk6hI9lifgUn2tXA5gqV3bgivC9xpqdLrpMmxGUzkv7UIFnAelC7bZWt6zJKqfz4hy5hV3LMaDPPVMzwLVJahCR2HUWuUo9n7B8Sb3UbV40CEP9Xg9wKhoMieKaQ01iy0w32jbYA4aeUaOGmwcc2LLEKCpF1S4MGH0vf1pB3nN8lzywMupMHhv0TDIDc00qSDVirogalqRELcmzHoLarlPtJqlN+88agWPPkub2jIAvvpbN1tZ9u4VpQbtUk2/0IWSgarZQXyUS+7W3lUpyqdFCDUAh89Rw/gQrShGN1A78QDrdz//HoXf4/umRvGMJnpoUzamamwDqLEJXqE7lbcexBbfeqAwVTfsSbEd/v6qJH67+dybccOuQUyQ25Y7MqzVWqlZq+061VEbQD6SfpvRknttk66wF8BcJ3U7TrRC1PKE9XqAB0hS5jTUWD0lRw28CFYktRbUwvesUGrduXl2mhVwo4naHd9FovXW2gLFfBBGPGx66TIPWrjJt6dIw6WHrUEDydN9uh1V+mwIBsrBmIKUa0OEoRZZ3Ayxbodyf5ael/e87t6gNL9xWOuiwNlurtBhPjLkrVV3T+6bRqm15mEy4XCitNbQAlWAlCFFWcAOzfIoqfQJbNXDRnclEdf4ngSza3SfJlgsaL8M3/rTcs9StSfnq5Ko62ptWDMKW+xqjC9MFq1LmF7TFdEaXzDLC8rYnjiijsuJeQ3LvIYaTQJC6iJqk0pQu7/NGWwmq/6jvFSW9Pt8xpKwQtV6AxWlCakmQYmcD48U5c0RWjRaFIH6G+0zysliRriqV3mUawg0SIKSUNgiuHlp0dG4p+nA6W73jO4VBacSkukl8/a98RZdywuwzRAC9CKM7xmj8iBRFm5IAnNASv1EtHKGfTPO6QY6jTxCxh4mgm9MYyUXWgLhzZyQHgQJpFN1cS9UJbFgpjUjBmqFsVxnmdDz6GCMzbOOWthDKk0Fjm1Z9GI2qPpmUTtqGt83uYf1MazFUU7Ce2PoIEEaxn7BRx6Xe3VyI4uaxEU3TOy1mOVqD9dqboxfBr8dPELDCAaO0NyIH8/q4ubZe9pKvl59gyxbc7SBBDJbyK6/LfLenBlMkVfd0MVlFPDeKEj74jn+zXEHGO5611AjvEEQig5BbT3jlkoS4wZe9B37m5LoPlrkzTTAJq7wvyNQW+PVRiY6IAKFs2A2P+kRwXa4WfidtynF8QK7NWmzzfeqjTxVitp6iuIKasAW2tfm93ltCntAH1k15SEKvjWKUDRwSuj2RcQuy0svUMRwG+FkawVcK/bG/PoWJWhbmNznLWshL5fQ7WNYtXbNEEIekORVWrgKZWdljxjbj4Z5HuDFabmMxPvnYtwP1AR7JaOkhhooqYvtho3CxLcwoQVPrZ6OlMqnpS6+JHEbDb/tqN1oIzDYj22mjXGPg7DRXQkGwWzmE7RK20AE2xVNFvNhoxIUkmLWsVpchxYA9aGGWhCeITBUddRGwBbqoTgfBV/QOigSO82NV0JnL0mi08ho6yx6sruW5ANvWWspwC2qACWESr9dV09s1w7K9Wo6yAWw7yvVt9/QoxFYpU2T6IQIrsMEo5GiiIC2i/U7w+KkGyWLlHqbyhz0ekaQnqWkatfyUic2iaUL2s+MFSrab2yfafTHhhwvAtsXz3DkUZzX6ltSNlbFrXtzSDq5OIHZaygozAoru2KD6YyzN9tlIdTFYkmSNilH2Cod11t48ZtYWAOzB2WXxyBvE69ldN5F0lqPOdBK54K3aTK+Z/oiCJs9z6f7ZDDR/pnOdizqM2rZe+fkNNEgrF7N+11jzl47W4NgJUnsSMUCN235ryNyywpwpmWD26cHHhqnYG66n0phnTCGadMNEcvUGN+zJ1O04elyyxxeOkVx7YBOiwrd6rTt0eLCELbFefaYBi1u6iYEQRh99JrnL3D9kbJ9Ju3dDV3PUfWQbUWp1SvH2yqGFDoAeh3PXV06U0WlqTRNXe35JK1X/xtvqCvX2uB0wgAAAABJRU5ErkJggg==" alt="HDI Seguros"></div>
+<div class="fx-escena" aria-hidden="true"><img class="fx-t" src="img/objeto-trigo.webp" alt=""><img class="fx-p" src="img/pepe-asoma-grande.webp" alt=""></div>
+<div class="fx-carta"><h2>Seguro contra incendio de sementeras</h2><p>Llena la solicitud, fírmala aquí mismo y nosotros la gestionamos con HDI. Ten a mano:</p>
+<ul class="fx-lista"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e6eeff" stroke="none"/><path d="M7.5 12.4l3 3 6-6.4"/></svg>Tu RUT y tu dirección</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e6eeff" stroke="none"/><path d="M7.5 12.4l3 3 6-6.4"/></svg>El rol del predio</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e6eeff" stroke="none"/><path d="M7.5 12.4l3 3 6-6.4"/></svg>Las hectáreas y el rinde de cada potrero</li></ul>
+<div class="fx-conf"><img src="img/silvia-cara.webp" width="160" height="160" alt=""><div><b>Silvia Rodríguez <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2442b4" d="m12 1.5 2.7 2 3.35-.1.95 3.2 2.75 1.9L20.6 12l1.15 3.5L19 17.4l-.95 3.2-3.35-.1-2.7 2-2.7-2-3.35.1L5 17.4l-2.75-1.9L3.4 12 2.25 8.5 5 6.6l.95-3.2 3.35.1z"/><path d="m8 12.2 2.8 2.8 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Corredores de seguros <a href="https://www.cmfchile.cl/institucional/mercados/consulta_busqueda.php?entidad_web=G&amp;valor=10816054-3&amp;boton_busqueda=" target="_blank" rel="noopener">con registro CMF</a></div></div><div class="fx-boton"><button type="button" id="fx-comenzar">Comenzar</button><button type="button" class="fx-segundo" id="fx-ejemplo" hidden>Probar con datos de ejemplo</button></div></div></div>
+
 
 <div class="simulacion" id="cinta-prueba" hidden><b>Versión de prueba.</b> Nada de lo que escribas se envía ni se guarda todavía.</div>
 
@@ -1431,7 +1802,7 @@
        de Silvia, a la izquierda. El documento que se envía lleva los dos, en
        el mismo orden; los toma por su id. -->
   <div class="cab">
-    <img class="logo-hdi" id="logo-hdi" src="data:image/png;base64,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" alt="HDI Seguros">
+    <a class="fx-marca" href="/"><i aria-hidden="true"></i>Silvia Rodríguez</a><img class="logo-hdi" id="logo-hdi" src="data:image/png;base64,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" alt="HDI Seguros">
     <!-- Sólo aparece abriendo la página con ?prueba al final. Estaba en una
          franja arriba de todo, y esa franja corría la página hacia abajo: al
          probar en el teléfono no se veía la pantalla del tamaño que la va a
@@ -1446,8 +1817,8 @@
 
   <h1>Solicitud de Seguro de Incendio de Sementeras</h1>
 
-  <nav class="pasos" aria-label="Avance de la solicitud">
-    <div class="pasos-riel">
+  <div class="fx-lado"><nav class="pasos" aria-label="Avance de la solicitud">
+    <button type="button" class="btn" id="btn-atras" hidden aria-label="Atrás">Atrás</button><div class="pasos-riel">
       <span class="pasos-alcance" aria-hidden="true"></span>
       <span class="pasos-avance" id="pasos-avance" aria-hidden="true"></span>
       <ol class="pasos-lista" id="pasos-lista"></ol>
@@ -1459,11 +1830,13 @@
          teléfono de 360 px «Dónde está cada potrero» ocupa casi todo el ancho. -->
     <div class="paso-fila">
       <p class="paso-cuenta" id="paso-cuenta"></p>
-      <button type="button" class="limpiar" id="btn-limpiar">Limpiar formulario</button>
+      
     </div>
     <h2 class="paso-titulo" id="paso-titulo"></h2>
     <p class="pasos-pista" id="pasos-pista" hidden>Toca un número para volver a un paso ya hecho.</p>
   </nav>
+<div class="fx-tit"><img class="fx-pepe" src="img/pepe-asoma-grande.webp" width="1179" height="978" alt=""></div></div>
+<div class="fx-hoja">
 
   <!-- 1 -->
   <section class="seccion paso" data-titulo="Quién se asegura" aria-labelledby="paso-titulo">
@@ -1476,8 +1849,7 @@
          gente abre el enlace sin conocer a la corredora; decirlo antes de
          pedir el RUT y el teléfono es lo que más confianza da
          (docs/CONFIANZA_Y_VISTA_PREVIA.md). -->
-    <p class="nota">Lo que escribas le llega a Silvia Rodríguez, corredora de seguros,
-      que lo usa para cotizar y tramitar tu seguro con HDI Seguros.</p>
+    
 
     <div class="eleccion">
       <span class="eleccion-rotulo" id="rot-tipo">El seguro va a nombre de</span>
@@ -1488,7 +1860,8 @@
     </div>
 
     <div class="campos">
-      <label class="celda ancho"><span id="et-nombre">Nombres</span>
+      <h3 class="fx-grupo">Tus datos</h3>
+<label class="celda ancho"><span id="et-nombre">Nombres</span>
         <input type="text" id="ase_nombre" data-mayus autocapitalize="characters" maxlength="50" autocomplete="given-name" required></label>
       <label class="celda solo-persona"><span>Apellido paterno</span>
         <input type="text" id="ase_apat" data-mayus autocapitalize="characters" maxlength="50" autocomplete="family-name"></label>
@@ -1505,7 +1878,8 @@
            el guion alcanzara a limpiar. Pegar «+56 9 9886 4212» dejaba
            «5699 88», y teclear el 9 otra vez —«9 9886 4212»— dejaba
            «9988 6421», con el último número comido y sin avisar. -->
-      <label class="celda"><span>Teléfono</span>
+      <h3 class="fx-grupo">Cómo te contactamos</h3>
+<label class="celda"><span>Teléfono</span>
         <span class="con-prefijo">
           <span class="prefijo">+56 9</span>
           <input type="tel" id="ase_fono" inputmode="numeric" autocomplete="tel-national"
@@ -1513,7 +1887,8 @@
         </span></label>
       <label class="celda ancho"><span>Correo electrónico <span class="pista">— acá te llega tu copia</span></span>
         <input type="email" id="ase_mail" inputmode="email" autocomplete="email" required></label>
-      <label class="celda ancho"><span>Dirección comercial <span class="pista solo-persona">— o la de tu casa</span></span>
+      <h3 class="fx-grupo">Tu dirección</h3>
+<label class="celda ancho"><span>Dirección comercial <span class="pista solo-persona">— o la de tu casa</span></span>
         <input type="text" id="ase_dir" data-mayus autocapitalize="characters" maxlength="100" autocomplete="street-address"></label>
       <label class="celda"><span>N° <span class="pista">— o s/n</span></span>
         <input type="text" id="ase_num" data-mayus autocapitalize="characters" maxlength="10" placeholder="s/n"></label>
@@ -1534,23 +1909,20 @@
          seguro va a nombre de" y decía "El seguro va a favor de": leídas
          seguidas parecían la misma pregunta hecha dos veces. Son distintas:
          una es de quién es el seguro, la otra es quién cobra si se quema. -->
-    <div class="aparte">
-      <h3 class="aparte-tit">Beneficiario</h3>
-      <p class="nota">Es quien recibe el pago del seguro. Lo normal es que sea el mismo
-        asegurado: en ese caso no marques nada.</p>
-      <div class="confirmo">
-        <input type="checkbox" id="hay-beneficiario">
-        <label for="hay-beneficiario">El beneficiario es otro: un banco u otra persona
-          <br><span class="pista">Márcala sólo si un banco, o quien financió la siembra, te pidió quedar como beneficiario.</span></label>
-      </div>
+    <div class="fx-ben"><input type="checkbox" id="hay-beneficiario" hidden>
+      <fieldset class="fx-ben-q"><legend>¿Quién es el beneficiario?</legend>
+        <p>Es quien recibe el pago del seguro.</p>
+        <div class="fx-ben-ops">
+          <label><input type="radio" name="fx-ben" value="no" checked><span class="fx-caja"><i aria-hidden="true"></i><span><b>Yo</b>Contrato el seguro y recibo el pago</span></span></label>
+          <label><input type="radio" name="fx-ben" value="si"><span class="fx-caja"><i aria-hidden="true"></i><span><b>Otro</b>Un banco o quien financió la siembra</span></span></label>
+        </div></fieldset>
       <div class="campos" id="campos-beneficiario" hidden>
         <label class="celda"><span>Nombre del beneficiario</span>
           <input type="text" id="ben_nombre" data-mayus autocapitalize="characters"></label>
         <label class="celda"><span>RUT del beneficiario</span>
           <input type="text" id="ben_rut" data-mayus autocapitalize="characters"></label>
-      </div>
-    </div>
-  </section>
+      </div></div>
+  <p class="nota" style="margin:20px 0 0">Lo que escribas le llega a Silvia Rodríguez y su equipo, que lo usan para cotizar y gestionar tu seguro con HDI Seguros.</p></section>
 
   <!-- 3 -->
   <section class="seccion paso" data-titulo="El predio" aria-labelledby="paso-titulo">
@@ -1669,80 +2041,38 @@
 
   <!-- 4 -->
   <section class="seccion paso" data-titulo="Dónde está cada potrero" aria-labelledby="paso-titulo">
-    <p class="nota" id="nota-via">HDI pide un croquis con la ubicación de la siembra.</p>
-
-    <!-- Decían "Lo marco en el mapa" y "Ya tengo una imagen": tan largas que
-         en el teléfono se ponían una encima de la otra y dejaban de leerse
-         como dos caras de la misma elección. Cortas y del mismo ancho. -->
-    <div class="eleccion">
-      <span class="eleccion-rotulo" id="rot-croquis">¿Cómo entregas el croquis?</span>
-      <div class="pildoras par" id="via-croquis" role="group" aria-labelledby="rot-croquis">
-        <button type="button" data-via="mapa" aria-pressed="true">Lo dibujo</button>
-        <button type="button" data-via="imagen" aria-pressed="false">Subo una foto</button>
-      </div>
-    </div>
-
+    <p class="nota" id="nota-via"></p>
     <div id="via-imagen" hidden>
-      <p class="nota">Sube la foto donde se vea dónde está la siembra.</p>
       <div class="croquis-caja">
         <button type="button" class="btn principal" id="btn-croquis">Elegir la foto</button>
-        <p id="croquis-nombre-2">Todavía no hay croquis.</p>
+        <p id="croquis-nombre-2">Una foto donde se vea dónde está la siembra.</p>
       </div>
     </div>
-
     <div id="via-mapa">
-
-    <!-- Hubo un botón «Abrir el mapa y marcar» acá. Sobra: el mapa se abre
-         tocándolo, y lo dice encima de él. Un botón que repite lo que ya se
-         puede hacer es una decisión de más. -->
-    <p class="mapa-ayuda solo-chico" id="mapa-ayuda">Toca el mapa y marca las esquinas de cada potrero. El croquis se arma solo.</p>
-
+    <p id="mapa-ayuda" hidden></p>
     <div id="zona-mapa">
-      <!-- El "Listo" tenía una barra entera para él solo: 62 px de mapa
-           gastados en un botón. Va en la misma fila del buscador, y el
-           buscador pierde la palabra "Buscar" a cambio de una lupa. En esta
-           pantalla lo único que importa es el mapa. -->
-      <div class="cinta buscador solo-grande">
-        <input type="search" id="buscar" aria-label="Buscar un lugar en el mapa" placeholder="Buscar un lugar"
-               autocomplete="off" enterkeyhint="search">
-        <button type="button" class="btn redondo" id="btn-buscar" aria-label="Buscar" title="Buscar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L21 21"/>
-          </svg>
-        </button>
-        <button type="button" class="btn principal" id="btn-salir">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>
-          Listo
-        </button>
+      <div class="mx-cab solo-grande">
+        <button type="button" id="btn-salir" aria-label="Volver al formulario"></button>
+        <h2 id="mx-tit" tabindex="-1"></h2>
+        <span id="mx-cuenta"></span>
       </div>
-
-      <ul class="resultados" id="resultados" hidden></ul>
-
-      <!-- Arriba del mapa no va nada más que los potreros: con cuatro o cinco
-           la fila se llena y necesita correrse de lado. El total de hectáreas
-           se fue a la banda de abajo, que ya muestra cifras. -->
-      <!-- El «+» va FUERA de la fila que se corre: con quince potreros, el
-           botón de agregar quedaba al final de un scroll y no se encontraba.
-           Los números se corren por debajo y él se queda fijo a la derecha. -->
-      <div class="turnos-fila solo-grande">
-        <div class="turnos" id="turnos"></div>
-        <button type="button" class="mas" id="btn-mas-potrero"
-                title="Agregar otro potrero" aria-label="Agregar otro potrero">+</button>
-      </div>
-
       <div class="marco-mapa">
         <div id="mapa"></div>
-        <p class="pista-flotante" id="pista" hidden></p>
-        <!-- El mapa chico es una miniatura: tocarlo abre el grande. Antes
-             tocarlo clavaba el punto azul del predio, que no es lo que nadie
-             espera al tocar un mapa. -->
-        <span class="toca-mapa solo-chico">Toca el mapa para marcar</span>
-
-        <!-- Un potrero que nace acá dentro no tiene nombre ni cultivo, y sin
-             cultivo no hay precio. En vez de mandar a la persona de vuelta al
-             formulario —perdiendo el lugar del mapa— se le piden las tres
-             cosas acá mismo, apenas termina de dibujarlo. Va arriba y no
-             abajo porque abajo lo tapa el teclado del teléfono. -->
+        <p id="pista" hidden></p>
+        <button type="button" class="mx-abrir solo-chico" id="mx-abrir">Marcar en el mapa</button>
+        <div class="mx-guia solo-grande" id="mx-guia">
+          <svg class="mx-dibujo" id="mx-dibujo" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 12 35 8l2 26-28 3z"/><circle cx="8" cy="12" r="4.5"/><circle cx="35" cy="8" r="4.5"/><circle cx="37" cy="34" r="4.5"/><circle cx="9" cy="37" r="4.5"/></svg>
+          <p id="mx-texto" aria-live="polite"></p>
+        </div>
+        <div class="mx-lado solo-grande">
+          <button type="button" id="mx-lupa" aria-label="Buscar un lugar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 21 21"/></svg></button>
+          <button type="button" id="mx-ir" aria-label="Volver a mi predio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 1.8v3.7M12 18.5v3.7M1.8 12h3.7M18.5 12h3.7"/></svg></button>
+        </div>
+        <div class="mx-busca solo-grande" id="mx-busca" hidden>
+          <div><input type="search" id="buscar" aria-label="Buscar un lugar en el mapa" placeholder="Comuna o pueblo" autocomplete="off" enterkeyhint="search">
+          <button type="button" id="mx-cerrar-busca" aria-label="Cerrar el buscador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+          <ul id="resultados" hidden></ul>
+        </div>
         <div class="ficha-potrero" id="ficha-potrero" hidden>
           <b id="ficha-tit">Potrero nuevo</b>
           <label><span>Nombre</span>
@@ -1767,69 +2097,23 @@
               <input type="text" id="ficha-precio" inputmode="decimal" enterkeyhint="done"></label>
             <p class="ficha-monto"><span>Monto</span><b id="ficha-monto">UF 0,00</b></p>
           </div>
-          <p class="ficha-aviso" id="ficha-aviso">Faltan el cultivo y el rinde: sin ellos no se calcula el monto.</p>
+          <p class="ficha-aviso" id="ficha-aviso">Para agregarlo, escribe al menos el cultivo y el rinde.</p>
           <div class="ficha-pie">
             <button type="button" class="btn" id="ficha-despues">Cancelar</button>
-            <button type="button" class="btn principal" id="ficha-ok">Guardar</button>
+            <button type="button" class="btn principal" id="ficha-ok">Agregar</button>
           </div>
         </div>
-        <!-- Deshacer es lo que más se aprieta mientras se dibuja, y la mano
-             ya está sobre el mapa: va bajo el zoom, no en la barra de abajo,
-             que así nunca se parte en dos filas. -->
-        <button type="button" class="mapa-flotante" id="btn-deshacer" aria-label="Deshacer" title="Deshacer" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 010 10h-6M4 9l4-4M4 9l4 4"/></svg>
-        </button>
+        
       </div>
-
-      <!-- Estos dos botones ERAN un interruptor de «cómo voy a dibujar», y
-           mientras tanto el dedo ya dibujaba sobre el mapa: no se podía correr
-           el mapa para buscar el potrero. Ahora el mapa se mueve siempre y
-           estos dos son el acto de empezar: «dibujar con el dedo» y «dibujar
-           punto por punto». Siguen midiendo lo mismo y en el mismo lugar. -->
-      <div class="cinta abajo solo-grande">
-        <!-- Hubo dos maneras de marcar, a dedo y por esquinas. La de a dedo
-             se fue: el mismo gesto servía para correr el mapa y para dibujar,
-             que es donde se equivoca cualquiera. Con una sola manera, el botón
-             puede ocupar la barra entera y decir qué potrero va a dibujar. -->
-        <button type="button" class="btn principal ancho" id="btn-dibujar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 6h0M19 6h0M19 18h0M5 18h0" stroke-width="3.4" stroke-linecap="round"/>
-            <path d="M5 6h14v12H5z" stroke-dasharray="3 3"/>
-          </svg>
-          <span id="dibujar-texto">Dibujar el potrero</span>
-        </button>
-        <button type="button" class="btn" id="btn-cancelar" hidden>Cancelar</button>
-        <!-- Decía «Cerrar potrero» y nadie sabía qué se cerraba: suena a cerrar
-             el mapa. Lo que hace es dar por terminado ESE potrero. -->
-        <button type="button" class="btn principal" id="btn-cerrar" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>
-          <span id="cerrar-texto">Ya está</span>
-        </button>
-        <!-- Con un potrero marcado, la barra dice cuál es y ofrece las dos
-             cosas que se le pueden hacer, del mismo tamaño: cambiarle los
-             datos o volver a dibujarlo. Antes «Dibujarlo de nuevo» era un
-             botón chico y solitario al lado de un «Dibujar el potrero 4»
-             enorme, y no se entendía que fueran lo mismo. -->
-        <span class="cual-potrero" id="cual-potrero" hidden></span>
-        <button type="button" class="btn" id="btn-editar" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14.5 5.5l4 4"/></svg>
-          Editar datos
-        </button>
-        <button type="button" class="btn" id="btn-rehacer" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 010 10h-6M4 9l4-4M4 9l4 4"/></svg>
-          Dibujar de nuevo
-        </button>
-      </div>
+      <div class="mx-pie solo-grande"><div class="mx-circulos" id="mx-circulos" role="group" aria-label="Tus potreros"></div><div class="mx-botones"><button type="button" class="mx-no" id="mx-no"></button><button type="button" class="mx-si" id="mx-si"></button></div></div>
     </div>
-
-
-    <div class="siembras" id="siembras"></div>
-
+    <div class="mx-lista" id="siembras"></div>
+    <button type="button" class="btn mx-otro" id="mx-otro">+ Agregar otro potrero</button>
       <input type="file" id="croquis" accept="image/*" hidden>
-      <p class="nota" style="margin-top:12px">El croquis se arma solo con lo que dibujaste
-        y se adjunta al documento: no tienes que hacer nada más. Dibuja cada potrero
-        donde está de verdad: es para que HDI ubique la siembra. Las hectáreas que
-        valen son las que escribiste.</p>
+    </div>
+    <div class="mx-via" id="via-croquis" role="group" aria-label="Cómo mostrar dónde está la siembra">
+      <button type="button" data-via="mapa" aria-pressed="true">Prefiero marcarlo en el mapa</button>
+      <button type="button" data-via="imagen" aria-pressed="false">Prefiero subir una foto</button>
     </div>
   </section>
 
@@ -1894,14 +2178,14 @@
     <!-- La inscripción se puede comprobar: el enlace abre la consulta pública
          de la CMF con su ficha («Vigente», revisado el 8-12-2026). Se abre en
          otra pestaña para no perder lo que se lleva escrito. -->
-    Inscrita en la CMF · <a href="https://www.cmfchile.cl/institucional/mercados/consulta_busqueda.php?entidad_web=G&amp;valor=10816054-3&amp;boton_busqueda=" target="_blank" rel="noopener">ver en el registro de la CMF</a></p>
+    Inscrita en la CMF · <a href="https://www.cmfchile.cl/institucional/mercados/consulta_busqueda.php?entidad_web=G&amp;valor=10816054-3&amp;boton_busqueda=" target="_blank" rel="noopener">ver en el registro de la CMF</a></p><button type="button" class="limpiar" id="btn-limpiar">Empezar de nuevo</button><div class="fx-conf"><img src="img/silvia-cara.webp" width="160" height="160" alt=""><div><b>Silvia Rodríguez <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2442b4" d="m12 1.5 2.7 2 3.35-.1.95 3.2 2.75 1.9L20.6 12l1.15 3.5L19 17.4l-.95 3.2-3.35-.1-2.7 2-2.7-2-3.35.1L5 17.4l-2.75-1.9L3.4 12 2.25 8.5 5 6.6l.95-3.2 3.35.1z"/><path d="m8 12.2 2.8 2.8 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Corredores de seguros <a href="https://www.cmfchile.cl/institucional/mercados/consulta_busqueda.php?entidad_web=G&amp;valor=10816054-3&amp;boton_busqueda=" target="_blank" rel="noopener">con registro CMF</a></div></div></div>
 </div>
 
 <div class="barra">
   <div class="barra-dentro">
-    <button type="button" class="btn" id="btn-atras" hidden>Atrás</button>
+    
     <div class="resumen"><b id="b-monto">UF 0</b><span id="b-estado">Monto asegurado</span></div>
-    <button type="button" class="btn principal" id="btn-siguiente">Siguiente</button>
+    <button type="button" class="btn principal" id="btn-siguiente">Continuar</button>
     <!-- «Enviar solicitud» no decía que con eso se acaba. Una solicitud es un
          predio: se termina ésta y, si hay otro fundo, se empieza otra. -->
     <button type="button" class="btn principal" id="btn-enviar" hidden>Terminar y enviar</button>
@@ -2809,8 +3093,8 @@
     /* Una sola línea, la misma de siempre, que cambia con el monto. No se
        agrega un aviso aparte: quien no tiene que dibujar lo lee y sigue. */
     $("#nota-via").textContent = croquisObligatorio()
-      ? "HDI pide un croquis con la ubicación de la siembra."
-      : "El croquis es opcional: tu monto no pasa de UF 10.000.";
+      ? "Marca en el mapa dónde está cada potrero. HDI lo pide para ubicar la siembra."
+      : "Marca en el mapa dónde está cada potrero. Es opcional, porque tu monto no pasa de UF 10.000.";
 
     const g = grupoComuna();
     if (!g) {
@@ -3348,7 +3632,7 @@
       radius: 8, color: "#ffffff", weight: 3, fillColor: "#161616", fillOpacity: 1,
       interactive: false,
     }).addTo(mapa);
-    referencia.bindTooltip(traidasSII ? "Tu predio, según el SII" : "El punto que escribiste", {
+    referencia.bindTooltip("Tu predio", {
       permanent: true, direction: "top", offset: [0, -10], className: "rotulo-referencia",
     });
   }
@@ -3606,9 +3890,10 @@
     $("#ficha-precio").dataset.aMano =
       fila && fila.querySelector(".p-precio").dataset.aMano === "si" ? "si" : "";
     $("#ficha-sug").hidden = true;
-    $("#ficha-ok").textContent = fichaCreando ? "Crear" : "Guardar";
+    $("#ficha-ok").textContent = fichaCreando ? "Agregar" : "Guardar";
     $("#ficha-potrero").hidden = false;
     mirarFicha();
+    pintarGuia();
     $("#ficha-nombre").focus();
   }
 
@@ -3616,6 +3901,7 @@
     $("#ficha-potrero").hidden = true;
     fichaDe = -1;
     fichaCreando = false;
+    pintarGuia();
   }
 
   /* Sin cultivo no hay precio del quintal, y sin rinde no hay monto: un
@@ -3737,7 +4023,7 @@
       // Cada punto puesto se puede agarrar y correr en el momento.
       puntos.forEach((p, i) => {
         const t = L.circleMarker(p, {
-          radius: 8, color: tono, weight: 3, fillColor: "#11161b", fillOpacity: .4,
+          radius: 10, color: tono, weight: 4, fillColor: "#fff", fillOpacity: 1,
           className: "tirador",
         }).addTo(lineaTmp);
         hacerArrastrable(t, (ll) => {
@@ -3833,7 +4119,7 @@
     s.vertices.forEach((v, i) => {
       // Del color de su potrero, para saber cuál se está corrigiendo.
       const t = L.circleMarker(v, {
-        radius: 8, color: s.color, weight: 3, fillColor: "#11161b", fillOpacity: .4,
+        radius: 10, color: s.color, weight: 4, fillColor: "#fff", fillOpacity: 1,
         className: "tirador",
       }).addTo(tiradores);
       hacerArrastrable(t, (ll) => { s.vertices[i] = [ll.lat, ll.lng]; avisar(); }, alSoltar);
@@ -3848,11 +4134,11 @@
       s.vertices.forEach((v, i) => {
         const w = s.vertices[(i + 1) % s.vertices.length];
         const a = mapa.latLngToContainerPoint(v), b = mapa.latLngToContainerPoint(w);
-        if (a.distanceTo(b) < 44) return;
+        if (a.distanceTo(b) < 80) return;
         const medio = [(v[0] + w[0]) / 2, (v[1] + w[1]) / 2];
         const t = L.circleMarker(medio, {
           radius: 6, color: s.color, weight: 2, opacity: .8,
-          fillColor: "#11161b", fillOpacity: .2, className: "tirador medio",
+          fillColor: "#fff", fillOpacity: .55, className: "tirador medio",
         }).addTo(tiradores);
         /* Si lo arrastra, la esquina nace en el primer movimiento y sigue al
            dedo. Si sólo lo toca, nace en la mitad del lado y queda ahí. */
@@ -4320,6 +4606,384 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && enPantallaCompleta) salir();
     });
+  }
+
+  /* ===================== MAPA GUIADO (propuesta) =====================
+     Un potrero por pantalla, una instrucción y un solo botón, igual que el resto del
+     formulario. Estas funciones reemplazan a las de arriba que llevan el mismo nombre. */
+  let fase = "marcar";            // marcar · corregir · revisar
+  let recien = "";                // el potrero que se acaba de terminar
+  let soloCorregir = false;
+  const saltados = new Set();
+  const comoSeLlamaPotrero = (i) => nombrePropio(i) || `Potrero ${i + 1}`;
+  const indices = () => $$(".potrero").map((_, i) => i);
+  const porMarcar = () => indices().filter((i) => !marcado(i));
+
+  function ayuda() { pintarGuia(); }
+  function pintarTurnos() { pintarGuia(); }
+  function botonesDibujo() { pintarGuia(); }
+  function acomodarFlotantes() {}
+
+  /* El nombre de cada potrero va escrito sobre su figura. */
+  function rotular() {
+    if (!mapa) return;
+    siembras.forEach((s) => {
+      /* Si la figura se ve chica cabe sólo su número, el mismo del circulito. */
+      const c = s.capa.getBounds(), ancho = mapa.latLngToContainerPoint(c.getNorthEast()).x - mapa.latLngToContainerPoint(c.getSouthWest()).x;
+      const t = `<b>${s.potrero + 1}</b>` + (ancho > 80 && nombrePropio(s.potrero) ? ` ${esc(nombrePropio(s.potrero))}` : "");
+      if (!s.capa.getTooltip()) s.capa.bindTooltip(t, { permanent: true, direction: "center", className: "mx-rotulo" });
+      if (s.capa.mxTexto !== t) { s.capa.mxTexto = t; s.capa.setTooltipContent(t); }
+      const tt = s.capa.getTooltip();
+      const m = s.vertices.length;
+      tt.setLatLng([s.vertices.reduce((a, v) => a + v[0], 0) / m, s.vertices.reduce((a, v) => a + v[1], 0) / m]);
+      const el = tt.getElement();
+      if (el) el.classList.toggle("mx-callado", fase !== "revisar" && s.potrero === turno);
+    });
+  }
+
+  function poner(sel, html) { const e = $(sel); if (e.mxHtml !== html) { e.mxHtml = html; e.innerHTML = html; } }
+
+  function pintarGuia() {
+    rotular();
+    if (!enPantallaCompleta) return;
+    const n = indices().length, k = puntos.length, conFicha = !$("#ficha-potrero").hidden;
+    $("#zona-mapa").classList.toggle("con-ficha", conFicha);
+    const enUno = fase !== "revisar" && !conFicha;
+    poner("#mx-tit", conFicha ? "Nuevo potrero" : enUno
+      ? `<i style="background:${colorDe(turno)}"></i><span>${esc(comoSeLlamaPotrero(turno))}</span>` : "Revisa tus potreros");
+    poner("#mx-cuenta", enUno ? `${turno + 1} de ${n}` : "");
+    pintarCirculos();
+
+    let txt, si = "Listo", no, lista = true;
+    const faltan = porMarcar();
+    if (fase === "marcar") {
+      lista = k >= 3;
+      no = k ? "Borrar punto" : "Saltar";
+      txt = k === 0 ? (recien ? `<b>${esc(recien)} ya quedó.</b> Ahora toca las esquinas de ${esc(comoSeLlamaPotrero(turno))}.`
+                              : "Toca las esquinas del potrero, una por una.")
+        : k === 1 ? "Ahora toca la esquina que sigue."
+        : k === 2 ? "Toca otra esquina más."
+        : "Si le falta una esquina, tócala. Si no, aprieta Listo.";
+    } else if (fase === "corregir") {
+      no = "Borrar dibujo";
+      txt = "Arrastra los puntos para corregir el dibujo.";
+    } else {
+      si = "Terminar";
+      no = faltan.length ? "Marcar el resto" : "Agregar potrero";
+      txt = faltan.length
+        ? `<b>${faltan.length === 1 ? "Queda 1 potrero" : `Quedan ${faltan.length} potreros`} sin marcar:</b> ${esc(faltan.slice(0, 2).map(comoSeLlamaPotrero).join(" y "))}${faltan.length > 2 ? " y más" : ""}.`
+        : `<b>Ya ${n === 1 ? "marcaste tu potrero" : `están los ${n} potreros`}.</b> Para corregir uno, tócalo.`;
+    }
+    poner("#mx-texto", txt);
+    $("#mx-dibujo").setAttribute("class", "mx-dibujo k" + (fase === "marcar" ? Math.min(k, 4) : 4));
+    $("#mx-no").textContent = no;
+    $("#mx-si").textContent = si;
+    $("#mx-si").setAttribute("aria-disabled", String(!lista));
+  }
+
+  /* Los puntos se agarran con el dedo: se ven de 20 px pero responden en 40. */
+  function hacerArrastrable(punto, alMover, alSoltar) {
+    let agarrado = false;
+    const medio = /medio/.test(punto.options.className);
+    const halo = L.circleMarker(punto.getLatLng(), { radius: medio ? 15 : 20, stroke: false, fillOpacity: 0, className: "tirador mx-halo" }).addTo(mapa);
+    if (medio) halo.bringToBack();     // si se pisan, gana la esquina
+    punto.on("remove", () => halo.remove());
+    const mover = (e) => {
+      if (!agarrado) return;
+      e.preventDefault();
+      const t = e.touches ? e.touches[0] : e, r = mapa.getContainer().getBoundingClientRect();
+      const ll = mapa.containerPointToLatLng(L.point(t.clientX - r.left, t.clientY - r.top));
+      punto.setLatLng(ll); halo.setLatLng(ll);
+      alMover(ll);
+    };
+    const soltar = () => {
+      if (!agarrado) return;
+      agarrado = false;
+      mapa.dragging.enable();
+      document.removeEventListener("mousemove", mover);
+      document.removeEventListener("touchmove", mover);
+      if (alSoltar) alSoltar();
+    };
+    const tomar = (e) => {
+      agarrado = true;
+      mapa.dragging.disable();
+      L.DomEvent.stop(e);
+      document.addEventListener("mousemove", mover);
+      document.addEventListener("touchmove", mover, { passive: false });
+      document.addEventListener("mouseup", soltar, { once: true });
+      document.addEventListener("touchend", soltar, { once: true });
+    };
+    halo.on("mousedown", (e) => tomar(e.originalEvent));
+    const el = halo.getElement();
+    if (el) el.addEventListener("touchstart", tomar, { passive: false });
+  }
+
+  function marcarPotrero(i) {
+    dejarTrazo();
+    quitarTiradores();
+    turno = i; fase = "marcar"; accion = "dibujando";
+    puntos = (borradores.get(i) || []).slice();
+    borradores.delete(i);
+    dibujarTemporal();
+    pintarGuia();
+  }
+
+  function corregirPotrero(i, encuadrar) {
+    const s = siembras.find((x) => x.potrero === i);
+    if (!s) { marcarPotrero(i); return; }
+    dejarTrazo();
+    turno = i; fase = "corregir"; accion = "mover"; recien = "";
+    if (encuadrar) mapa.fitBounds(s.capa.getBounds(), { padding: [60, 90], maxZoom: ZOOM_TOPE, animate: false });
+    mostrarTiradores(s);
+    pintarGuia();
+  }
+
+  function verTodos() {
+    if (!siembras.length) { const p = puntoEscrito(); if (p) mapa.setView(p, 16); return; }
+    /* Si faltan potreros se deja aire alrededor: el que sigue suele estar al lado. */
+    mapa.fitBounds(L.latLngBounds(siembras.flatMap((x) => x.vertices)).pad(!porMarcar().length ? 0 : siembras.length < 3 ? .6 : .15),
+      { paddingTopLeft: [14, 92], paddingBottomRight: [14, 30], maxZoom: ZOOM_TOPE });
+  }
+
+  function revisar() {
+    dejarTrazo();
+    quitarTiradores();
+    fase = "revisar"; accion = "mover"; recien = "";
+    if (siembras.length) verTodos();
+    pintarGuia();
+  }
+
+  /* El que sigue sin marcar; si no queda ninguno, a revisar. */
+  function seguir(desde) {
+    const n = indices().length;
+    for (let k = 0; k < n; k++) {
+      const i = (desde + k) % n;
+      if (!marcado(i) && !saltados.has(i)) { marcarPotrero(i); return; }
+    }
+    revisar();
+  }
+
+  function seleccionar(i) { recien = ""; if (marcado(i)) corregirPotrero(i); else marcarPotrero(i); }
+
+  function apretarSi() {
+    if (fase === "revisar") { salir(); return; }
+    if (fase === "corregir") {
+      const i = turno;
+      if (soloCorregir) { salir(); return; }      // vino de la lista a corregir uno: vuelve a la lista
+      quitarTiradores(); seguir(i + 1); return;
+    }
+    if (puntos.length < 3) {
+      const g = $("#mx-guia"); g.classList.remove("llama"); void g.offsetWidth; g.classList.add("llama");
+      return;
+    }
+    const i = turno;
+    sincronizarTrazo();
+    saltados.delete(i);
+    dejarTrazo();
+    recien = comoSeLlamaPotrero(i);
+    seguir(i + 1);
+  }
+
+  function apretarNo() {
+    if (fase === "revisar") {
+      if (porMarcar().length) { saltados.clear(); seguir(0); } else abrirFicha(-1, 0);
+      return;
+    }
+    if (fase === "corregir") {
+      const i = turno;
+      confirmar("¿Borrar este dibujo?", `<p>Se borra el dibujo de <b>${esc(comoSeLlamaPotrero(i))}</b> y lo marcas otra vez. Los datos del potrero no se borran.</p>`,
+        "Sí, borrar", () => {
+          const k = siembras.findIndex((x) => x.potrero === i);
+          if (k < 0) return;
+          quitarTiradores();
+          mapa.removeLayer(siembras[k].capa);
+          siembras.splice(k, 1);
+          alCambiarLoDibujado(); pintarSiembras(); volcarHectareas(); marcadorTotal(); guardar();
+          marcarPotrero(i);
+        });
+      return;
+    }
+    if (puntos.length) { puntos.pop(); sincronizarTrazo(); dibujarTemporal(); return; }
+    saltados.add(turno); recien = "";
+    seguir(turno + 1);
+  }
+
+  /* Todos los potreros: primero los que faltan, después los marcados. La misma lista
+     sale en la hoja y dentro del mapa. */
+  function pintarLista(cont, alTocar) {
+    cont.innerHTML = "";
+    const faltan = porMarcar(), hechos = indices().filter(marcado);
+    const titulo = (t, n) => {
+      if (!faltan.length || !hechos.length) return;
+      const h = document.createElement("h3");
+      h.className = "mx-grupo"; h.textContent = `${t} (${n})`;
+      cont.appendChild(h);
+    };
+    const fila = (i) => {
+      const p = $$(".potrero")[i], hecho = marcado(i), b = document.createElement("button");
+      b.type = "button";
+      b.className = "mx-fila" + (hecho ? " hecho" : "");
+      const v = (c) => p.querySelector(c).value.trim();
+      const bajo = [v(".p-cultivo"), v(".p-has") && `${v(".p-has")} ha`].filter(Boolean).join(", ");
+      b.innerHTML = `<span class="mx-num" style="--c:${colorDe(i)}">${i + 1}${hecho ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ""}</span>`
+        + `<span class="mx-nom">${esc(comoSeLlamaPotrero(i))}${bajo ? `<small>${esc(bajo)}</small>` : ""}</span>`
+        + `<span class="mx-est">${hecho ? "Corregir" : "Marcar"}</span>`;
+      b.addEventListener("click", () => alTocar(i));
+      cont.appendChild(b);
+    };
+    titulo("Por marcar", faltan.length); faltan.forEach(fila);
+    titulo("Marcados", hechos.length); hechos.forEach(fila);
+  }
+
+  /* Los circulitos de abajo: todos los potreros, siempre a la vista. Pintado entero = ya
+     marcado. Con muchos, la fila se corre de lado y sigue sola al que toca. */
+  function pintarCirculos() {
+    const cont = $("#mx-circulos"), n = indices().length;
+    cont.hidden = n < 2;
+    const html = indices().map((i) => {
+      const hecho = marcado(i) && !(fase === "marcar" && i === turno), aqui = fase !== "revisar" && i === turno;
+      return `<button type="button" data-i="${i}" class="${hecho ? "hecho" : ""}${aqui ? " aqui" : ""}" style="--c:${colorDe(i)}" `
+        + `aria-label="${esc(comoSeLlamaPotrero(i))}, ${hecho ? "marcado" : "sin marcar"}"${aqui ? ' aria-current="true"' : ""}>${i + 1}</button>`;
+    }).join("");
+    if (cont.mxHtml === html) return;
+    cont.mxHtml = html; cont.innerHTML = html;
+    const b = cont.querySelector(".aqui");
+    if (b) cont.scrollLeft = b.offsetLeft - cont.clientWidth / 2 + b.offsetWidth / 2;
+  }
+
+  function pintarSiembras() {
+    rotular();
+    if (!$("#siembras")) return;
+    pintarLista($("#siembras"), (i) => ampliar(i));
+    const f = porMarcar().length, n = indices().length;
+    $("#mx-abrir").textContent = f === n ? "Marcar en el mapa" : f ? "Seguir marcando" : "Ver o corregir";
+    $("#mx-abrir").classList.toggle("hecho", !f);
+  }
+
+  function previaEnElPredio() {
+    if (!pasos[paso] || !pasos[paso].contains($("#mapa"))) return;
+    pintarSiembras();
+    if (!mapa || enPantallaCompleta || viaCroquis !== "mapa" || siembras.length) return;
+    mapa.invalidateSize();
+    const escrito = puntoEscrito();
+    if (!escrito) { quitarReferencia(); return; }
+    mapa.setView(escrito, 16);
+    mostrarReferencia(escrito);
+  }
+
+  function encuadrarPotreros() {
+    if (!mapa || !siembras.length || enPantallaCompleta) return;
+    mapa.invalidateSize();
+    // abajo queda libre el lugar del botón amarillo
+    mapa.fitBounds(L.latLngBounds(siembras.flatMap((x) => x.vertices)),
+      { paddingTopLeft: [20, 14], paddingBottomRight: [20, 80], maxZoom: 16, animate: false });
+  }
+
+  /* En la hoja el mapa es una foto: si se pudiera mover, el dedo que baja por la
+     página se quedaría pegado en él. */
+  function mapaVivo(si) {
+    ["dragging", "touchZoom", "scrollWheelZoom", "boxZoom", "keyboard"].forEach((h) => {
+      if (mapa[h]) mapa[h][si ? "enable" : "disable"]();
+    });
+  }
+
+  function abrirBuscador(si) {
+    $("#mx-busca").hidden = !si;
+    $("#zona-mapa").classList.toggle("con-busca", si);
+    if (si) $("#buscar").focus(); else $("#resultados").hidden = true;
+  }
+
+  function ampliar(cual) {
+    if (enPantallaCompleta || !mapa) return;
+    if (!$$(".potrero").length) agregarPotrero();
+    enPantallaCompleta = true; accion = "mover"; fase = "revisar"; recien = ""; saltados.clear();
+    if (!entradaMapa) { try { history.pushState({ mapa: 1 }, ""); entradaMapa = true; } catch {} }
+    $("#zona-mapa").classList.add("completa");
+    document.body.style.overflow = "hidden";
+    inertizarFondo(true);
+    mapaVivo(true);
+    mapa.invalidateSize();
+    if (siembras.length) verTodos();
+    centrarEnElPredio();
+    soloCorregir = typeof cual === "number" && marcado(cual);
+    if (typeof cual === "number") { if (marcado(cual)) corregirPotrero(cual, true); else marcarPotrero(cual); }
+    else if (porMarcar().length) seguir(0);
+    else revisar();
+    if (cual === "nuevo") abrirFicha(-1, 0);
+    else $("#mx-tit").focus({ preventScroll: true });
+  }
+
+  function salir(porAtras) {
+    dejarTrazo();
+    enPantallaCompleta = false; accion = "mover"; fase = "revisar";
+    nacidosEnElMapa.clear();
+    cerrarFicha();
+    abrirBuscador(false);
+    if (entradaMapa) { entradaMapa = false; if (!porAtras) { try { history.back(); } catch {} } }
+    inertizarFondo(false);
+    quitarTiradores();
+    $("#zona-mapa").classList.remove("completa", "con-ficha");
+    document.body.style.overflow = "";
+    mapaVivo(false);
+    pintarSiembras();
+    setTimeout(() => { mapa.invalidateSize(); encuadrarPotreros(); }, 60);
+  }
+
+  function iniciarMapa() {
+    if (typeof L === "undefined") {
+      $("#mapa").innerHTML = '<p style="padding:20px;font-size:16px;color:#4b5675">No se pudo cargar el mapa; puede que no haya internet. Puedes subir una foto.</p>';
+      return;
+    }
+    mapa = L.map("mapa", { center: CHILLAN, zoom: 13, zoomControl: true, doubleClickZoom: false });
+    L.tileLayer(TILES, { maxZoom: 19, maxNativeZoom: ZOOM_TOPE, crossOrigin: "anonymous",
+      attribution: "Esri, Maxar, Earthstar Geographics, HERE, Garmin" }).addTo(mapa);
+    ROTULOS.forEach((u) => L.tileLayer(u, { maxZoom: 19, maxNativeZoom: ZOOM_TOPE, crossOrigin: "anonymous" }).addTo(mapa));
+    mapa.attributionControl.setPrefix(false);
+    mapaVivo(false);
+    mapa.on("click", (e) => {
+      if (!enPantallaCompleta) { ampliar(); return; }
+      if (!$("#mx-busca").hidden) { abrirBuscador(false); return; }
+      const t = e.originalEvent && e.originalEvent.target;
+      if (t && t.classList && t.classList.contains("tirador")) return;
+      const { lat, lng } = e.latlng;
+      if (fase === "marcar") { puntos.push([lat, lng]); recien = ""; sincronizarTrazo(); dibujarTemporal(); return; }
+      const s = siembraEn(lat, lng);
+      if (s && !(fase === "corregir" && s.potrero === turno)) corregirPotrero(s.potrero);
+    });
+    mapa.on("zoomend", () => { rotular(); if (editando) mostrarTiradores(editando); });
+
+    $("#btn-salir").addEventListener("click", () => {
+      if (!$("#ficha-potrero").hidden) cerrarFicha(); else salir();
+    });
+    $("#mx-abrir").addEventListener("click", () => ampliar());
+    $("#mx-otro").addEventListener("click", () => ampliar("nuevo"));
+    $("#mx-si").addEventListener("click", apretarSi);
+    $("#mx-no").addEventListener("click", apretarNo);
+    $("#mx-circulos").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const i = +b.dataset.i;
+      if (fase !== "revisar" && i === turno) return;
+      recien = ""; soloCorregir = false;
+      if (marcado(i)) corregirPotrero(i, true); else marcarPotrero(i);
+    });
+    $("#mx-ir").addEventListener("click", verTodos);
+    $("#mx-lupa").addEventListener("click", () => abrirBuscador($("#mx-busca").hidden));
+    $("#mx-cerrar-busca").addEventListener("click", () => abrirBuscador(false));
+    $("#resultados").addEventListener("click", (e) => { if (e.target.closest("li:not(.aviso)")) abrirBuscador(false); });
+    $("#buscar").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); buscarLugar($("#buscar").value); } });
+    $("#buscar").addEventListener("input", () => { if (!$("#buscar").value.trim()) $("#resultados").hidden = true; });
+
+    $("#ficha-ok").addEventListener("click", guardarFicha);
+    $("#ficha-despues").addEventListener("click", cerrarFicha);
+    $("#ficha-precio").addEventListener("input", () => { $("#ficha-precio").dataset.aMano = "si"; });
+    ["#ficha-cultivo", "#ficha-rinde", "#ficha-has", "#ficha-precio"].forEach((id) => $(id).addEventListener("input", mirarFicha));
+    conectarCultivoDeLaFicha();
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !enPantallaCompleta || $("#dlg").open) return;
+      if (!$("#ficha-potrero").hidden) cerrarFicha(); else if (!$("#mx-busca").hidden) abrirBuscador(false); else salir();
+    });
+    pintarSiembras();
   }
 
   /* ---------- Generar la imagen del croquis ---------- */
@@ -5403,7 +6067,7 @@
         ${lista.length > 1 ? `<li>Se envía en ${lista.length} propuestas, cada una con su folio.</li>` : ""}
         ${estanque === "no" ? "<li><b>Sin estanque de agua</b>: 10% adicional de deducible</li>" : ""}
       </ul>
-      <p>Le llega a Silvia Rodríguez, con una copia para ti a ${esc(V("ase_mail"))}.
+      <p>Nos llega directo, con una copia para ti a ${esc(V("ase_mail"))}.
       Después de enviarla no se puede corregir desde acá.</p>`,
       "Sí, enviar", enviarDeVerdad);
   });
@@ -5468,7 +6132,7 @@
     return `<div class="final-folio">
       <span>${uno ? "Tu folio" : "Tus folios"}</span>
       <b>${fs.map(esc).join(" · ")}</b>
-      <small>${uno ? "Anótalo: con él" : "Anótalos: con ellos"} Silvia encuentra tu solicitud.</small>
+      <small>${uno ? "Anótalo: con él" : "Anótalos: con ellos"} encontramos tu solicitud.</small>
     </div>`;
   }
 
@@ -5476,7 +6140,7 @@
      vista, porque es lo último que la persona ve antes de cerrar. */
   function finalTermine(folios) {
     finalListo(true, "Listo, terminaste", `
-      <p>Tu solicitud ya está con Silvia. Puedes cerrar esta página.</p>
+      <p>Ya tenemos tu solicitud. Puedes cerrar esta página.</p>
       ${cajaFolio(folios)}
       <p>Si más adelante quieres asegurar otro predio, abre de nuevo este mismo enlace.</p>`,
       [{ texto: "Empezar una solicitud nueva", hace: () => { cerrarPantallaFinal(); empezarDeNuevo(false); } }]);
@@ -5505,7 +6169,7 @@
         : `<p><b>${esc(envio.error || "El servicio no aceptó la solicitud.")}</b></p>
            <p>Tu solicitud no se envió. Vuelve al formulario, corrígelo e inténtalo de nuevo.</p>`}
       <p>Lo que escribiste sigue guardado en este teléfono. Si no resulta, descarga
-         ${varias ? "los documentos y mándaselos" : "el documento y mándaselo"} a Silvia por WhatsApp o por correo.</p>`,
+         ${varias ? "los documentos y mándanoslos" : "el documento y mándanoslo"} por WhatsApp o por correo.</p>`,
       [...(corte ? [reintentar, volver] : [volver, reintentar]),
        { texto: varias ? "Descargar los documentos" : "Descargar el documento", hace: bajar }]);
   }
@@ -5574,8 +6238,8 @@
       }
 
       if (SERVICIO_ENVIO) {
-        $("#final-paso").textContent = (varias ? `Enviando tus ${lista.length} propuestas` : "Enviándosela")
-          + " a Silvia… Con poca señal puede tardar un poco.";
+        $("#final-paso").textContent = (varias ? `Enviando tus ${lista.length} propuestas` : "Enviando tu solicitud")
+          + "… Con poca señal puede tardar un poco.";
         try {
           envio = varias ? await mandarPaquete(armadas) : await mandarAlServicio(archivo, lista[0]);
         } catch (err) {
@@ -5611,8 +6275,8 @@
          página. Sólo cuando de verdad llegó: si se descargó, no hay nada que
          Silvia esté revisando todavía. */
       const QUE_SIGUE = `<h3>¿Qué sigue?</h3>
-        <p>Silvia revisa tu solicitud y te escribe o te llama.
-        Si tienes una duda, escríbele por WhatsApp al
+        <p>Revisamos tu solicitud y te escribimos o te llamamos.
+        Si tienes una duda, escríbenos por WhatsApp al
         <a href="https://wa.me/56998864212" target="_blank" rel="noopener">+56 9 9886 4212</a>.</p>`;
       /* Se le habla a quien llena: «tus datos», no «el cliente» ni «el
          asegurado». */
@@ -5642,7 +6306,7 @@
         finalListo(enviado, enviado ? "Solicitud enviada" : "Solicitud lista", `
           ${cajaFolio(folios)}
           <p>${enviado
-              ? `Silvia Rodríguez ya recibió tus ${lista.length} propuestas, juntas en un solo correo${conCroquis ? ", cada una con su croquis" : ""}. Te mandamos una copia a <b>${esc(V("ase_mail"))}</b>.`
+              ? `Ya recibimos tus ${lista.length} propuestas, juntas en un solo correo${conCroquis ? ", cada una con su croquis" : ""}. Te mandamos una copia a <b>${esc(V("ase_mail"))}</b>.`
               : `Se descargaron los ${lista.length} documentos, uno por propuesta. El envío automático todavía no está conectado.`}</p>
           <h3>${enviado ? "Lo que enviaste" : "Lo que dicen los documentos"}</h3>
           <ul>
@@ -5662,9 +6326,9 @@
       finalListo(enviado, enviado ? "Solicitud enviada" : "Solicitud lista", `
         ${cajaFolio(foliosDe(envio))}
         <p>${enviado
-            ? `Silvia Rodríguez ya recibió tu solicitud, con el documento${croquisQueVa() ? " y el croquis" : ""}. Te mandamos una copia a <b>${esc(V("ase_mail"))}</b>.`
+            ? `Ya recibimos tu solicitud, con el documento${croquisQueVa() ? " y el croquis" : ""}. Te mandamos una copia a <b>${esc(V("ase_mail"))}</b>.`
             : (SERVICIO_ENVIO
-                ? `<b>No se pudo enviar</b> (${esc((envio && envio.error) || "sin conexión")}). El documento <b>${esc(archivo.name)}</b> quedó descargado en el teléfono: mándaselo a Silvia por correo o WhatsApp.`
+                ? `<b>No se pudo enviar</b> (${esc((envio && envio.error) || "sin conexión")}). El documento <b>${esc(archivo.name)}</b> quedó descargado en el teléfono: mándanoslo por correo o WhatsApp.`
                 : `Se descargó el documento <b>${esc(archivo.name)}</b> (${Math.round(archivo.size / 1024)} KB). El envío automático todavía no está conectado.`)}</p>
         <h3>${enviado ? "Lo que enviaste" : "Lo que dice el documento"}</h3>
         <ul>
@@ -6369,8 +7033,14 @@
   function sincronizarBeneficiario() {
     const hay = $("#hay-beneficiario").checked;
     $("#campos-beneficiario").hidden = !hay;
+    $(`input[name="fx-ben"][value="${hay ? "si" : "no"}"]`).checked = true;
     if (!hay) { $("#ben_nombre").value = ""; $("#ben_rut").value = ""; }
   }
+  $$('input[name="fx-ben"]').forEach((r) => r.addEventListener("change", () => {
+    const c = $("#hay-beneficiario");
+    c.checked = r.value === "si"; c.dispatchEvent(new Event("change", { bubbles: true }));
+    if (c.checked) $("#campos-beneficiario").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }));
   $("#hay-beneficiario").addEventListener("change", () => { sincronizarBeneficiario(); guardar(); });
 
   /* Se arma cada vez que se entra al último paso, no una sola vez: si la
@@ -6788,5 +7458,14 @@
   else window.addEventListener("load", arrancar);
 })();
 </script>
-</body>
+<script>(function(){var q=function(s){return document.querySelector(s)},i=q('#fx-inicio'),p=q('.fx-pepe');
+q('#fx-comenzar').onclick=function(){i.hidden=true};
+/* Quien dejó la solicitud a medias la retoma donde iba. */
+try{var d=JSON.parse(localStorage.getItem('sementeras-solicitud:v1')||'null');if(d&&d.maxPaso>0)q('#fx-comenzar').textContent='Continuar mi solicitud';
+/* «Enviar otro predio con mis datos»: ya vio la bienvenida. */
+if(d&&!(d.maxPaso>0)&&d.campos&&d.campos.ase_rut&&sessionStorage.getItem('sementeras-enviadas'))i.hidden=true}catch(e){}
+/* Sólo con ?prueba en la dirección: llena con datos de ejemplo. */
+if(!q('#btn-rellenar').hidden){q('#fx-ejemplo').hidden=false;q('#fx-ejemplo').onclick=function(){q('#btn-rellenar').click();q('.pasos-lista [data-ir="0"]').click();i.hidden=true}}
+function cu(){var c=q('#paso-cuenta'),t=/^Paso (\d+) de (\d+)$/.exec(c.textContent);if(t&&innerWidth<900&&!c.firstElementChild)c.innerHTML='<span class="fx-larga">Paso </span>'+t[1]+' de '+t[2]}
+cu();new MutationObserver(function(){cu();p.classList.remove('fx-salta');void p.offsetWidth;p.classList.add('fx-salta')}).observe(q('#paso-cuenta'),{childList:true})})()</script></body>
 </html>
