@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2442b4">
+<meta name="robots" content="noindex, nofollow">
+<title>Silvia Rodríguez · Corredora de seguros</title>
+<link rel="icon" type="image/png" href="img/icono.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Silvia Rodríguez · Corredora de Seguros">
+<meta property="og:title" content="Silvia Rodríguez · Corredora de Seguros">
+<meta property="og:description" content="Corredora de seguros inscrita en la CMF. Asegura tu auto, casa, campo, salud, empresa o edificio.">
+<meta property="og:url" content="https://silviarodriguezseguros.cl/nuevo/">
+<meta property="og:image" content="https://silviarodriguezseguros.cl/tarjetas/portada.png?v=230c03f1c4">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. Variables
+   ========================================================= */
+:root {
+  --azul: #2442b4;
+  --azul-vivo: #4a6de8;
+  --arco: #3559d8;
+  --azul-suave: #eef2ff;
+  --azul-borde: #d9e1ff;
+  --celeste: #dbe9ff;
+  --agua: #d4f3f8;
+  --ola-atras: #b7d2ff;
+  --ambar: #ffc94d;
+  --ambar-hondo: #f5b92a;
+  --sobre-ambar: #14215a;
+  --tinta: #131a3a;
+  --apoyo: #55607f;
+  --blanco: #fff;
+  --blanco-90: rgba(255, 255, 255, 0.9);
+  --blanco-70: rgba(255, 255, 255, 0.7);
+  --blanco-28: rgba(255, 255, 255, 0.28);
+  --blanco-14: rgba(255, 255, 255, 0.14);
+
+  /* Cada pantalla mide esto (el capturador reemplaza la variable) */
+  --pantalla: 100svh;
+
+  /* Letras: titulares livianos y apretados; texto y botones en peso medio */
+  --letra-titular: "Frank Ruhl Libre", "Sitka Display", Georgia, serif;
+  --letra-texto: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --peso-titular: 300;
+  --traza-titular: -0.03em;
+  --traza-texto: -0.006em;
+  --peso-fuerte: 500;
+  --letra-seccion: var(--letra-texto);
+  --peso-seccion: 500;
+  --traza-seccion: -0.035em;
+  --peso-tarjeta: 600;
+
+  --margen: clamp(20px, 6.6vw, 112px);
+  --relleno: 80px;
+  --contenido: 1280px;
+  --borde: max(var(--margen), calc((100vw - var(--contenido)) / 2));  /* alinea la portada con las secciones */
+
+  /* Bandas inclinadas (la única decoración) */
+  --banda-giro: -28deg;
+  --banda-opacidad: 0.5;
+
+  /* Portada: Silvia y Pepe con el notebook, apoyados abajo */
+  --escena: 104%;
+
+  /* Si pasa algo: Pepe flotando */
+  --flota-ancho: min(100vw, 560px);
+  --flota-hunde: 0.14;
+  --ola-alto: 150px;
+
+
+  /* Cierre: Pepe asoma agarrado del pie */
+  --asoma-ancho: 84vw;
+  --asoma-baja: 0.133;  /* fracción del alto de la imagen que cae sobre el azul */
+
+  /* Contexto de color (se invierte sobre azul) */
+  --c-texto: var(--tinta);
+  --c-apoyo: var(--apoyo);
+  --c-voz: var(--azul);
+  --c-foco: var(--azul);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --relleno: 96px;
+    --escena: min(65vw, calc(var(--pantalla) * 1.3), 1240px);
+    --flota-ancho: min(64vw, 1000px);
+    --ola-alto: 240px;
+    --asoma-ancho: min(45vw, 640px);
+  }
+}
+
+/* =========================================================
+   2. Base
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--blanco);
+  color: var(--c-texto);
+  font-family: var(--letra-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: var(--traza-texto);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+:focus-visible {
+  outline: 3px solid var(--c-foco);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1 {
+  font-family: var(--letra-titular);
+  font-weight: var(--peso-titular);
+  letter-spacing: var(--traza-titular);
+}
+h2, h3 {
+  font-family: var(--letra-seccion);
+  font-weight: var(--peso-seccion);
+  letter-spacing: var(--traza-seccion);
+}
+.titulo {
+  font-size: clamp(2.375rem, 4.9vw, 4.75rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+/* Titular con la voz de remate (cierre) */
+.titulo--voz {
+  font-family: var(--letra-titular);
+  font-weight: var(--peso-titular);
+  letter-spacing: var(--traza-titular);
+  font-size: clamp(2.75rem, 6.4vw, 6rem);
+}
+.titulo span { display: block; }
+.titulo span:last-child { color: var(--c-voz); }
+.texto {
+  max-width: 30em;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--c-apoyo);
+}
+h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.625rem);
+  line-height: 1.25;
+  font-weight: var(--peso-tarjeta);
+  letter-spacing: -0.02em;
+}
+
+/* Pantallas: un solo fondo a todo el ancho */
+.seccion {
+  position: relative;
+  padding-block: var(--relleno);
+}
+.pantalla {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.seccion.pantalla { justify-content: center; }
+.pantalla--movil { min-height: clamp(560px, var(--pantalla), 860px); }
+@media (min-width: 900px) {
+  .pantalla { min-height: clamp(620px, var(--pantalla), 1040px); }
+}
+.ancho {
+  width: min(calc(100% - 2 * var(--margen)), var(--contenido));
+  margin-inline: auto;
+}
+.fondo-blanco { background: var(--blanco); }
+.fondo-celeste { background: var(--celeste); }
+.fondo-agua { background: var(--agua); }
+.fondo-azul,
+.sobre-azul {
+  --c-texto: var(--blanco);
+  --c-apoyo: var(--blanco-90);
+  --c-voz: var(--ambar);
+  --c-foco: var(--blanco);
+  color: var(--c-texto);
+}
+.fondo-azul { background: var(--azul); }
+/* Tarjetas claras sobre azul: vuelven los colores oscuros */
+.claro {
+  --c-texto: var(--tinta);
+  --c-apoyo: var(--apoyo);
+  --c-voz: var(--azul);
+  --c-foco: var(--azul);
+  color: var(--c-texto);
+}
+
+.entrada { text-align: center; }
+.entrada .texto { margin: 16px auto 0; }
+
+/* Banda inclinada: rectángulo redondeado y torcido, detrás del contenido */
+.banda {
+  position: absolute;
+  z-index: 0;
+  border-radius: clamp(28px, 3vw, 44px);
+  background: var(--arco);
+  opacity: var(--banda-opacidad);
+  transform: skewX(var(--banda-giro));
+  pointer-events: none;
+}
+
+/* =========================================================
+   3. Botones
+   ========================================================= */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-family: var(--letra-texto);
+  font-weight: var(--peso-fuerte);
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  gap: 9px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.boton:hover { transform: translateY(-1px); }
+.boton--ambar { background: var(--ambar); color: var(--sobre-ambar); }
+.boton--ambar:hover { background: var(--ambar-hondo); }
+.boton--azul { background: var(--azul); color: var(--blanco); }
+.boton--azul:hover { background: #1d379a; }
+.boton--blanco { background: var(--blanco); color: var(--azul); }
+.boton--linea { border-color: var(--blanco-70); color: var(--blanco); }
+.boton--linea:hover { background: var(--blanco-14); }
+.boton--chico { min-height: 44px; padding: 0 22px; font-size: 0.9375rem; font-weight: 600; }
+.boton svg { flex: none; width: 18px; height: 18px; }
+@media (min-width: 900px) {
+  .boton { min-height: 56px; }
+  .boton--chico { min-height: 44px; }
+}
+.botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+/* =========================================================
+   4. Portada (azul)
+   ========================================================= */
+.portada {
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--azul);
+}
+.portada .banda--arriba {
+  width: clamp(110px, 15vw, 230px);
+  height: 74%;
+  top: -14%;
+  right: clamp(40px, 14vw, 240px);
+}
+.portada .banda--abajo {
+  width: clamp(120px, 17vw, 260px);
+  height: 58%;
+  bottom: -26%;
+  left: clamp(20px, 30vw, 460px);
+}
+
+.barra {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px);
+  padding: 22px var(--borde);
+  border-bottom: 1px solid var(--blanco-14);
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  text-decoration: none;
+  font-family: var(--letra-titular);
+  font-size: 1.375rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.marca img { height: 34px; width: auto; }
+.menu {
+  display: none;
+  gap: clamp(16px, 1.6vw, 32px);
+  margin: 0 auto;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  opacity: 0.92;
+}
+.menu a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.barra .boton { margin-left: auto; }
+@media (max-width: 479px) {
+  .barra { gap: 12px; padding-block: 16px; }
+  .marca { gap: 8px; font-size: 1.125rem; }
+  .marca img { height: 28px; }
+  .barra .boton { padding: 0 14px; font-size: 0.875rem; }
+  .barra .boton svg { display: none; }
+}
+@media (min-width: 1100px) {
+  .menu { display: flex; }
+  .barra .boton { margin-left: 0; }
+}
+
+.portada-texto {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px var(--borde) 40px;
+}
+.portada h1 {
+  font-size: clamp(2.5rem, 12.4vw, 5.5rem);
+  line-height: 0.98;
+}
+.portada h1 span { display: block; }
+.portada-texto .texto { margin-top: 28px; max-width: 24em; }
+.portada .botones { margin-top: 28px; }
+
+.escena {
+  position: relative;
+  z-index: 1;
+  width: var(--escena);
+  max-width: none;
+  margin: auto 0 0 0;
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .escena { width: min(var(--escena), 820px); }
+}
+@media (min-width: 900px) {
+  .portada h1 { font-size: min(6vw, 6.5rem); }
+  .portada-texto { padding-block: clamp(40px, 5vw, 72px); }
+  .portada-texto .texto { max-width: min(24em, 36vw); }
+  .escena {
+    position: absolute;
+    right: -2.5vw;
+    bottom: 0;
+    margin: 0;
+  }
+}
+/* Computador angosto: el texto sube para no tocar el brazo ni la mesa */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .portada-texto { justify-content: flex-start; padding-top: 40px; }
+  .portada .botones { max-width: 36vw; }
+}
+/* Computador normal: la escena crece y el texto sube al aire de la izquierda */
+@media (min-width: 1600px) {
+  :root { --contenido: 1440px; }
+}
+@media (min-width: 1280px) {
+  :root { --escena: min(71vw, calc(var(--pantalla) * 1.24), 1320px); }
+  .portada-texto { justify-content: flex-start; padding-top: calc(var(--pantalla) * 0.085); }
+  .portada .botones { max-width: 34vw; }
+}
+
+/* =========================================================
+   5. Solicitudes en línea (agua)
+   ========================================================= */
+.solicitudes-seccion { padding-block: clamp(80px, 8vw, 112px); }
+.solicitudes-grilla { display: grid; gap: 40px; align-items: center; }
+.solicitudes-grilla .texto { margin-top: 16px; }
+.solicitudes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+}
+.solicitud {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 340px;
+  padding: 28px;
+  border-radius: 28px;
+  background: var(--blanco);
+  color: var(--tinta);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.solicitud:hover { transform: translateY(-3px); }
+.solicitud h3 { font-size: 1.75rem; line-height: 1.15; }
+.solicitud p { margin-top: 6px; font-size: 1.0625rem; color: var(--apoyo); }
+.solicitud-pie {
+  margin-top: auto;
+  padding-top: 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.solicitud-flecha {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--blanco);
+  transition: transform 0.2s ease;
+}
+.solicitud:hover .solicitud-flecha { transform: translateX(3px); }
+.solicitud-pie img { width: auto; height: 190px; max-width: 70%; object-fit: contain; }
+@media (max-width: 599px) {
+  .solicitud { min-height: 0; padding: 24px; }
+  .solicitud h3 { font-size: 1.5rem; }
+  .solicitud-pie img { height: 128px; }
+}
+@media (min-width: 900px) {
+  .solicitudes-grilla { grid-template-columns: 34fr 66fr; gap: clamp(32px, 5vw, 80px); }
+}
+
+/* =========================================================
+   5b. Menos trámites (blanco)
+   ========================================================= */
+.servicio {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+.servicio .ancho { flex: 1; display: grid; }
+.servicio .texto { margin-top: 16px; }
+.pepe-echado { width: calc(100% + 2 * var(--margen)); max-width: none; margin: 40px calc(-1 * var(--margen)) 0; }
+.ideas { display: grid; margin-top: 40px; }
+.idea { padding: 22px 0; border-top: 1px solid var(--azul-borde); }
+.idea-palabra {
+  display: block;
+  font-family: var(--letra-titular);
+  font-weight: var(--peso-titular);
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: var(--traza-titular);
+  color: var(--azul);
+}
+.idea p { margin-top: 8px; font-size: 1.0625rem; color: var(--apoyo); }
+@media (max-width: 899px) {
+  .servicio { padding-top: calc(var(--relleno) + 16px); }
+  .servicio-texto { display: contents; }
+  .servicio .titulo { order: 1; }
+  .servicio .texto { order: 2; }
+  .ideas { order: 3; }
+  .pepe-echado { order: 4; }
+}
+@media (min-width: 900px) {
+  .servicio { padding-top: clamp(72px, 7vw, 112px); }
+  .servicio .ancho {
+    grid-template-columns: 46fr 54fr;
+    column-gap: clamp(32px, 4vw, 64px);
+  }
+  .servicio-texto {
+    position: relative;
+    min-height: calc(min(56vw, 860px) * 0.437 + 17vw + 40px);
+  }
+  .pepe-echado {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(56vw, 860px);
+    margin: 0;
+  }
+  .ideas { margin-top: 8px; align-self: start; }
+  .idea {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 24px;
+    padding: 18px 0;
+  }
+  .idea:first-child { border-top: 0; }
+  .idea p { margin-top: 0; }
+}
+
+/* =========================================================
+   6. Si pasa algo (celeste con la ola)
+   ========================================================= */
+.siniestro { overflow: hidden; padding-bottom: 0; }
+.siniestro .ancho { margin-bottom: clamp(32px, 4vw, 56px); }
+.siniestro .texto { max-width: 22em; }
+.siniestro .boton { margin-top: 28px; }
+.ola-caja {
+  position: relative;
+  margin-top: auto;
+  height: calc(var(--ola-alto) * 0.69 + var(--flota-ancho) * 0.376 * (1 - var(--flota-hunde)) + 8px);
+}
+/* Dos olas: una clara por detrás y el agua azul por delante. Pepe queda entre
+   las dos, así sólo su parte baja se hunde. */
+.ola {
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: max(100%, 1100px);
+  display: block;
+  transform: translateX(-50%);
+}
+.ola--atras { height: calc(var(--ola-alto) * 1.2); z-index: 1; }
+.ola--atras path { fill: var(--ola-atras); }
+.ola--delante { height: var(--ola-alto); z-index: 3; }
+.ola--delante path { fill: var(--azul); }
+.pepe-flota {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(var(--ola-alto) * 0.69 - var(--flota-ancho) * 0.376 * var(--flota-hunde));
+  width: var(--flota-ancho);
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+/* =========================================================
+   7. Seguros (azul)
+   ========================================================= */
+.seguros-cab { display: grid; gap: 16px; }
+.seguros-cab .texto { margin: 0; }
+.grilla-seguros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 48px;
+}
+.grilla-seguros li { display: grid; }
+.tarjeta-seguro {
+  position: relative;
+  display: block;
+  min-height: 240px;
+  padding: 18px 18px 128px;
+  border-radius: 28px;
+  background: var(--azul-suave);
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.tarjeta-seguro:hover { transform: translateY(-3px); background: var(--blanco); }
+.tarjeta-seguro h3 { font-size: 1.125rem; }
+.tarjeta-seguro p {
+  max-width: 15em;
+  margin-top: 6px;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--apoyo);
+}
+.tarjeta-seguro img {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: auto;
+  height: 104px;
+}
+@media (min-width: 900px) {
+  .seguros-cab {
+    grid-template-columns: auto 1fr;
+    gap: 48px;
+    align-items: end;
+    align-items: last baseline;
+  }
+  .seguros-cab .texto { justify-self: end; max-width: 22em; }
+  .grilla-seguros { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 56px; }
+  .tarjeta-seguro { min-height: 332px; padding: 28px 28px 0; }
+  .tarjeta-seguro h3 { font-size: clamp(1.25rem, 1.7vw, 1.625rem); }
+  .tarjeta-seguro img { height: 206px; }
+}
+
+/* =========================================================
+   8. Tres pasos (blanco)
+   ========================================================= */
+.pasos { display: grid; gap: 48px; margin-top: 48px; }
+.pildora {
+  display: grid;
+  place-items: center;
+  height: 132px;
+  border-radius: 999px;
+  background-color: var(--azul);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: var(--letra-titular);
+  font-weight: var(--peso-titular);
+  font-size: 4.25rem;
+  line-height: 1;
+  color: var(--sobre-ambar);
+}
+.pildora--1 { background-image: url(img/pildora-1.webp); color: var(--blanco); }
+.pildora--2 { background-image: url(img/pildora-2.webp); }
+.pildora--3 { background-image: url(img/pildora-3.webp); }
+.paso h3 { margin-top: 28px; }
+.paso p { margin-top: 10px; font-size: 1.0625rem; color: var(--apoyo); }
+@media (min-width: 900px) {
+  .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 64px; }
+  .pildora { height: 200px; font-size: 5.5rem; }
+}
+
+/* =========================================================
+   9. Peluche (pantalla con textura)
+   ========================================================= */
+.peluche {
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--azul);
+}
+.peluche-fondo,
+.peluche-fondo img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.peluche::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(27, 51, 145, 0.28);
+}
+.peluche-frase {
+  max-width: 17ch;
+  margin-inline: auto;
+  font-family: var(--letra-titular);
+  font-weight: var(--peso-titular);
+  font-size: clamp(2.25rem, 5.4vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: var(--traza-titular);
+  text-wrap: balance;
+}
+.peluche-frase span { color: var(--ambar); }
+.peluche .botones { justify-content: center; margin-top: 40px; }
+
+/* =========================================================
+   10. Silvia y Pepe (agua)
+   ========================================================= */
+.duo { padding-bottom: 0; overflow: hidden; }
+.duo-texto .texto { margin-top: 16px; }
+.fichas { display: grid; gap: 10px; margin-top: 28px; }
+.ficha {
+  display: grid;
+  gap: 2px 20px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--blanco);
+}
+.ficha b { font-weight: var(--peso-fuerte); font-size: 1.0625rem; }
+.ficha span { font-size: 1rem; color: var(--apoyo); }
+.duo-texto .boton { margin-top: 28px; }
+
+/* Silvia y Pepe de pie junto al mueble: la foto se apoya abajo y el mueble
+   se sale por el borde derecho de la pantalla. */
+.duo-foto {
+  position: relative;
+  width: 134%;
+  max-width: none;
+  margin-top: 56px;
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .duo-foto { width: min(134%, 820px); }
+}
+@media (min-width: 900px) {
+  .duo { --e: min(74vw, calc(var(--pantalla) * 1.2), 1280px); justify-content: center; }
+  .duo-texto { position: relative; z-index: 2; padding-bottom: 24px; }
+  .duo-texto .titulo { max-width: 46vw; }
+  .duo-texto .texto { max-width: min(28em, 38vw, 36rem); }
+  .fichas, .duo-texto .boton { max-width: min(36vw, 34rem); }
+  .ficha { grid-template-columns: 5rem 1fr; align-items: baseline; }
+  .duo-foto {
+    position: absolute;
+    right: calc(var(--e) * -0.27);
+    bottom: 0;
+    width: var(--e);
+    margin: 0;
+  }
+}
+
+/* =========================================================
+   11. Lo que la gente recuerda (blanco; textos de muestra)
+   ========================================================= */
+.clientes { padding-block: 128px; }
+.testimonios { display: grid; margin-top: 56px; text-align: left; }
+.testimonio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 40px 0;
+  border-top: 1px solid var(--azul-borde);
+}
+.testimonio-foto {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border: 1.5px dashed var(--azul-vivo);
+  border-radius: 50%;
+  background: var(--azul-suave);
+}
+@media (max-width: 899px) {
+  .clientes { padding-block: var(--relleno); }
+  .testimonio {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 12px 20px;
+    padding: 28px 0;
+  }
+  .testimonio-foto { width: 64px; height: 64px; grid-row: span 2; }
+  .testimonios .testimonio blockquote { font-size: 1.125rem; }
+}
+.testimonio blockquote { font-size: 1.25rem; line-height: 1.4; color: var(--tinta); }
+.testimonio-quien { margin-top: auto; }
+.testimonio b {
+  display: block;
+  font-weight: var(--peso-tarjeta);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.testimonio small { display: block; margin-top: 2px; font-size: 1rem; color: var(--apoyo); }
+@media (min-width: 900px) {
+  .testimonios { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 72px; }
+  .testimonio { padding: 0 40px; border-top: 0; border-left: 1px solid var(--azul-borde); }
+  .testimonio:first-child { padding-left: 0; border-left: 0; }
+  .testimonio:last-child { padding-right: 0; }
+}
+
+/* =========================================================
+   12. Preguntas (celeste)
+   ========================================================= */
+.preguntas { padding-bottom: 0; }
+.preguntas .ancho { flex: 1; display: grid; }
+.lista-preguntas { margin-top: 40px; border-top: 1px solid rgba(36, 66, 180, 0.18); }
+.pregunta { border-bottom: 1px solid rgba(36, 66, 180, 0.18); }
+.pregunta summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 76px;
+  padding-block: 12px;
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+.pregunta summary::-webkit-details-marker { display: none; }
+.pregunta summary::marker { content: ""; }
+.pregunta summary:hover { color: var(--azul); }
+.mas {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blanco);
+  transition: transform 0.2s ease;
+}
+.mas::before, .mas::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 1.5px;
+  background: var(--azul);
+  transform: translate(-50%, -50%);
+}
+.mas::after { transform: translate(-50%, -50%) rotate(90deg); }
+.pregunta[open] .mas { transform: rotate(45deg); }
+.pregunta p { max-width: 56ch; padding: 10px 52px 24px 0; font-size: 1.0625rem; color: var(--apoyo); }
+.pepe-escritorio { width: min(88vw, 440px); margin: 48px auto 0; }
+@media (max-width: 899px) {
+  .preguntas-izq { display: contents; }
+  .preguntas .titulo { order: 1; }
+  .lista-preguntas { order: 2; }
+  .pepe-escritorio { order: 3; }
+}
+@media (min-width: 900px) {
+  .preguntas { padding-top: clamp(64px, 6vw, 96px); }
+  .preguntas .ancho {
+    grid-template-columns: min(40vw, 620px) minmax(0, 1fr);
+    column-gap: clamp(32px, 4vw, 64px);
+  }
+  .preguntas-izq {
+    position: relative;
+    min-height: calc(min(40vw, 620px) * 0.791 + 12vw + 32px);
+  }
+  .pepe-escritorio {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    margin: 0;
+  }
+  .lista-preguntas { margin-top: 8px; align-self: start; }
+}
+
+/* =========================================================
+   13. Guías de Silvia (azul)
+   ========================================================= */
+.guias { display: grid; gap: 16px; margin-top: 48px; text-align: left; }
+.guia {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--blanco);
+}
+.guia-imagen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--azul-suave);
+}
+.guia-imagen::before {
+  content: "";
+  position: absolute;
+  top: -25%;
+  left: 12%;
+  width: 30%;
+  height: 150%;
+  border-radius: 28px;
+  background: var(--azul-borde);
+  transform: skewX(var(--banda-giro));
+}
+.guia-imagen img {
+  position: absolute;
+  left: 7%;
+  bottom: 0;
+  width: 86%;
+  height: 88%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.guia-texto { padding: 24px 24px 30px; }
+.guia h3 { font-size: 1.375rem; }
+.guia p { margin-top: 8px; font-size: 1.0625rem; color: var(--apoyo); }
+@media (min-width: 800px) {
+  .guias { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+}
+
+/* =========================================================
+   14. Cierre (agua)
+   ========================================================= */
+.cierre {
+  --asoma-alto: calc(var(--asoma-ancho) * 0.8295);
+  padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)) + clamp(32px, 4vw, 56px));
+  text-align: center;
+}
+.cierre .botones { justify-content: center; }
+.pepe-asoma {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(-1 * var(--asoma-alto) * var(--asoma-baja));
+  width: var(--asoma-ancho);
+  max-width: none;
+  transform: translateX(-50%);
+}
+@media (min-width: 900px) {
+  .cierre { padding-top: clamp(64px, 7vw, 112px); }
+}
+
+/* =========================================================
+   15. Pie (azul)
+   ========================================================= */
+.pie {
+  overflow: hidden;
+  /* deja pasar las manos de Pepe y después el aire normal */
+  padding-top: calc(var(--asoma-ancho) * 0.11 + var(--relleno));
+}
+.pie-tarjeta { display: grid; gap: 32px; }
+.pie-frase,
+.pie-firma-nombre {
+  font-family: var(--letra-titular);
+  font-weight: var(--peso-titular);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: var(--traza-titular);
+  text-wrap: balance;
+}
+.pie-tarjeta .boton { margin-top: 24px; }
+.pie-firma p:last-child { margin-top: 6px; font-size: 1.0625rem; color: var(--blanco-90); }
+.pie-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+  margin-top: 64px;
+}
+.pie-titulo {
+  font-family: var(--letra-texto);
+  font-weight: var(--peso-fuerte);
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.pie-lista { margin-top: 8px; }
+.pie-lista a, .pie-lista span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--blanco-90);
+  text-decoration: none;
+}
+.pie-lista span { min-height: 40px; }
+.pie-lista a:hover { color: var(--blanco); text-decoration: underline; text-underline-offset: 4px; }
+.pie-correo { overflow-wrap: anywhere; }
+@media (max-width: 599px) {
+  .pie-contacto { grid-column: 1 / -1; }
+}
+.pie-legal {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--blanco-28);
+  font-size: 0.8125rem;
+  color: var(--blanco-70);
+}
+.nubes {
+  position: relative;
+  left: 50%;
+  width: max(100%, 900px);
+  max-width: none;
+  height: auto;
+  max-height: 460px;
+  margin-top: 64px;
+  object-fit: cover;
+  object-position: center top;
+  transform: translateX(-50%);
+}
+@media (min-width: 900px) {
+  .pie-tarjeta { grid-template-columns: 1fr auto; align-items: end; gap: 48px; }
+  .pie-firma { text-align: right; }
+  .pie-columnas { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr); }
+}
+
+/* Foco: las tarjetas claras están sobre azul, así que su anillo va en ámbar */
+.tarjeta-seguro:focus-visible { outline-color: var(--ambar); border-radius: 28px; }
+
+/* =========================================================
+   16. Movimiento reducido
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .boton:hover, .solicitud:hover, .solicitud:hover .solicitud-flecha, .tarjeta-seguro:hover { transform: none; }
+}
+
+/* #########################################################
+   MOVIMIENTO Y CONTACTO (lo nuevo respecto de index.html)
+   - Ningún texto se esconde: se mueve Pepe, la foto, el agua y el peluche.
+   - Casi todo responde al dedo o a la rueda: si la persona para, se queda quieto.
+   - Con «reducir movimiento» activado, el sitio se ve igual pero quieto.
+   ######################################################### */
+:root {
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --rebote: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --barra-alto: 77px;
+}
+@media (min-width: 480px) { :root { --barra-alto: 89px; } }
+html { scroll-padding-top: 64px; }
+
+/* Barra que acompaña en computador; en teléfono queda arriba y aparece el botón fijo */
+.barra { position: absolute; z-index: 30; inset: 0 0 auto; }
+.portada { padding-top: var(--barra-alto); }
+.barra-dato { display: none; }
+@media (min-width: 900px) {
+  .barra { position: fixed; transition: background-color 0.25s ease, padding 0.25s var(--suave); }
+  .barra.pegada { padding-block: 9px; background: var(--azul); }
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .barra { animation: pegarse linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
+  }
+}
+
+.ws-fijo {
+  position: fixed;
+  z-index: 25;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 6px 20px rgba(19, 26, 58, 0.22);
+  visibility: hidden;
+  translate: 0 calc(100% + 40px);
+  transition: translate 0.32s var(--suave), visibility 0s 0.32s, transform 0.15s ease;
+}
+.ws-fijo.a-mano { visibility: visible; translate: none; transition: translate 0.32s var(--suave), transform 0.15s ease; }
+@media (min-width: 900px) { .ws-fijo { display: none; } }
+
+@media (min-width: 1100px) and (max-width: 1219px) {
+  .menu { display: none; }
+  .barra .boton { margin-left: auto; }
+}
+
+/* Datos de contacto a la vista */
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-top: 16px;
+  font-size: 1.0625rem;
+  color: var(--c-apoyo);
+}
+.datos a, .datos span { display: inline-flex; align-items: center; min-height: 44px; }
+.datos a { font-weight: 500; color: var(--c-texto); text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.cierre .datos { justify-content: center; }
+.cierre .datos a { overflow-wrap: anywhere; }
+.ficha a { color: var(--azul); text-underline-offset: 3px; }
+.pie-legal { padding-right: max(0px, calc(100% - 80ch)); line-height: 1.55; color: var(--blanco-90); }
+.pie-legal a { color: var(--blanco); text-underline-offset: 3px; }
+
+/* Respuesta al tocar y al pasar el mouse */
+.boton:active { transform: scale(0.97); }
+.tarjeta-seguro, .solicitud { transition: transform 0.2s var(--suave), background-color 0.2s ease; }
+.tarjeta-seguro:active, .solicitud:active { transform: scale(0.985); }
+
+.pepe-asoma img { width: 100%; max-width: none; }
+
+/* Los que se recortan deben usar clip: con hidden el navegador no sabe cuánto se ha bajado */
+.portada, .siniestro, .peluche, .duo, .pie { overflow: clip; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    .tarjeta-seguro img, .solicitud-pie img, .guia-imagen img { transition: transform 0.35s var(--rebote); transform-origin: 50% 100%; }
+    .tarjeta-seguro:hover img { transform: translateY(-4px) rotate(-4deg) scale(1.05); }
+    .solicitud:hover .solicitud-pie img { transform: rotate(3deg) scale(1.04); }
+    .guia:hover .guia-imagen img { transform: scale(1.04); }
+  }
+
+  /* Preguntas: se abren bajando, no de golpe */
+  @supports (interpolate-size: allow-keywords) {
+    :root { interpolate-size: allow-keywords; }
+    .pregunta::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 0.28s var(--suave), content-visibility 0.28s allow-discrete;
+    }
+    .pregunta[open]::details-content { block-size: auto; }
+  }
+
+  /* Al entrar: Silvia y Pepe se acomodan y las bandas crecen. Una sola vez. */
+  .escena { transform-origin: 70% 100%; animation: llegar 1.2s var(--suave) both; }
+  .banda--arriba { transform-origin: 50% 0; animation: crecer 1.1s var(--suave) both; }
+  .banda--abajo { transform-origin: 50% 100%; animation: crecer 1.1s 0.1s var(--suave) both; }
+
+  /* Pepe asoma por detrás del pie (lo activa el script al llegar abajo) */
+  .mueve .pepe-asoma { clip-path: inset(-20% -5% 12.9% -5%); }
+  .mueve .pepe-asoma img { translate: 0 80%; }
+  .mueve .pepe-asoma.asomado { animation: agarrarse 0.3s 0.85s var(--suave) both; }
+  .mueve .pepe-asoma.asomado img { animation: asomar 1.1s var(--suave) both; }
+
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    /* Portada: la foto baja un poco más lento que la página */
+    .escena {
+      animation: llegar 1.2s var(--suave) both, quedarse linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 100vh;
+    }
+
+    /* Menos trámites: Pepe se arrastra desde el borde */
+    .pepe-echado { animation: arrastrarse linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+
+    /* Si pasa algo: el mar se mueve con la rueda y Pepe se mece */
+    .siniestro { view-timeline: --mar block; --mece: 4%; }
+    .ola { width: max(114%, 1250px); animation: ola-va linear both; animation-timeline: --mar; animation-range: cover; }
+    .ola--delante { animation-name: ola-viene; }
+    .pepe-flota { transform-origin: 50% 70%; animation: mecerse linear both; animation-timeline: --mar; animation-range: cover; }
+
+    /* Tres pasos: cada píldora parte como un pompón y se estira */
+    .pildora { --mitad: 66px; animation: estirar linear both; animation-timeline: view(); animation-range: entry 30% cover 42%; }
+
+    /* Peluche: se abre hasta llenar la pantalla */
+    .peluche { --lado: 5%; view-timeline: --peluche block; animation: abrirse linear both; animation-timeline: --peluche; animation-range: entry 15% entry 100%; }
+    .peluche-fondo img { animation: acercarse linear both; animation-timeline: --peluche; animation-range: cover; }
+
+    /* Silvia y Pepe: la foto entra desde la derecha */
+    .duo-foto { animation: entrar linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+
+    /* Nubes del pie */
+    .nubes { width: max(112%, 1010px); animation: nubes linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+
+    @media (min-width: 900px) {
+      .siniestro { --mece: 12%; }
+      .pildora { --mitad: 100px; }
+      .paso:nth-child(2) .pildora { animation-range: entry 70% cover 48%; }
+      .paso:nth-child(3) .pildora { animation-range: entry 110% cover 54%; }
+      .peluche { --lado: 14%; }
+    }
+  }
+}
+
+@keyframes pegarse { to { padding-block: 9px; background-color: var(--azul); } }
+@keyframes llegar { from { scale: 1.045; } }
+@keyframes crecer { from { scale: 1 0.55; } }
+@keyframes quedarse { to { translate: 0 7%; } }
+@keyframes arrastrarse { from { translate: -22% 0; } }
+@keyframes ola-va { from { translate: -5% 0; } to { translate: 5% 0; } }
+@keyframes ola-viene { from { translate: 5.5% 0; } to { translate: -5.5% 0; } }
+@keyframes mecerse {
+  0% { translate: calc(-1 * var(--mece)) 6%; rotate: -3deg; }
+  25% { translate: calc(-0.5 * var(--mece)) 1%; rotate: 2deg; }
+  50% { translate: 0 4%; rotate: -2deg; }
+  75% { translate: calc(0.5 * var(--mece)) 3%; rotate: 1.5deg; }
+  100% { translate: var(--mece) 7%; rotate: -2deg; }
+}
+@keyframes estirar {
+  from { clip-path: inset(0 calc(50% - var(--mitad)) round 999px); }
+  to { clip-path: inset(0 0% round 999px); }
+}
+@keyframes abrirse {
+  from { clip-path: inset(0 var(--lado) round 72px); }
+  to { clip-path: inset(0 0% round 0px); }
+}
+@keyframes acercarse { from { scale: 1.22; } to { scale: 1; } }
+@keyframes entrar { from { translate: 9% 0; } }
+@keyframes nubes { from { translate: -5% 0; } to { translate: 5% 0; } }
+@keyframes asomar { from { translate: 0 80%; } to { translate: 0 0; } }
+@keyframes agarrarse { from { clip-path: inset(-20% -5% 12.9% -5%); } to { clip-path: inset(-20% -5% 0% -5%); } }
+
+/* #########################################################
+   COLOR (estudio del 8 de diciembre)
+   Cuatro fondos: azul, celeste, blanco y un solo amarillo.
+   - El celeste sale del mismo azul de Pepe, sólo que más claro. Reemplaza al turquesa.
+   - Silvia (tonos cálidos) va sobre celeste; Pepe (azul) cierra sobre amarillo.
+   Para volver a los colores de antes, borra este bloque.
+   ######################################################### */
+:root {
+  --ambar: #ffcc55;
+  --celeste: #d5e2ff;
+  --agua: var(--celeste);
+  --ola-atras: #aec7ff;
+  --azul-suave: #eff4ff;
+  --azul-borde: #d0deff;
+  --apoyo: #4b5675;
+}
+.cierre { background: var(--ambar); --c-apoyo: #2a3566; }
+
+/* #########################################################
+   TEXTOS, BOTONES Y PEPE QUE ENSEÑA (lo nuevo respecto de con-movimiento.html)
+   - Silvia da la confianza; Pepe enseña los pasos.
+   - Pepe aparece en cinco lugares (antes nueve) y más chico.
+   ######################################################### */
+:root { --flota-ancho: min(88vw, 440px); --asoma-ancho: 62vw; }
+@media (min-width: 900px) { :root { --flota-ancho: min(46vw, 720px); --asoma-ancho: min(30vw, 440px); } }
+
+/* Títulos de un solo color: el color queda para lo que se toca */
+.titulo span:last-child { color: inherit; }
+
+/* Menos trámites, sin Pepe */
+.servicio { padding-block: clamp(80px, 9vw, 136px); }
+@media (min-width: 900px) { .servicio-texto { min-height: 0; } }
+
+/* Tarjetas: se ve qué pasa al tocarlas */
+.tarjeta-accion {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  font-weight: 600;
+  color: var(--azul);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+@media (min-width: 900px) { .tarjeta-accion { left: 28px; bottom: 28px; font-size: 1.0625rem; } }
+.solicitud-boton {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--azul);
+  color: var(--blanco);
+  font-weight: 500;
+}
+.solicitud-pie img { max-width: 52%; }
+
+/* Enlace de apoyo bajo un botón */
+.enlace { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 500; color: var(--azul); text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.siniestro .boton + .enlace { margin-left: 20px; }
+@media (max-width: 599px) { .siniestro .boton + .enlace { display: flex; justify-content: center; margin-left: 0; } }
+
+/* Silvia sola: la foto es la misma; Pepe y el mueble quedan fuera de la pantalla */
+.duo-foto { width: 150vw; margin-left: 32vw; margin-top: 40px; }
+@media (min-width: 600px) and (max-width: 899px) { .duo-foto { width: 130vw; margin-left: 40.8vw; } }
+@media (min-width: 900px) {
+  .duo { --e: min(82vw, calc(var(--pantalla) * 1.3), 1360px); }
+  .duo-foto { right: calc(var(--e) * -0.545 + max(0px, (100vw - 1600px) / 6)); width: var(--e); margin: 0; }
+  .ficha { grid-template-columns: 5.5rem 1fr; }
+}
+.ficha { overflow-wrap: anywhere; }
+
+/* Pepe te lo enseña */
+.pestanas { display: none; }
+.lecciones { display: grid; gap: 16px; margin-top: 40px; text-align: left; }
+.leccion { display: grid; grid-template-rows: auto 1fr; overflow: clip; border-radius: 28px; background: var(--blanco); }
+.leccion-pepe {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 24px 20px 0;
+  background: var(--azul-suave);
+}
+.leccion-pepe img { width: auto; height: 190px; max-width: 88%; object-fit: contain; object-position: center bottom; }
+.globo {
+  position: relative;
+  max-width: 17em;
+  padding: 14px 20px;
+  border-radius: 20px;
+  background: var(--blanco);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--tinta);
+}
+.globo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 0 0 5px 0;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+.leccion-pasos { display: flex; flex-direction: column; padding: 28px 24px 28px; }
+.leccion h3 { font-size: 1.5rem; }
+.leccion ol { margin-top: 12px; }
+.leccion li { display: grid; grid-template-columns: 40px 1fr; padding: 16px 0; border-top: 1px solid var(--azul-borde); counter-increment: paso; }
+.leccion li:first-child { border-top: 0; }
+.leccion ol { counter-reset: paso; }
+.leccion li::before {
+  content: counter(paso);
+  grid-row: 1 / span 3;
+  font-family: var(--letra-titular);
+  font-weight: var(--peso-titular);
+  font-size: 2.125rem;
+  line-height: 1;
+  color: var(--azul);
+}
+.leccion li b { font-weight: 600; font-size: 1.0625rem; line-height: 1.35; }
+.leccion li p { margin-top: 2px; font-size: 1rem; line-height: 1.45; color: var(--apoyo); }
+.leccion-fin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: auto; padding-top: 16px; }
+.leccion-fin a:not(.boton) { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; color: var(--apoyo); text-underline-offset: 4px; }
+
+/* Deducible: 5 de 60 */
+.reparto { margin-top: 10px; font-size: 0.9375rem; line-height: 1.4; color: var(--apoyo); }
+.reparto-barra { display: flex; gap: 3px; height: 14px; margin-bottom: 8px; }
+.reparto-barra i { flex: 55; border-radius: 4px 999px 999px 4px; background: var(--azul-borde); }
+.reparto-barra i:first-child { flex: 5; min-width: 14px; border-radius: 999px 4px 4px 999px; background: var(--ambar); }
+
+.con-pestanas .pestanas {
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  margin-top: 32px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--blanco-14);
+}
+.pestana {
+  min-height: 48px;
+  padding: 0 clamp(11px, 2vw, 26px);
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--blanco);
+  font: 500 clamp(0.9375rem, 1.3vw, 1.0625rem)/1.2 var(--letra-texto);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.pestana:hover { background: var(--blanco-14); }
+.pestana[aria-selected="true"] { background: var(--blanco); color: var(--azul); }
+.pestana:focus-visible { border-radius: 999px; }
+/* Las tres ocupan el mismo lugar: al cambiar, la página no salta */
+.con-pestanas .lecciones { margin-top: 24px; }
+.con-pestanas .leccion { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.2s ease, visibility 0s 0.2s; }
+.con-pestanas .leccion.activa { visibility: visible; opacity: 1; transition: opacity 0.2s ease; }
+.con-pestanas .leccion-pepe img { transform: translateY(18px); }
+.con-pestanas .activa .leccion-pepe img { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .leccion-pepe img { transition: transform 0.45s var(--rebote); }
+}
+@media (min-width: 900px) {
+  .leccion { grid-template: 1fr / 40fr 60fr; border-radius: 36px; }
+  .leccion-pepe { gap: 28px; padding: 40px 32px 0; }
+  .leccion-pepe img { height: min(22vw, 320px); max-width: 100%; }
+  .leccion-pasos { padding: clamp(32px, 3.4vw, 52px); }
+  .leccion h3 { font-size: clamp(1.5rem, 2vw, 1.875rem); }
+  .leccion li { grid-template-columns: 56px 1fr; }
+  .globo { font-size: 1.25rem; padding: 18px 26px; }
+}
+
+.pregunta ul { max-width: 56ch; padding-right: 52px; font-size: 1.0625rem; color: var(--apoyo); }
+.pregunta ul li { position: relative; padding: 4px 0 4px 20px; }
+.pregunta ul li::before { content: ""; position: absolute; left: 2px; top: calc(4px + 0.75em - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--azul); }
+.pregunta p:has(+ ul) { padding-bottom: 4px; }
+.pregunta p a { color: var(--azul); text-underline-offset: 3px; }
+
+/* Contacto: tres motivos */
+.boton--linea-azul { border-color: var(--azul); color: var(--azul); }
+.boton--linea-azul:hover { background: rgba(36, 66, 180, 0.08); }
+@media (max-width: 599px) { .cierre .botones { flex-direction: column; } }
+.pie-firma { text-align: left; }
+
+/* Ajustes de tamaño */
+.siniestro .boton, .siniestro .enlace { vertical-align: middle; }
+@media (min-width: 900px) {
+  .siniestro .boton + .enlace { margin-top: 28px; }
+  #aprende { padding-block: 88px 64px; }
+  #aprende .titulo span { display: inline; }
+  .con-pestanas .pestanas { margin-top: 24px; }
+  .pestana { min-height: 44px; }
+  .leccion-pasos { padding-block: 36px 32px; }
+  .leccion li { padding-block: 13px; }
+  .leccion-pepe img { height: min(20vw, 280px); }
+  .preguntas .ancho { grid-template-columns: min(36vw, 540px) minmax(0, 1fr); }
+  .preguntas-izq { min-height: calc(min(28vw, 400px) * 0.79 + 17vw + 32px); }
+  .pepe-escritorio { width: min(28vw, 400px); }
+}
+@media (max-width: 899px) { .pepe-escritorio { width: min(70vw, 340px); } }
+@media (max-width: 899px) {
+  .tarjeta-seguro { min-height: 272px; padding-bottom: 164px; }
+  .tarjeta-seguro img { bottom: 52px; }
+  .tarjeta-accion { bottom: 16px; }
+}
+@media (min-width: 600px) { .siniestro .boton + .enlace { margin-top: 28px; } }
+@media (min-width: 900px) { .duo-foto { right: calc(var(--e) * -0.545); } }
+@media (min-width: 900px) and (max-width: 1279px) { .ficha { grid-template-columns: 1fr; } .fichas { max-width: 40vw; } }
+/* #########################################################
+   COTIZAR: formulario en tres pasos
+   Por WhatsApp lo manda la persona; por correo lo manda el servicio de Google (ver servicio-cotizar).
+   ######################################################### */
+.cotizar {
+  --campo-borde: #7f8db8;
+  --error: #b3261e;
+  --orilla: 48px;
+  width: min(100% - 48px, 720px);
+  max-width: none;
+  height: min(100dvh - 48px, 740px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--blanco);
+  color: var(--tinta);
+  caret-color: var(--azul);
+  accent-color: var(--azul);
+}
+.cotizar[open] { display: flex; flex-direction: column; }
+.cotizar::backdrop { background: rgba(19, 26, 58, 0.55); }
+html:has(.cotizar[open]) { overflow: hidden; }
+.cotizar [hidden] { display: none !important; }
+
+/* Arriba: volver, en qué paso vas, cerrar */
+.cot-arriba { flex: none; display: grid; grid-template-columns: minmax(auto, 1fr) auto minmax(auto, 1fr); align-items: center; gap: 12px 8px; padding: 16px var(--orilla) 0; }
+.cot-n { min-width: 0; font-size: 1rem; line-height: 1.2; text-align: center; color: var(--apoyo); }
+.volver { justify-self: start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-left: -6px; padding: 0 10px 0 0; border: 0; background: none; color: var(--azul); font: 500 1rem/1.2 var(--letra-texto); cursor: pointer; }
+.cotizar[data-paso="1"] .volver, .cotizar[data-paso="listo"] :is(.volver, .cot-n, .cot-barra) { visibility: hidden; }
+.cotizar-cerrar { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; border-radius: 50%; background: var(--azul-suave); color: var(--azul); cursor: pointer; }
+.cotizar-cerrar:hover { background: var(--azul-borde); }
+.cotizar-cerrar:focus-visible { border-radius: 50%; }
+.cot-barra { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cot-barra i { height: 4px; border-radius: 4px; background: var(--azul-borde); }
+.cotizar:is([data-va="1"], [data-va="2"], [data-va="3"]) .cot-barra i:nth-child(1),
+.cotizar:is([data-va="2"], [data-va="3"]) .cot-barra i:nth-child(2),
+.cotizar[data-va="3"] .cot-barra i:nth-child(3) { background: var(--azul); }
+
+.cotizar-caja { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 32px var(--orilla) 28px; }
+.cotizar form { flex: 1; display: flex; flex-direction: column; margin: 0; }
+.cot-paso { flex: 1; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.cot-paso > * { flex: none; min-width: 0; }
+.cotizar h2 { font-size: 2rem; line-height: 1.1; overflow-wrap: anywhere; }
+.cotizar h2:focus, .cotizar h2:focus-visible { outline: none; }
+.cotizar-bajada { margin-top: 8px; color: var(--apoyo); }
+
+/* Paso 1: elegir */
+.elegir { flex: 1 0 auto !important; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(132px, 1fr); gap: 12px; }
+.elige { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-width: 0; padding: 12px 8px; border: 1.5px solid transparent; border-radius: 22px; background: var(--azul-suave); color: var(--tinta); font: 500 1.0625rem/1.2 var(--letra-texto); cursor: pointer; transition: background-color 0.15s ease, transform 0.16s var(--suave); }
+.elige img { width: auto; height: 96px; max-width: 80%; object-fit: contain; }
+.elige:hover { background: var(--celeste); }
+.elige:active { transform: scale(0.98); }
+.elige input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.elige:has(:checked) { border-color: var(--azul); background: var(--celeste); }
+.elige:has(:checked)::after { content: ""; position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.5 3.5L17 9'/%3E%3C/svg%3E"); }
+.elige:has(:focus-visible) { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+/* Campos */
+.grupo { display: grid; gap: 24px; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+.campo { min-width: 0; margin: 0; padding: 0; border: 0; }
+.campo > label, .campo > legend { display: block; margin-bottom: 8px; padding: 0; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.campo label small { font-size: 0.9375rem; font-weight: 400; color: var(--apoyo); }
+.campo input:is([type="text"], [type="tel"], [type="email"]), .campo textarea {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--campo-borde);
+  border-radius: 14px;
+  background: var(--blanco);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.4 var(--letra-texto);
+}
+.campo textarea { min-height: 76px; resize: vertical; }
+.campo input:focus-visible, .campo textarea:focus-visible { outline-offset: 0; border-radius: 14px; border-color: transparent; }
+.campo [aria-invalid="true"] { border-color: var(--error); }
+.mayus { text-transform: uppercase; }
+.falta { display: flex; gap: 6px; margin-top: 6px; font-size: 0.9375rem; line-height: 1.35; color: var(--error); }
+.falta:empty { display: none; }
+.falta:not(:empty)::before { content: "!"; flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: var(--error); color: var(--blanco); font-size: 0.75rem; font-weight: 600; }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); gap: 8px; }
+.opcion { position: relative; display: block; min-width: 0; }
+.opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcion span { display: flex; align-items: center; height: 100%; min-height: 52px; padding: 6px 12px; border: 1.5px solid var(--campo-borde); border-radius: 999px; font-size: 1rem; line-height: 1.2; text-align: center; transition: background-color 0.15s ease, color 0.15s ease; }
+.opcion:hover span { background: var(--azul-suave); }
+.opcion input:checked + span { border-color: var(--azul); background: var(--azul); color: var(--blanco); }
+.opcion input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 2px; }
+.campo label.casilla { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; font-size: 1rem; font-weight: 400; cursor: pointer; }
+.casilla input { flex: none; width: 20px; height: 20px; margin: 0; }
+.dos--auto { row-gap: 6px; }
+.dos--auto .casilla { grid-column: 1 / -1; grid-row: 2; }
+.dos--auto .campo-rut { grid-column: 2; grid-row: 1; }
+.opcion span { gap: 8px; justify-content: center; }
+.aviso { padding: 14px 18px; border-radius: 14px; background: var(--azul-suave); font-size: 1rem; line-height: 1.4; }
+.aviso a { color: var(--azul); text-underline-offset: 3px; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Paso 3: revisar y enviar */
+.previa { padding: 20px; border-radius: 22px; background: var(--celeste); }
+.previa-titulo { margin-bottom: 10px; font-weight: 500; }
+.mensaje { padding: 16px 18px; border-radius: 18px 18px 6px 18px; background: var(--blanco); font-size: 1rem; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.cotizar .boton { width: 100%; padding: 10px 16px; white-space: normal; cursor: pointer; }
+/* El botón: siempre fijo abajo, a la misma altura y del mismo porte en todos los pasos */
+.cot-pie { flex: none; padding: 16px var(--orilla) 24px; border-top: 1px solid var(--azul-borde); background: var(--blanco); }
+.cot-pie .boton { height: auto; min-height: 56px; }
+button.boton { border: 1.5px solid transparent; }
+.boton[aria-disabled="true"] { opacity: 0.65; transform: none; cursor: default; }
+.fallo:empty { display: none; }
+.fallo { padding: 16px 18px; border: 1.5px solid var(--error); border-radius: 14px; line-height: 1.45; }
+.fallo a { display: flex; align-items: center; min-height: 44px; margin-bottom: -10px; font-weight: 500; color: var(--azul); text-underline-offset: 4px; }
+
+/* Al final */
+.listo { padding-top: min(80px, 8dvh); }
+.listo [data-fin] { display: grid; justify-items: center; gap: 12px; max-width: 420px; margin: 0 auto; text-align: center; }
+.listo-pepe { width: auto; height: 180px; }
+.listo .cotizar-bajada { margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.listo-otros { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }
+.listo-otros > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--azul); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+@media (max-width: 699px) {
+  .cotizar { --orilla: var(--margen); width: 100%; height: calc(100dvh - 20px); margin: 20px 0 0; border-radius: 28px 28px 0 0; }
+  .cot-arriba { padding-top: 10px; }
+  .cotizar-cerrar { margin-right: -8px; }
+  .cotizar-caja { padding: 24px var(--orilla); }
+  .cotizar h2 { font-size: 1.75rem; }
+  .elegir { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(112px, 1fr); max-height: 540px; }
+  .elige img { height: 80px; }
+  .cotizar .dos { grid-template-columns: 1fr; }
+  .cotizar .dos { gap: 20px; }
+  .cotizar .dos--auto { gap: 4px; }
+  .dos--auto .casilla, .dos--auto .campo-rut { grid-column: auto; grid-row: auto; }
+  .dos--auto .campo-rut { margin-top: 12px; }
+  .cot-paso, .grupo { gap: 22px; }
+  .cot-pie { padding: 12px var(--orilla) calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cotizar { transition: opacity 0.24s ease, translate 0.28s var(--suave); }
+  @starting-style { .cotizar[open] { opacity: 0; translate: 0 24px; } }
+  .cot-barra i { transition: background-color 0.24s ease; }
+  .cot-paso, .listo { animation: paso-entra 0.24s var(--suave); }
+  .cotizar[data-sentido="atras"] .cot-paso { animation-name: paso-vuelve; }
+  @keyframes paso-entra { from { opacity: 0; transform: translateX(20px); } }
+  @keyframes paso-vuelve { from { opacity: 0; transform: translateX(-20px); } }
+}
+/* #########################################################
+   TEXTOS Y ORDEN NUEVOS
+   ######################################################### */
+#seguros .tarjeta-seguro { background: var(--blanco); }
+#seguros .tarjeta-seguro:focus-visible { outline-color: var(--azul); }
+.solicitudes-seccion .solicitud { background: var(--azul-suave); }
+.hago { display: grid; gap: 14px; margin-top: 28px; padding: 0; list-style: none; font-size: 1.125rem; line-height: 1.35; }
+.hago li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; }
+.hago svg { margin-top: 1px; color: var(--azul); }
+.duo-texto .boton + .enlace { display: inline-flex; margin: 28px 0 0 20px; vertical-align: middle; }
+.duo-texto .boton { vertical-align: middle; }
+@media (min-width: 900px) { .hago { max-width: min(36vw, 34rem); } .duo-texto .boton + .enlace { max-width: none; } }
+@media (max-width: 599px) { .duo-texto .boton + .enlace { display: flex; justify-content: center; margin: 12px 0 0; } }
+
+/* Seguros: los seis en una sola pantalla */
+.seguros-cab { grid-template-columns: 1fr; gap: 12px; }
+.seguros-cab .texto { justify-self: start; max-width: none; }
+.tarjeta-seguro p { max-width: none; }
+@media (min-width: 900px) {
+  #seguros { padding-block: clamp(64px, 6vw, 96px); }
+  #seguros .grilla-seguros { margin-top: 36px; }
+  #seguros .tarjeta-seguro { min-height: 256px; padding: 24px 26px 0; }
+  #seguros .tarjeta-seguro img { height: 156px; }
+}
+
+/* Los pasos: las tres píldoras parejas */
+html.mueve .pildora, .pildora { animation: none !important; }
+
+/* Botones parejos: en el teléfono todos del mismo ancho y porte */
+
+@media (max-width: 599px) {
+  .barra .boton { padding: 0 20px; }
+  .portada .botones, .peluche .botones, .cierre .botones { flex-direction: column; align-items: stretch; max-width: none; }
+  .portada .boton, .peluche .boton, .cierre .boton, .siniestro .boton, .duo-texto .boton, .leccion-fin .boton { width: 100%; min-height: 56px; }
+  .leccion-fin { justify-content: center; }
+  #como .entrada { text-align: left; }
+  #como .entrada .texto { margin-inline: 0; }
+  .con-pestanas .pestanas { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; overflow: visible; }
+  .pestana { min-width: 0; padding-inline: 4px; white-space: normal; text-align: center; line-height: 1.15; }
+}
+/* WhatsApp: en computador, botón con texto arriba; en teléfono, sólo el ícono amarillo */
+.ws-barra, .ws-fijo { display: grid; place-items: center; border-radius: 50%; background: var(--ambar, #ffcc55); color: #131a3a; }
+.ws-barra { flex: none; width: 48px; height: 48px; margin-left: auto; }
+.ws-barra svg { width: 26px; height: 26px; }
+.ws-fijo { right: var(--margen); width: 60px; height: 60px; }
+.ws-fijo svg { width: 32px; height: 32px; }
+.ws-barra:active, .ws-fijo:active { transform: scale(0.96); }
+.ws-barra:focus-visible { outline: 3px solid var(--blanco); outline-offset: 3px; }
+.ws-fijo:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+@media (max-width: 899px) { .barra .en-ancho { display: none; } }
+@media (min-width: 900px) { .ws-barra, .ws-fijo { display: none; } }
+
+/* Letra agrandada por la persona: nada se sale de la pantalla */
+.lecciones, .grilla-seguros > *, .leccion > *, .solicitudes > *, .solicitudes-grilla > * { min-width: 0; }
+@media (max-width: 599px) {
+  .grilla-seguros { grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.6rem), 1fr)); }
+  .preguntas .ancho, .seguros-cab { grid-template-columns: minmax(0, 1fr); }
+  .solicitud-pie { min-width: 0; }
+  .solicitud-pie img { min-width: 0; flex: 0 1 auto; }
+  .barra .marca { min-width: 0; overflow-wrap: anywhere; }
+  .lecciones { grid-template-columns: minmax(0, 1fr); }
+  .titulo, .tarjeta-seguro h3, .leccion h3, .solicitud h3, summary { overflow-wrap: break-word; }
+}
+@media (max-width: 359px) { .tarjeta-seguro { padding-inline: 14px !important; } .solicitud-pie img { max-width: 90px; height: auto !important; } }
+.portada .texto, .duo-texto .texto, .paso p, .siniestro .texto, .pregunta p { text-wrap: balance; }
+
+/* Portada: Silvia en la butaca */
+.portada .banda--abajo { display: none; }
+.portada .banda--arriba { height: auto; top: -14%; bottom: -20px; right: 13vw; width: 17vw; }
+@media (max-width: 899px) {
+  .portada .banda--arriba { width: 150px; right: 40px; }
+  .portada .escena { width: min(104%, 620px); margin-inline: auto; }
+}
+@media (max-width: 599px) { .portada .escena { margin-inline: -2%; } }
+@media (min-width: 900px) { .portada .escena { width: auto; height: min(70svh, 46vw); right: max(2vw, calc(var(--borde) - 40px)); } }
+@media (min-width: 1280px) {
+  .portada .escena { height: min(77svh, 50vw); }
+  .portada-texto { justify-content: center; padding-top: 0; }
+}
+@media (min-width: 1280px) {
+  .portada h1 { font-size: min(6vw, 6.5rem, 11svh); }
+  .portada-texto { padding-block: 24px; }
+}
+@media (max-width: 599px) {
+  .portada-texto { flex: none; padding-block: 28px 0; }
+  .portada-texto .texto { margin-top: 18px; }
+  .portada .botones { margin-top: 22px; }
+  .portada .datos { margin-top: 14px; }
+  .portada .escena { margin-top: auto; }
+}
+
+/* #########################################################
+   PORTADA DEL TELÉFONO: propia, no es la del computador achicada
+   ######################################################### */
+.mv { display: none; }
+@media (max-width: 899px) {
+  body > .barra, .portada { display: none; }
+  .mv {
+    --orilla: clamp(20px, 6.2vw, 28px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    min-height: 580px;
+    max-height: 920px;
+    overflow: hidden;
+    isolation: isolate;
+    font-family: var(--letra, inherit);
+  }
+  .mv-arriba { display: flex; align-items: center; gap: 10px; padding: 20px var(--orilla) 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.015em; }
+  .mv-icono { width: 17px; height: 27px; background: currentColor; -webkit-mask: url(img/icono.png) center / contain no-repeat; mask: url(img/icono.png) center / contain no-repeat; }
+  .mv h1, .mv-titular { margin: 0; padding: clamp(14px, 3.2svh, 30px) var(--orilla) 0; font-family: Geist, system-ui, sans-serif; font-weight: 600; font-size: clamp(2.75rem, min(16.4vw, 9.6svh), 5rem); line-height: 0.94; letter-spacing: -0.055em; }
+  .mv h1 span, .mv-titular > span { display: block; }
+  .mv-baja { margin: 0; padding: 14px var(--orilla) 0; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .mv-escena { position: relative; flex: 1; min-height: 0; }
+  .mv-hoja { position: relative; z-index: 2; border-radius: 34px 34px 0 0; background: var(--blanco); color: #131a3a; }
+  .mv-boton { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; border: 0; border-radius: 999px; background: var(--azul); color: #fff; font: inherit; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; transition: transform 0.16s ease-out; }
+  .mv-boton:active { transform: scale(0.97); }
+}
+@media (max-width: 899px) {
+  .mv-b { background: #ffcc55; color: #131a3a; transition: background-color 0.45s ease; }
+  .mv-b .mv-icono { background: var(--azul); transition: background-color 0.45s ease; }
+  .mv-b[data-va="casa"], .mv-b[data-va="empresa"] { background: #d5e2ff; }
+  .mv-b[data-va="campo"], .mv-b[data-va="edificio"] { background: var(--azul); color: #fff; }
+  .mv-b[data-va="campo"] .mv-icono, .mv-b[data-va="edificio"] .mv-icono { background: #ffcc55; }
+  .mv-titular { transition: color 0.45s ease; }
+  .mv-titular b { display: inline-block; font-weight: inherit; }
+  .mv-pepe { transform-origin: 50% 88%; position: absolute; z-index: 3; left: 50%; bottom: calc(var(--ancho-pepe) * -0.1103); width: var(--ancho-pepe); max-width: none; height: auto; margin-left: calc(var(--ancho-pepe) / -2); }
+  .mv-b .mv-escena { z-index: 3; pointer-events: none; container-type: size; }
+  .mv-b .mv-escena > * { --ancho-pepe: min(78cqw, 88cqh); }
+  .mv-cosas { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(var(--ancho-pepe) * 0.685); height: calc(var(--ancho-pepe) * 0.43); }
+  .mv-cosas img { position: absolute; left: 50%; bottom: 0; width: auto; height: 100%; max-width: none; translate: -50% 0; opacity: 0; transform: translateY(-40px) rotate(-8deg); transition: opacity 0.18s, transform 0.28s; }
+  .mv-cosas img.va { opacity: 1; transform: none; transition: opacity 0.2s 0.1s, transform 0.55s 0.1s cubic-bezier(0.3, 1.5, 0.45, 1); }
+  .mv-b .mv-hoja { padding: clamp(40px, 6.8svh, 56px) var(--orilla) calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .mv-elige { display: flex; justify-content: space-between; margin-bottom: 16px; }
+  .mv-elige button { display: grid; place-items: center; width: min(50px, 13.6vw); height: min(50px, 13.6vw); padding: 0; border: 2px solid transparent; border-radius: 50%; background: #e6eeff; transition: transform 0.16s ease-out, border-color 0.2s; }
+  .mv-elige button img { width: 30px; height: 30px; object-fit: contain; }
+  .mv-elige button[aria-checked="true"] { border-color: var(--azul); background: #fff; }
+  .mv-elige button:active { transform: scale(0.94); }
+  .mv-cosas::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--ancho-pepe) * -0.012); width: calc(var(--ancho-pepe) * 0.36); height: calc(var(--ancho-pepe) * 0.07); translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(12, 26, 96, 0.5), rgba(12, 26, 96, 0)); z-index: -1; }
+  .mv-cosas { isolation: isolate; }
+  #seguros { display: none; }
+}
+
+@media (max-width: 899px) {
+  html { scroll-behavior: smooth; }
+  .mv-c { background: var(--azul); color: #fff; }
+  .mv-c .mv-icono { background: #ffcc55; }
+  .mv-c .mv-arriba { position: relative; z-index: 2; }
+  .mv-c .mv-escena { container-type: size; }
+  .mv-c .mv-escena img { --an: 130vw; position: absolute; top: max(14px, calc(100cqh - var(--an) * 0.79 + 34px)); left: -20.5vw; width: var(--an); max-width: none; height: auto; }
+  .pf-marca { position: absolute; z-index: 2; top: 22px; left: var(--orilla); width: 22px; height: 35px; }
+  .mv-c .mv-hoja { padding: clamp(20px, 3.4svh, 28px) var(--orilla) calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .mv-c h1 { display: flex; align-items: center; gap: 8px; padding: 0; font-size: clamp(1.75rem, 8.2vw, 2.125rem); line-height: 1.1; letter-spacing: -0.04em; }
+  .pf-ver { flex: none; color: var(--azul); }
+  .pf-oficio { margin: 5px 0 0; font-size: min(1.0625rem, 4.3vw); line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; color: #131a3a; }
+  .pf-oficio a { color: var(--azul); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .pf-texto { margin: clamp(10px, 1.6svh, 14px) 0 clamp(14px, 2.2svh, 18px); font-size: min(1.0625rem, 4.5vw); line-height: 1.42; letter-spacing: -0.012em; color: #4b5675; text-wrap: balance; }
+  .pf-contacto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .pf-contacto a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: clamp(62px, 9svh, 70px); border-radius: 20px; background: #e6eeff; color: var(--azul); font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; transition: transform 0.16s ease-out; }
+  .pf-contacto svg { width: 24px; height: 24px; flex: none; }
+  .pf-contacto a:active { transform: scale(0.97); }
+  #silvia .duo-texto > .texto { display: none; }
+  .mv-b .mv-titular { padding-top: clamp(30px, 6.4svh, 60px); }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .mv-c .mv-escena img { transform-origin: 60% 100%; animation: mv-sube 1s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .mv-c .mv-hoja { animation: mv-hoja 0.85s 0.5s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  @keyframes mv-sube { from { transform: translateY(36px) scale(1.04); } }
+  @keyframes mv-hoja { from { transform: translateY(72%); } }
+}
+@media (min-width: 900px) { #t-silvia > .en-movil-t { display: none; } }
+@media (max-width: 899px) { #t-silvia > .en-ancho-t { display: none; } }
+@media (max-width: 899px) {
+  .mv-b .mv-escena > * { --ancho-pepe: min(82cqw, 84cqh); }
+  .mv-cosas { top: 0; bottom: calc(var(--ancho-pepe) * 0.715); height: auto; }
+  .mv-cosas::after { content: none; }
+  .mv-cosas img { top: 50%; bottom: auto; height: min(74%, 25cqh, 120px); translate: -50% -50%; transform: translate(46vw, 34%) rotate(16deg); transition: opacity 0.25s, transform 0.5s cubic-bezier(0.5, 0, 0.3, 1); }
+  .mv-cosas img.fue { transform: translate(-46vw, 34%) rotate(-16deg); }
+  .mv-cosas img.va { opacity: 1; transform: none; transition: opacity 0.2s, transform 0.65s cubic-bezier(0.2, 1.15, 0.35, 1); }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .mv-cosas { animation: mv-flota 3.6s ease-in-out infinite alternate; }
+  @keyframes mv-flota { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .mv-cosas img, .mv-cosas img.va { transition: none; } }
+
+/* #########################################################
+   VERSIÓN FINAL
+   ######################################################### */
+:root { --letra-titular: var(--letra-texto); --peso-titular: 600; --traza-titular: -0.045em; --peso-seccion: 600; --traza-seccion: -0.045em; --cielo: radial-gradient(90% 110% at 78% 8%, #3f66ea 0%, #2c4ecb 34%, #2442b4 62%, #1c3596 100%); }
+.marca { font-weight: 600; font-size: 1.125rem; letter-spacing: -0.02em; }
+.mv-cubre, .mv-elige span { display: none; }
+
+/* --- Computador: bienvenida y selector --- */
+@media (min-width: 900px) {
+  html { scroll-padding-top: 0; }
+  .barra { position: fixed; top: 16px; left: var(--borde); right: var(--borde); inset-inline: var(--borde); padding: 8px 8px 8px 22px !important; gap: 24px; border: 0; border-radius: 999px; background: #fff !important; color: #131a3a; box-shadow: 0 10px 34px rgba(12, 26, 96, 0.14); animation: none !important; }
+  .barra .marca img { height: 27px; }
+  .barra .boton { margin-left: auto; min-height: 46px; }
+  .menu { margin: 0 auto; }
+  .mv-todo { background: #2442b4; }
+  .mv { display: block; position: relative; isolation: isolate; height: 100svh; min-height: 640px; max-height: 1080px; overflow: clip; font-family: var(--letra-texto); }
+  .mv-icono { display: none; }
+  .mv-boton { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 36px; border-radius: 999px; background: var(--azul); color: #fff; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.015em; text-decoration: none; transition: transform 0.16s ease-out, background-color 0.2s; }
+  .mv-boton:hover { background: #1d379a; }
+  .mv-boton:active { transform: scale(0.97); }
+
+  /* 1. Silvia */
+  .mv-c { position: sticky; top: 0; display: flex; align-items: center; background: var(--cielo); padding: 96px var(--borde) 72px; }
+  .mv-c .mv-escena { position: absolute; inset: 0; z-index: 0; }
+  .mv-c .mv-escena img { position: absolute; bottom: 0; right: calc(var(--borde) - 3vw); width: auto; height: min(82svh, 51vw); max-width: none; }
+  .mv-c .mv-hoja { position: relative; z-index: 1; width: min(30rem, 37vw); padding: clamp(28px, 2.8vw, 40px); border-radius: 40px; background: #fff; color: #131a3a; box-shadow: 0 30px 80px rgba(9, 20, 82, 0.28); }
+  .mv-c h1 { display: flex; align-items: center; gap: 10px; font-family: var(--letra-texto); font-weight: 600; font-size: clamp(2rem, 3.1vw, 2.875rem); line-height: 1.05; letter-spacing: -0.045em; white-space: nowrap; }
+  .pf-ver { flex: none; width: 0.72em; height: 0.72em; color: var(--azul); }
+  .pf-oficio { margin-top: 10px; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.015em; }
+  .pf-oficio a { color: var(--azul); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .pf-texto { margin: 18px 0 24px; font-size: 1.125rem; line-height: 1.5; color: #4b5675; text-wrap: pretty; }
+  .pf-contacto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .pf-contacto a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 78px; border-radius: 22px; background: #e6eeff; color: var(--azul); font-size: 0.9375rem; font-weight: 500; text-decoration: none; transition: background-color 0.2s, transform 0.16s ease-out; }
+  .pf-contacto a:hover { background: #d5e2ff; }
+  .pf-contacto a:active { transform: scale(0.97); }
+  .pf-contacto svg { width: 26px; height: 26px; }
+  .mv-c .mv-boton { width: 100%; }
+
+  /* 2. Elige */
+  .mv-b { margin-top: -48px; z-index: 1; display: grid; grid-template: "dice escena" minmax(0, 1fr) "hoja hoja" auto / minmax(0, 1fr) minmax(0, 1fr); border-radius: 48px 48px 0 0; background-color: #ffcc55; color: #131a3a; transition: background-color 0.45s ease, color 0.45s ease; }
+  .mv-b::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 auto; width: 66%; background: radial-gradient(50% 62% at 62% 62%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0)); }
+  .mv-b[data-va="casa"], .mv-b[data-va="empresa"] { background-color: #d5e2ff; }
+  .mv-b[data-va="campo"], .mv-b[data-va="edificio"] { background-color: #2442b4; color: #fff; }
+  .mv-b[data-va="campo"]::before, .mv-b[data-va="edificio"]::before { opacity: 0.5; }
+  .mv-dice { grid-area: dice; align-self: center; padding: 72px 0 0 var(--borde); }
+  .mv-titular { font-size: min(8.6vw, 17svh, 10rem); line-height: 0.95; letter-spacing: -0.055em; font-weight: 600; }
+  .mv-titular > span { display: block; white-space: nowrap; }
+  .mv-titular b { display: inline-block; font-weight: inherit; }
+  .mv-cubre { display: block; margin-top: 24px; font-size: clamp(1.125rem, 1.5vw, 1.375rem); letter-spacing: -0.015em; }
+  .mv-b .mv-escena { grid-area: escena; position: relative; z-index: 3; margin-top: 92px; pointer-events: none; container-type: size; }
+  .mv-b .mv-escena > * { --ancho-pepe: min(74cqw, 92cqh); }
+  .mv-pepe { position: absolute; z-index: 3; left: 46%; bottom: calc(var(--ancho-pepe) * -0.1103); width: var(--ancho-pepe); max-width: none; height: auto; margin-left: calc(var(--ancho-pepe) / -2); }
+  .mv-cosas { position: absolute; z-index: 4; inset: 0 8% calc(var(--ancho-pepe) * 0.715) 0; }
+  .mv-cosas img { position: absolute; left: 50%; top: 50%; width: auto; max-width: none; height: min(78%, 170px); translate: -50% -50%; opacity: 0; transform: translate(20vw, 34%) rotate(16deg); transition: opacity 0.25s, transform 0.5s cubic-bezier(0.5, 0, 0.3, 1); }
+  .mv-cosas img.fue { transform: translate(-20vw, 34%) rotate(-16deg); }
+  .mv-cosas img.va { opacity: 1; transform: none; transition: opacity 0.2s, transform 0.65s cubic-bezier(0.2, 1.15, 0.35, 1); }
+  .mv-b .mv-hoja { grid-area: hoja; position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(48px, 7.4svh, 68px) var(--borde) 32px; border-radius: 48px 48px 0 0; background: #fff; color: #131a3a; }
+  .mv-elige { display: flex; gap: 10px; }
+  .mv-elige button { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 clamp(12px, 1.4vw, 20px) 0 clamp(10px, 1vw, 14px); border: 2px solid transparent; border-radius: 999px; background: #eaf0ff; color: inherit; font: inherit; font-weight: 500; letter-spacing: -0.015em; white-space: nowrap; cursor: pointer; transition: transform 0.16s ease-out, border-color 0.2s, background-color 0.2s; }
+  .mv-elige button:hover { background: #dbe6ff; }
+  .mv-elige button:active { transform: scale(0.97); }
+  .mv-elige button[aria-checked="true"] { border-color: var(--azul); background: #fff; }
+  .mv-elige img { width: 34px; height: 34px; object-fit: contain; }
+  .mv-b .mv-boton { min-width: 15rem; flex: none; padding: 0 28px; }
+}
+@media (min-width: 1200px) { .mv-elige span { display: inline; } }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .mv-cosas { animation: mv-flota 3.6s ease-in-out infinite alternate; }
+  .mv-c .mv-escena img { animation: pc-sube 1.1s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .mv-c .mv-hoja { animation: pc-hoja 0.8s 0.45s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  @keyframes pc-sube { from { transform: translateY(40px); opacity: 0; } }
+  @keyframes pc-hoja { from { transform: translateY(60px); opacity: 0; } }
+  @keyframes mv-flota { from { transform: translateY(-3px); } to { transform: translateY(5px); } }
+}
+
+/* --- Secciones: hojas que se van montando --- */
+main > .seccion { padding-bottom: calc(var(--relleno) + 48px); }
+main > .seccion + .seccion { border-radius: 36px 36px 0 0; margin-top: -36px; }
+@media (min-width: 900px) { main > .seccion + .seccion { border-radius: 48px 48px 0 0; margin-top: -48px; } }
+main > .duo, main > .preguntas { padding-bottom: 0; }
+main > .cierre { padding-bottom: calc(var(--asoma-alto) * (1 - var(--asoma-baja)) + clamp(32px, 4vw, 56px)); background: radial-gradient(70% 80% at 50% 100%, #ffe3a1 0%, #ffcc55 70%); }
+#silvia { background: linear-gradient(180deg, #d5e2ff 0%, #eef3ff 100%); }
+#aprende, .pie { background: var(--cielo); }
+
+/* Cómo cotizar */
+#como.pantalla { min-height: 0; }
+.vi { position: relative; height: 320px; overflow: hidden; border-radius: 36px; }
+.vi--1 { background: linear-gradient(160deg, #4a70f2, #2442b4); }
+.vi--2 { background: linear-gradient(160deg, #ffdb85, #ffcc55); }
+.vi--3 { background: linear-gradient(160deg, #e6eeff, #c6d7ff); }
+.vi i, .vi u, .vi s { font-style: normal; text-decoration: none; }
+.vi-hoja { position: absolute; left: 50%; top: 44px; width: min(270px, 78%); padding: 22px 22px 24px; border-radius: 26px; background: #fff; color: #131a3a; translate: -50% 0; box-shadow: 0 18px 44px rgba(9, 20, 82, 0.2); display: grid; gap: 8px; font-size: 0.875rem; text-align: left; }
+.vi-hoja b { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.03em; }
+.vi-campo { padding: 10px 14px; border: 1.5px solid #8c97c2; border-radius: 14px; font-size: 1rem; letter-spacing: 0.02em; }
+.vi-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vi-ops u { padding: 8px 0; border: 1.5px solid #c3cdea; border-radius: 99px; text-align: center; font-size: 0.8125rem; }
+.vi-ops .si { border-color: #2442b4; background: #2442b4; color: #fff; }
+.vi-bot { padding: 11px; border-radius: 99px; background: #ffcc55; text-align: center; font-weight: 600; font-size: 0.9375rem; }
+.vi-chat { position: absolute; left: 50%; top: 50%; width: min(290px, 82%); translate: -50% -50%; color: #131a3a; }
+.paso .vi-chat p { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 0.9375rem; line-height: 1.3; color: #131a3a; font-weight: 500; }
+.vi-chat img { width: 44px; height: 44px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid #fff; }
+.vi-chat ul { display: grid; gap: 8px; padding: 0; list-style: none; }
+.vi-chat li { display: grid; gap: 8px; padding: 13px 16px; border-radius: 18px; background: #fff; font-size: 0.9375rem; }
+.vi-chat li b { font-weight: 600; letter-spacing: -0.015em; }
+.vi-chat li s { display: block; height: 7px; width: 72%; border-radius: 9px; background: #e1e8fb; }
+.vi-chat li:nth-child(2) s { width: 88%; } .vi-chat li:nth-child(3) s { width: 60%; }
+.vi-chat .si { box-shadow: 0 0 0 2.5px #2442b4; }
+.vi--3 > img { position: absolute; left: 50%; bottom: -84px; height: 350px; width: auto; max-width: none; translate: -42% 0; }
+.vi-papel { position: absolute; left: 50%; bottom: 0; }
+.paso h3 { font-size: 1.5rem; letter-spacing: -0.035em; }
+@media (prefers-reduced-motion: no-preference) {
+  .espera .vi-hoja > *, .espera .vi-chat p, .espera .vi-chat li, .vi--3.espera > img, .vi--3.espera .vi-papel { opacity: 0; transform: translateY(14px); transition: opacity 0.45s, transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+  .espera.listo .vi-hoja > *, .espera.listo .vi-chat p, .espera.listo .vi-chat li, .vi--3.espera.listo > img, .vi--3.espera.listo .vi-papel { opacity: 1; transform: none; }
+  .espera .vi-hoja > :nth-child(2), .espera .vi-chat li:nth-child(1) { transition-delay: 0.12s; }
+  .espera .vi-hoja > :nth-child(3), .espera .vi-chat li:nth-child(2) { transition-delay: 0.24s; }
+  .espera .vi-hoja > :nth-child(4), .espera .vi-chat li:nth-child(3) { transition-delay: 0.36s; }
+  .espera .vi-hoja > :nth-child(5) { transition-delay: 0.48s; }
+}
+
+/* Por qué conmigo */
+.hago { gap: 20px; }
+.hago b { display: block; font-weight: 600; font-size: 1.1875rem; letter-spacing: -0.02em; }
+.hago div span { display: block; margin-top: 2px; font-size: 1.0625rem; color: var(--apoyo); }
+.hago svg { margin-top: 3px; }
+
+/* Seguros agrícolas */
+.solicitudes-seccion .solicitud { background: linear-gradient(160deg, #eff4ff, #d5e2ff); }
+.solicitudes-seccion li:first-child .solicitud { background: linear-gradient(160deg, #4a70f2, #2442b4); color: #fff; }
+.solicitudes-seccion li:first-child .solicitud p { color: rgba(255, 255, 255, 0.92); }
+.solicitudes-seccion li:first-child .solicitud-boton { background: #ffcc55; color: #131a3a; }
+@media (min-width: 900px) { .ws-fijo { display: grid; right: 28px; bottom: 28px; } }
+@media (min-width: 900px) {
+  .mv-c .mv-escena img { height: min(79svh, 46vw); right: calc(var(--borde) - 4vw); }
+  .mv-b .mv-escena > * { --ancho-pepe: min(68cqw, 86cqh); }
+  .mv-b .mv-hoja { padding-top: clamp(60px, 9svh, 84px); }
+  main > .seccion { padding-top: 136px; }
+}
+.vi-hoja { top: 50%; translate: -50% -50%; }
+.vi--3 > img { height: 300px; bottom: -48px; }
+.vi-papel { top: 269px; bottom: auto; display: grid; justify-items: center; gap: 0; width: 84px; font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: #131a3a; translate: calc(-50% - 3px) -50%; }
+.vi-papel svg { color: #2442b4; }
+@media (min-width: 900px) {
+  .duo { --e: min(74vw, calc(var(--pantalla) * 1.12), 1240px); }
+  #aprende.seccion { padding-top: 128px; }
+  .preguntas.seccion { padding-top: 136px; }
+}
+/* Tableta: como el teléfono, con aire */
+@media (min-width: 600px) and (max-width: 899px) {
+  .mv { max-height: 1200px; }
+  .mv-c .mv-escena img { --an: 108vw; left: -2vw; }
+  .mv-c .mv-hoja, .mv-b .mv-hoja { padding-inline: max(var(--orilla), 9vw); }
+  .mv-elige { justify-content: center; gap: 22px; }
+  .mv-elige button { width: 64px; height: 64px; }
+  .mv-elige button img { width: 38px; height: 38px; }
+  .mv-cosas img { height: min(74%, 25cqh, 170px); }
+}
+@media (min-width: 900px) {
+  .mv-c .mv-hoja { width: clamp(23.5rem, 35vw, 33rem); }
+  .mv-c .pf-oficio { font-size: clamp(1rem, 1.35vw, 1.25rem); white-space: nowrap; }
+  .mv-c .pf-texto { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
+}
+@media (min-width: 900px) and (max-height: 860px) { #aprende.seccion { padding-top: 104px; } #aprende .titulo { font-size: 3rem; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ws" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+<div class="barra">
+  <a class="marca" href="#"><img src="img/icono.png" alt="" width="138" height="217">Silvia Rodríguez</a>
+  <nav aria-label="Principal" class="menu">
+    <a href="#elige">Seguros</a>
+    <a href="#como">Cómo cotizar</a>
+    <a href="#silvia">Quién soy</a>
+    <a href="#solicitudes">Seguros agrícolas</a>
+    <a href="#aprende">Aprende con Pepe</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton boton--azul boton--chico" href="#elige">Asegúrate</a>
+</div>
+
+<div class="mv-todo">
+<section class="mv mv-c" aria-labelledby="t-mv">
+  <span class="mv-icono pf-marca" aria-hidden="true"></span>
+  <div class="mv-escena"><img src="img/portada-chaleco.webp" width="1201" height="949" alt="Silvia Rodríguez trabajando en su notebook, con Pepe asomado detrás de la butaca"></div>
+  <div class="mv-hoja">
+    <h1 id="t-mv">Silvia Rodríguez <svg class="pf-ver" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 1.5 2.7 2 3.35-.1.95 3.2 2.75 1.9L20.6 12l1.15 3.5L19 17.4l-.95 3.2-3.35-.1-2.7 2-2.7-2-3.35.1L5 17.4l-2.75-1.9L3.4 12 2.25 8.5 5 6.6l.95-3.2 3.35.1z"/><path d="m8 12.2 2.8 2.8 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+    <p class="pf-oficio">Corredora de seguros <a href="https://www.cmfchile.cl/institucional/mercados/consulta_busqueda.php?entidad_web=G&amp;valor=10816054-3&amp;boton_busqueda=" target="_blank" rel="noopener">inscrita en la CMF</a></p>
+    <p class="pf-texto">Busco tu seguro en todas las compañías. Hablas directo conmigo, en Chillán o a distancia.</p>
+    <div class="pf-contacto">
+      <a href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20vi%20tu%20sitio%20y%20quiero%20cotizar%20un%20seguro." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ws"/></svg>WhatsApp</a>
+      <a href="tel:+56998864212"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Llamar</a>
+      <a href="mailto:silvia.rodriguez@seguroschile.net"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Correo</a>
+    </div>
+    <a class="mv-boton" href="#elige">Asegúrate</a>
+  </div>
+</section>
+<section id="elige" class="mv mv-b" data-va="auto" aria-labelledby="t-elige">
+  <div class="mv-dice"><h2 class="mv-titular" id="t-elige"><span>Asegura </span><span class="mv-tu">tu <b>auto</b></span></h2><p class="mv-cubre">Choques, robos y daños a terceros</p></div>
+  <div class="mv-escena" aria-hidden="true">
+    <div class="mv-cosas">
+      <img class="va" src="img/objeto-auto.webp" alt="">
+      <img src="img/objeto-casa.webp" alt="">
+      <img src="img/objeto-campo.webp" alt="">
+      <img src="img/objeto-salud.webp" alt="">
+      <img src="img/objeto-empresas.webp" alt="">
+      <img src="img/objeto-edificios.webp" alt="">
+    </div>
+    <img class="mv-pepe" src="img/pepe-asoma-grande.webp" width="1179" height="978" alt="">
+  </div>
+  <div class="mv-hoja">
+    <div class="mv-elige" role="radiogroup" aria-label="Qué quieres asegurar">
+      <button type="button" role="radio" aria-checked="true" aria-label="Auto" data-tipo="auto" data-palabra="auto" data-cubre="Choques, robos y daños a terceros" data-mi="mi auto"><img src="img/objeto-auto.webp" alt=""><span aria-hidden="true">Auto</span></button>
+      <button type="button" role="radio" aria-checked="false" aria-label="Casa" data-tipo="casa" data-palabra="casa" data-cubre="Incendios, sismos y robos" data-mi="mi casa"><img src="img/objeto-casa.webp" alt=""><span aria-hidden="true">Casa</span></button>
+      <button type="button" role="radio" aria-checked="false" aria-label="Campo" data-tipo="campo" data-palabra="campo" data-cubre="Sementeras, avellanos y otros cultivos" data-mi="mi campo"><img src="img/objeto-campo.webp" alt=""><span aria-hidden="true">Campo</span></button>
+      <button type="button" role="radio" aria-checked="false" aria-label="Salud y vida" data-tipo="salud" data-palabra="salud" data-cubre="Gastos médicos y apoyo para tu familia" data-mi="mi salud"><img src="img/objeto-salud.webp" alt=""><span aria-hidden="true">Salud y vida</span></button>
+      <button type="button" role="radio" aria-checked="false" aria-label="Empresa" data-tipo="empresa" data-palabra="empresa" data-cubre="Locales, transporte y responsabilidad civil" data-mi="mi empresa"><img src="img/objeto-empresas.webp" alt=""><span aria-hidden="true">Empresa</span></button>
+      <button type="button" role="radio" aria-checked="false" aria-label="Edificio" data-tipo="edificio" data-palabra="edificio" data-cubre="Incendios y daños en espacios comunes" data-mi="mi edificio"><img src="img/objeto-edificios.webp" alt=""><span aria-hidden="true">Edificio</span></button>
+    </div>
+    <a class="mv-boton" data-cotizar="auto" href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20vi%20tu%20sitio%20y%20quiero%20cotizar%20un%20seguro." target="_blank" rel="noopener">Cotizar mi auto</a>
+  </div>
+</section>
+</div>
+
+<main>
+
+    <section id="como" class="seccion pantalla fondo-blanco" aria-labelledby="t-como">
+    <div class="ancho">
+      <div class="entrada">
+        <h2 id="t-como" class="titulo">Cómo cotizar</h2>
+        <p class="texto">Es gratis y no tienes que ir a una oficina.</p>
+      </div>
+      <ol class="pasos">
+        <li class="paso">
+          <div class="vi vi--1" aria-hidden="true"><div class="vi-hoja"><b>Tu auto</b><i>Patente</i><span class="vi-campo">BCDF 12</span><span class="vi-ops"><u class="si">Particular</u><u>Para trabajar</u></span><span class="vi-bot">Continuar</span></div></div>
+          <h3>Llena el formulario</h3>
+          <p>Son pocos datos y lo envías por WhatsApp.</p>
+        </li>
+        <li class="paso">
+          <div class="vi vi--2" aria-hidden="true"><div class="vi-chat"><p><img src="img/silvia-cara.webp" width="160" height="160" alt="">Tengo tres alternativas para ti</p><ul><li><b>Alternativa 1</b><s></s></li><li class="si"><b>Alternativa 2</b><s></s></li><li><b>Alternativa 3</b><s></s></li></ul></div></div>
+          <h3>Te mando las alternativas</h3>
+          <p>Te llegan con el precio y lo que cubre cada una.</p>
+        </li>
+        <li class="paso">
+          <div class="vi vi--3" aria-hidden="true"><img src="img/pepe-entrega.webp" alt=""><span class="vi-papel">Tu póliza<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+          <h3>Elige la que prefieras</h3>
+          <p>Yo hago el trámite con la compañía y te envío la póliza.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+    <section id="silvia" class="seccion duo pantalla fondo-agua" aria-labelledby="t-silvia">
+    <div class="ancho">
+      <div class="duo-texto">
+        <h2 id="t-silvia" class="titulo">Por qué asegurarte conmigo</h2>
+        <ul class="hago">
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Cotizo y comparo por ti</b><span>Soy independiente y trabajo con todas las compañías.</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Te ayudo cuando necesitas usar el seguro</b><span>Me escribes y te digo qué hacer.</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Te aviso antes de que venza</b><span>Así no te quedas sin seguro.</span></div></li>
+        </ul>
+        <a class="boton boton--azul" href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20vi%20tu%20sitio%20y%20quiero%20hacerte%20una%20consulta." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ws"/></svg>Escribir por WhatsApp</a>
+        <a class="enlace" href="https://www.cmfchile.cl/institucional/mercados/consulta_busqueda.php?entidad_web=G&amp;valor=10816054-3&amp;boton_busqueda=" target="_blank" rel="noopener">Ver mi registro en la CMF</a>
+      </div>
+    </div>
+    <img class="duo-foto" src="img/escena-de-pie.webp" width="1397" height="977" loading="lazy" alt="Silvia Rodríguez de pie, sonriendo, con chaqueta color camel">
+  </section>
+
+    <section id="solicitudes" class="seccion solicitudes-seccion fondo-blanco" aria-labelledby="t-solicitudes">
+    <div class="ancho solicitudes-grilla">
+      <div>
+        <h2 id="t-solicitudes" class="titulo">Seguros agrícolas</h2>
+        <p class="texto">Llena la solicitud y fírmala en tu teléfono, desde cualquier región.</p>
+      </div>
+            <ul class="solicitudes">
+        <li><a class="solicitud" href="/sementeras/">
+          <h3>Sementeras</h3>
+          <p>Seguro contra incendio</p>
+          <span class="solicitud-pie"><span class="solicitud-boton">Llenar solicitud</span><img src="img/objeto-trigo.webp" width="1024" height="1024" loading="lazy" alt=""></span>
+        </a></li>
+        <li><a class="solicitud" href="/avellanos/">
+          <h3>Avellanos europeos</h3>
+          <p>Seguro de responsabilidad civil</p>
+          <span class="solicitud-pie"><span class="solicitud-boton">Llenar solicitud</span><img src="img/objeto-avellanas.webp" width="1024" height="1024" loading="lazy" alt=""></span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  
+    <section id="aprende" class="seccion pantalla fondo-azul" aria-labelledby="t-aprende">
+    <div class="ancho entrada">
+      <h2 id="t-aprende" class="titulo">Aprende con Pepe</h2>
+      <div class="pestanas" role="tablist" aria-labelledby="t-aprende">
+          <button class="pestana" type="button" role="tab" id="tab-si-chocas" aria-controls="si-chocas">Si chocas</button>
+          <button class="pestana" type="button" role="tab" id="tab-al-contratar" aria-controls="al-contratar">Al contratar</button>
+          <button class="pestana" type="button" role="tab" id="tab-en-tu-edificio" aria-controls="en-tu-edificio">En edificio</button>
+      </div>
+      <div class="lecciones">
+        <article class="leccion claro" id="si-chocas">
+          <div class="leccion-pepe">
+            <p class="globo">Lo primero es que todos estén bien</p>
+            <img src="img/pepe-auto.webp" width="619" height="440" loading="lazy" alt="Pepe apoyado en un auto azul de juguete, con un cono amarillo al lado">
+          </div>
+          <div class="leccion-pasos">
+            <h3>Qué hacer si chocas</h3>
+            <ol>
+              <li><b>Revisa si hay heridos</b><div><p>Si los hay, llama al 131 (ambulancia) o al 133 (Carabineros).</p></div></li>
+              <li><b>Deja constancia en Carabineros</b><div><p>Hazlo de inmediato, en la comisaría más cercana.</p></div></li>
+              <li><b>Saca fotos y anota los datos del otro auto</b><div><p>No aceptes la culpa ni hagas acuerdos por tu cuenta.</p></div></li>
+              <li><b>Avísame</b><div><p>Te ayudo con la denuncia. El plazo sale en tu póliza y suele ser de 10 días.</p></div></li>
+            </ol>
+            <div class="leccion-fin"><a class="boton boton--azul" href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20tuve%20un%20choque%20y%20necesito%20ayuda%20con%20mi%20seguro." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ws"/></svg>Pedir ayuda</a><a href="https://www.cmfchile.cl/educa/602/w3-propertyvalue-573.html" target="_blank" rel="noopener">Ver más en la CMF</a></div>
+          </div>
+        </article>
+        <article class="leccion claro" id="al-contratar">
+          <div class="leccion-pepe">
+            <p class="globo">Fíjate también en lo que no cubre</p>
+            <img src="img/pepe-lupa.webp" width="453" height="576" loading="lazy" alt="Pepe mirando dos hojas con una lupa amarilla">
+          </div>
+          <div class="leccion-pasos">
+            <h3>En qué fijarte antes de contratar</h3>
+            <ol>
+              <li><b>Qué cubre y qué no</b><div><p>Sale en la póliza, que es tu contrato con la compañía.</p></div></li>
+              <li><b>El deducible</b><div><p>Es la parte del daño que pagas tú.</p><div class="reparto"><div class="reparto-barra" aria-hidden="true"><i></i><i></i></div>Si el daño es de 60 UF y el deducible de 5, la compañía paga 55.</div></div></li>
+              <li><b>La renovación</b><div><p>Pregunta si se renueva sola y si el precio puede subir.</p></div></li>
+              <li><b>Quién te lo vende</b><div><p>Tiene que estar inscrito en la CMF. <a href="https://www.cmfchile.cl/institucional/mercados/consulta_busqueda.php?entidad_web=G&amp;valor=10816054-3&amp;boton_busqueda=" target="_blank" rel="noopener">Este es mi registro</a>.</p></div></li>
+            </ol>
+            <div class="leccion-fin"><a class="boton boton--azul" data-cotizar href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20vi%20tu%20sitio%20y%20quiero%20cotizar%20un%20seguro." target="_blank" rel="noopener">Cotizar un seguro</a><a href="https://www.cmfchile.cl/educa/602/w3-propertyvalue-573.html" target="_blank" rel="noopener">Ver más en la CMF</a></div>
+          </div>
+        </article>
+        <article class="leccion claro" id="en-tu-edificio">
+          <div class="leccion-pepe">
+            <p class="globo">Quizás ya tienes uno y no lo sabes</p>
+            <img src="img/pepe-edificio.webp" width="546" height="608" loading="lazy" alt="Pepe con casco amarillo, abrazando un edificio de juguete">
+          </div>
+          <div class="leccion-pasos">
+            <h3>Qué revisar si vives en edificio</h3>
+            <ol>
+              <li><b>El seguro del edificio</b><div><p>El de incendio es obligatorio en los condominios con viviendas.</p></div></li>
+              <li><b>Qué cubre</b><div><p>Pide la póliza en la administración y mira si incluye tu departamento.</p></div></li>
+              <li><b>Tu crédito hipotecario</b><div><p>Revisa qué seguros pagas junto con el dividendo.</p></div></li>
+              <li><b>Lo que te falta</b><div><p>Mándame tus pólizas y las reviso contigo.</p></div></li>
+            </ol>
+            <div class="leccion-fin"><a class="boton boton--azul" href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20vivo%20en%20un%20edificio%20y%20quiero%20revisar%20mi%20seguro." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ws"/></svg>Hacer una pregunta</a><a href="https://www.cmfchile.cl/portal/prensa/615/w3-article-99032.html" target="_blank" rel="noopener">Ver más en la CMF</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+    <section id="preguntas" class="seccion preguntas pantalla fondo-celeste" aria-labelledby="t-preguntas">
+    <div class="ancho">
+      <div class="preguntas-izq">
+        <h2 id="t-preguntas" class="titulo"><span>Preguntas</span><span>frecuentes</span></h2>
+        <img class="pepe-escritorio" src="img/pepe-mesa.webp" width="863" height="679" loading="lazy" alt="Pepe detrás de un mesón, con un computador amarillo cerrado y una taza, listo para responder">
+      </div>
+      <div class="lista-preguntas">
+        <details open class="pregunta">
+          <summary>¿Atiendes fuera de Chillán?<span class="mas" aria-hidden="true"></span></summary>
+          <p>Sí, atiendo en todo Chile por WhatsApp, teléfono y correo. Si estás cerca de Chillán, también podemos juntarnos.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Cuánto cuesta cotizar?<span class="mas" aria-hidden="true"></span></summary>
+          <p>Es gratis y no te obliga a contratar.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Qué necesito para cotizar mi auto?<span class="mas" aria-hidden="true"></span></summary>
+          <p>La patente, tu nombre y tu comuna. Si el auto es nuevo, la marca, el modelo y el año. <a data-cotizar="auto" href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20quiero%20cotizar%20un%20seguro%20de%20auto.%0A%0APatente%3A%20%0ARUT%20del%20due%C3%B1o%3A%20%0AUso%20%28particular%20o%20de%20trabajo%29%3A%20%0AComuna%3A%20" target="_blank" rel="noopener">Cotizar mi auto</a>.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Con qué compañías trabajas?<span class="mas" aria-hidden="true"></span></summary>
+          <p>Con todas. Soy corredora independiente, así que cotizo en varias y te muestro la que más te conviene.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Qué hago si choco?<span class="mas" aria-hidden="true"></span></summary>
+          <p>Si hay heridos, llama al 131 o al 133. Después deja constancia en Carabineros, saca fotos y escríbeme. <a href="#aprende" data-leccion="0">Ver los pasos</a>.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Cómo sé que eres corredora?<span class="mas" aria-hidden="true"></span></summary>
+          <p>Estoy inscrita en la CMF, la autoridad que supervisa los seguros en Chile. <a href="https://www.cmfchile.cl/institucional/mercados/consulta_busqueda.php?entidad_web=G&amp;valor=10816054-3&amp;boton_busqueda=" target="_blank" rel="noopener">Ver mi registro</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+    <section id="contacto" class="seccion cierre pantalla fondo-agua" aria-labelledby="t-cierre">
+    <div class="ancho">
+      <h2 id="t-cierre" class="titulo titulo--voz">Conversemos</h2>
+      <div class="botones">
+        <a class="boton boton--azul" data-cotizar href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20vi%20tu%20sitio%20y%20quiero%20cotizar%20un%20seguro." target="_blank" rel="noopener">Cotizar un seguro</a>
+        <a class="boton boton--linea-azul" href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20tuve%20un%20problema%20y%20necesito%20ayuda%20con%20mi%20seguro." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ws"/></svg>Usar mi seguro</a>
+        <a class="boton boton--linea-azul" href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20vi%20tu%20sitio%20y%20tengo%20una%20duda." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ws"/></svg>Hacer una pregunta</a>
+      </div>
+      <p class="datos"><a href="tel:+56998864212">+56 9 9886 4212</a><a href="mailto:silvia.rodriguez@seguroschile.net">silvia.rodriguez@seguroschile.net</a><span>Atiendo en todo Chile</span></p>
+    </div>
+    <div class="pepe-asoma"><img src="img/pepe-asoma-grande.webp" width="1179" height="978" loading="lazy" alt=""></div>
+  </section>
+
+</main>
+
+<footer class="pie fondo-azul">
+  <div class="ancho">
+    <div class="pie-tarjeta">
+      <div class="pie-firma">
+        <p class="pie-firma-nombre">Silvia Rodríguez</p>
+        <p>Corredora de seguros</p>
+      </div>
+    </div>
+
+    <nav class="pie-columnas" aria-label="Pie de página">
+      <div>
+        <h2 class="pie-titulo">Seguros</h2>
+        <ul class="pie-lista">
+          <li><a href="#elige">Auto</a></li>
+          <li><a href="#elige">Casa</a></li>
+          <li><a href="#elige">Campo</a></li>
+          <li><a href="#elige">Salud y vida</a></li>
+          <li><a href="#elige">Empresas</a></li>
+          <li><a href="#elige">Edificios y comunidades</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Seguros agrícolas</h2>
+        <ul class="pie-lista">
+          <li><a href="/sementeras/">Sementeras</a></li>
+          <li><a href="/avellanos/">Avellanos europeos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Información</h2>
+        <ul class="pie-lista">
+          <li><a href="#como">Cómo cotizar</a></li>
+          <li><a href="#aprende">Aprende con Pepe</a></li>
+          <li><a href="#silvia">Quién soy</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+        </ul>
+      </div>
+      <div class="pie-contacto">
+        <h2 class="pie-titulo">Contacto</h2>
+        <ul class="pie-lista">
+          <li><a href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20vi%20tu%20sitio%20y%20quiero%20hacerte%20una%20consulta." target="_blank" rel="noopener">WhatsApp +56 9 9886 4212</a></li>
+          <li><a class="pie-correo" href="mailto:silvia.rodriguez@seguroschile.net">silvia.rodriguez@seguroschile.net</a></li>
+          <li><span>Chillán, con atención en todo Chile</span></li>
+        </ul>
+      </div>
+    </nav>
+
+    <p class="pie-legal">Silvia Rodríguez Arriagada, corredora de seguros inscrita en la CMF. <a href="https://www.cmfchile.cl/institucional/mercados/consulta_busqueda.php?entidad_web=G&amp;valor=10816054-3&amp;boton_busqueda=" target="_blank" rel="noopener">Ver registro</a>. Lo que cubre cada seguro aparece en su póliza.</p>
+  </div>
+  <img class="nubes" src="img/nubes.webp" width="1536" height="554" loading="lazy" alt="">
+</footer>
+
+<dialog class="cotizar" id="cotizar" aria-label="Cotizar un seguro">
+  <div class="cot-arriba">
+    <button class="volver" type="button" data-volver><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Volver</span></button>
+    <p class="cot-n">Paso <span data-n>1</span> de 3</p>
+    <button class="cotizar-cerrar" type="button" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="cot-barra" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="cotizar-caja">
+    <form class="paso-datos" id="cot-datos" novalidate>
+      <section class="cot-paso" data-paso="1">
+        <h2 tabindex="-1">¿Qué quieres asegurar?</h2>
+        <div class="elegir" role="radiogroup" aria-label="¿Qué quieres asegurar?" aria-describedby="e-tipo">
+            <label class="elige"><input type="radio" name="tipo" value="auto"><img src="img/objeto-auto.webp" width="387" height="333" alt=""><span>Auto</span></label>
+            <label class="elige"><input type="radio" name="tipo" value="casa"><img src="img/objeto-casa.webp" width="365" height="356" alt=""><span>Casa</span></label>
+            <label class="elige"><input type="radio" name="tipo" value="campo"><img src="img/objeto-campo.webp" width="349" height="352" alt=""><span>Campo</span></label>
+            <label class="elige"><input type="radio" name="tipo" value="salud"><img src="img/objeto-salud.webp" width="335" height="343" alt=""><span>Salud y vida</span></label>
+            <label class="elige"><input type="radio" name="tipo" value="empresa"><img src="img/objeto-empresas.webp" width="352" height="344" alt=""><span>Empresa</span></label>
+            <label class="elige"><input type="radio" name="tipo" value="edificio"><img src="img/objeto-edificios.webp" width="281" height="409" alt=""><span>Edificio</span></label>
+        </div>
+        <p class="falta" id="e-tipo" role="alert"></p>
+      </section>
+
+      <section class="cot-paso" data-paso="2" hidden>
+        <h2 tabindex="-1" data-titulo>Tu auto</h2>
+        <div class="grupo" data-tipo="auto">
+          <div class="campo">
+            <div class="dos dos--auto">
+              <div class="campo" data-con-patente>
+                <label for="c-patente">Patente</label>
+                <input class="mayus" type="text" id="c-patente" name="patente" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="e-patente" data-pide="Escribe la patente del auto.">
+                <p class="falta" id="e-patente"></p>
+              </div>
+              <div class="campo" data-nuevo hidden>
+                <label for="c-modelo">Marca, modelo y año</label>
+                <input type="text" id="c-modelo" name="modelo" maxlength="80" autocomplete="off" aria-describedby="e-modelo" data-pide="Escribe la marca, el modelo y el año.">
+                <p class="falta" id="e-modelo"></p>
+              </div>
+              <label class="casilla"><input type="checkbox" name="nuevo">Es nuevo, todavía no tiene patente</label>
+              <div class="campo campo-rut">
+                <label for="c-rut">RUT del dueño <small>(opcional)</small></label>
+                <input type="text" id="c-rut" name="rut" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="e-rut">
+                <p class="falta" id="e-rut"></p>
+              </div>
+            </div>
+          </div>
+          <fieldset class="campo">
+            <legend>¿Para qué lo usas?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="uso" value="particular" checked><span>Particular</span></label>
+              <label class="opcion"><input type="radio" name="uso" value="de trabajo"><span>Para trabajar</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="grupo" data-tipo="casa" hidden>
+          <fieldset class="campo">
+            <legend>¿Qué es?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="vivienda" value="una casa" checked><span>Casa</span></label>
+              <label class="opcion"><input type="radio" name="vivienda" value="un departamento"><span>Departamento</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="grupo" data-tipo="campo" hidden>
+          <p class="aviso">Para <a href="/sementeras/">sementeras</a> y <a href="/avellanos/">avellanos europeos</a> hay una solicitud especial.</p>
+          <div class="campo">
+            <label for="c-cultivo">¿Qué cultivo o bien quieres asegurar?</label>
+            <input type="text" id="c-cultivo" name="cultivo" maxlength="80" autocomplete="off" aria-describedby="e-cultivo" data-pide="Escribe qué quieres asegurar.">
+            <p class="falta" id="e-cultivo"></p>
+          </div>
+        </div>
+
+        <div class="grupo" data-tipo="salud" hidden>
+          <fieldset class="campo">
+            <legend>¿Qué seguro buscas?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="sv" value="de salud" checked><span>Salud</span></label>
+              <label class="opcion"><input type="radio" name="sv" value="de vida"><span>Vida</span></label>
+              <label class="opcion"><input type="radio" name="sv" value="de salud y de vida"><span>Los dos</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="campo">
+            <legend>¿Para quién?</legend>
+            <div class="opciones">
+              <label class="opcion"><input type="radio" name="quien" value="para mí" checked><span>Para mí</span></label>
+              <label class="opcion"><input type="radio" name="quien" value="para mi familia"><span>Para mi familia</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="grupo" data-tipo="empresa" hidden>
+          <div class="campo">
+            <label for="c-rubro">¿A qué se dedica tu empresa?</label>
+            <input type="text" id="c-rubro" name="rubro" maxlength="80" autocomplete="off" aria-describedby="e-rubro" data-pide="Escribe a qué se dedica tu empresa.">
+            <p class="falta" id="e-rubro"></p>
+          </div>
+        </div>
+
+        <div class="grupo" data-tipo="edificio" hidden>
+          <div class="campo">
+            <label for="c-edificio">¿Cómo se llama el edificio o la comunidad?</label>
+            <input type="text" id="c-edificio" name="edificio" maxlength="80" autocomplete="off" aria-describedby="e-edificio" data-pide="Escribe el nombre del edificio o la comunidad.">
+            <p class="falta" id="e-edificio"></p>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="c-algo">¿Quieres agregar algo? <small>(opcional)</small></label>
+          <textarea id="c-algo" name="algo" maxlength="400" rows="2"></textarea>
+        </div>
+      </section>
+
+      <section class="cot-paso" data-paso="3" hidden>
+        <div>
+          <h2 tabindex="-1">Tus datos</h2>
+          <p class="cotizar-bajada">Sólo Silvia recibe esta información.</p>
+        </div>
+        <div class="dos">
+          <div class="campo">
+            <label for="c-nombre">Tu nombre</label>
+            <input type="text" id="c-nombre" name="nombre" maxlength="60" autocomplete="name" aria-describedby="e-nombre" data-pide="Escribe tu nombre.">
+            <p class="falta" id="e-nombre"></p>
+          </div>
+          <div class="campo">
+            <label for="c-comuna">Tu comuna</label>
+            <input type="text" id="c-comuna" name="comuna" maxlength="40" autocomplete="address-level2" aria-describedby="e-comuna" data-pide="Escribe tu comuna.">
+            <p class="falta" id="e-comuna"></p>
+          </div>
+        </div>
+        <fieldset class="campo" style="display:none">
+          <legend>¿Cómo lo quieres enviar?</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="via" value="whatsapp" checked><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ws"/></svg>WhatsApp</span></label>
+            <label class="opcion"><input type="radio" name="via" value="correo"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5l8 6 8-6"/></svg>Correo</span></label>
+          </div>
+        </fieldset>
+        <div class="grupo" data-contacto hidden>
+          <p class="aviso">Deja tu teléfono o tu correo para responderte.</p>
+          <div class="dos">
+        <div class="campo">
+          <label for="c-telefono">Tu teléfono</label>
+          <input type="tel" id="c-telefono" name="telefono" maxlength="20" inputmode="tel" autocomplete="tel" aria-describedby="e-telefono">
+          <p class="falta" id="e-telefono"></p>
+        </div>
+        <div class="campo">
+          <label for="c-correo">Tu correo</label>
+          <input type="email" id="c-correo" name="correo" maxlength="100" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="e-correo">
+          <p class="falta" id="e-correo"></p>
+        </div>
+          </div>
+        </div>
+        <p class="trampa" aria-hidden="true"><label>No llenar <input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></p>
+        <div class="fallo" role="alert"></div>
+        <div class="previa">
+          <p class="previa-titulo">Tu mensaje</p>
+          <div class="mensaje"></div>
+        </div>
+      </section>
+    </form>
+
+    <div class="listo" hidden>
+      <div data-fin="whatsapp">
+        <img class="listo-pepe" src="img/pepe-entrega.webp" width="397" height="578" alt="" loading="lazy">
+        <h2 tabindex="-1">Falta que lo envíes</h2>
+        <p class="cotizar-bajada">El mensaje ya está escrito en WhatsApp. Sólo tienes que enviarlo.</p>
+        <p class="listo-otros"><button type="button" data-ir="3">Enviarlo de otra forma</button></p>
+      </div>
+      <div data-fin="correo">
+        <img class="listo-pepe" src="img/pepe-entrega.webp" width="397" height="578" alt="" loading="lazy">
+        <h2 tabindex="-1">Listo, ya se envió</h2>
+        <p class="cotizar-bajada">Silvia recibió tu mensaje y te va a responder <span data-donde></span>.</p>
+      </div>
+    </div>
+  </div>
+    <div class="cot-pie"><button class="boton boton--azul" type="submit" form="cot-datos" data-sigue>Continuar</button></div>
+</dialog>
+
+<a class="ws-fijo" href="https://wa.me/56998864212?text=Hola%20Silvia%2C%20vi%20tu%20sitio%20y%20quiero%20hacerte%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ws"/></svg></a>
+
+<script>
+/* Sólo tres cosas: la barra, el botón de WhatsApp del teléfono y Pepe que asoma al final.
+   Si esto no carga, el sitio se lee y funciona igual. */
+(function () {
+  var raiz = document.documentElement;
+  var barra = document.querySelector('.barra');
+  var fijo = document.querySelector('.ws-fijo');
+  var pepe = document.querySelector('.pepe-asoma');
+
+  function alBajar() { barra.classList.toggle('pegada', scrollY > 24); }
+  addEventListener('scroll', alBajar, { passive: true });
+  alBajar();
+
+  if (!('IntersectionObserver' in window)) return;
+
+  // El botón fijo aparece cuando ya no se ve la portada y se guarda al llegar al contacto
+  var arriba = true, abajo = false;
+  function boton() { fijo.classList.toggle('a-mano', !arriba && !abajo); }
+  new IntersectionObserver(function (e) { arriba = e[0].isIntersecting; boton(); }, { rootMargin: '-40% 0px 0px 0px' }).observe(document.querySelector('.mv-todo'));
+  var final = new Set();
+  var finales = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.isIntersecting ? final.add(e.target) : final.delete(e.target); });
+    abajo = final.size > 0; boton();
+  }, { rootMargin: '0px 0px -5% 0px' });
+  finales.observe(document.querySelector('.cierre'));
+  finales.observe(document.querySelector('.pie'));
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  raiz.classList.add('mueve');
+  var mira = new IntersectionObserver(function (es) {
+    if (es.some(function (e) { return e.isIntersecting; })) { pepe.classList.add('asomado'); mira.disconnect(); }
+  }, { rootMargin: '0px 0px -32% 0px' });
+  mira.observe(document.querySelector('.cierre .datos'));
+  mira.observe(document.querySelector('.pie'));   // por si llega al final de un salto
+})();
+
+/* Pepe te lo enseña: tres pestañas. Sin esto, las tres lecciones se ven una bajo la otra. */
+(function () {
+  var zona = document.querySelector('#aprende');
+  var ps = [].slice.call(zona.querySelectorAll('.pestana'));
+  var ls = [].slice.call(zona.querySelectorAll('.leccion'));
+  function ver(i, foco) {
+    ps.forEach(function (p, k) { p.setAttribute('aria-selected', k === i); p.tabIndex = k === i ? 0 : -1; });
+    ls.forEach(function (l, k) { l.classList.toggle('activa', k === i); });
+    if (foco) ps[i].focus();
+  }
+  zona.classList.add('con-pestanas');
+  ls.forEach(function (l, k) { l.setAttribute('role', 'tabpanel'); l.setAttribute('aria-labelledby', ps[k].id); });
+  ps.forEach(function (p, i) {
+    p.addEventListener('click', function () { ver(i); });
+    p.addEventListener('keydown', function (e) {
+      var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ps.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault();
+      ver((n + ps.length) % ps.length, true);
+    });
+  });
+  [].forEach.call(document.querySelectorAll('[data-leccion]'), function (a) {
+    a.addEventListener('click', function () { ver(+a.dataset.leccion); });
+  });
+  ver(0);
+})();
+
+/* Cotizar: los botones «Cotizar» abren el formulario de tres pasos, que se envía por WhatsApp o por correo.
+   Si esto no carga, esos mismos botones abren WhatsApp directo. */
+(function () {
+  var d = document.getElementById('cotizar');
+  if (!d || !d.showModal) return;
+  var f = d.querySelector('.paso-datos'), listo = d.querySelector('.listo'), globo = d.querySelector('.mensaje');
+  var caja = d.querySelector('.cotizar-caja'), sigue = d.querySelector('[data-sigue]'), z = d.querySelector('.fallo');
+  var TITULO = { auto: 'Tu auto', casa: 'Tu casa', campo: 'Tu campo', salud: 'Tu seguro de salud o vida', empresa: 'Tu empresa', edificio: 'Tu edificio' };
+  var FONO = '56998864212';
+  // Dirección del servicio de Google (termina en /exec). Vacía = todavía sin conectar. Ver servicio-cotizar/INSTALAR.md
+  var SERVICIO = '';
+  var CLAVE = 'cotiza-nutria-2026';
+
+  function v(n) { var e = f.elements[n]; return (e && e.value || '').trim().replace(/\s+/g, ' '); }
+  function rut(x) { x = x.replace(/[^0-9kK]/g, '').toUpperCase(); return x.length < 2 ? x : x.slice(0, -1).replace(/\B(?=(\d{3})+$)/g, '.') + '-' + x.slice(-1); }
+  function rutBueno(x) {
+    x = x.replace(/[^0-9kK]/g, '').toUpperCase();
+    if (!/^\d{7,8}[0-9K]$/.test(x)) return false;
+    for (var s = 0, m = 2, i = x.length - 2; i >= 0; i--) { s += x[i] * m; m = m === 7 ? 2 : m + 1; }
+    return '0123456789K'[(11 - s % 11) % 11] === x.slice(-1);
+  }
+  function patente(x) { return x.replace(/[^a-z0-9]/gi, '').toUpperCase(); }
+
+  function mensaje() {
+    var t = v('tipo'), n = v('nombre'), c = v('comuna'), l = [], q;
+    if (t === 'auto') {
+      q = 'un seguro para mi auto';
+      if (f.elements.nuevo.checked) { if (v('modelo')) l.push('Auto nuevo: ' + v('modelo')); }
+      else if (v('patente')) l.push('Patente: ' + patente(v('patente')));
+      l.push('Uso: ' + v('uso'));
+      if (v('rut')) l.push('RUT del dueño: ' + rut(v('rut')));
+    }
+    if (t === 'casa') q = 'un seguro para ' + v('vivienda');
+    if (t === 'campo') { q = 'un seguro del campo'; if (v('cultivo')) l.push('Quiero asegurar: ' + v('cultivo')); }
+    if (t === 'salud') q = 'un seguro ' + v('sv') + ' ' + v('quien');
+    if (t === 'empresa') { q = 'un seguro para mi empresa'; if (v('rubro')) l.push('Rubro: ' + v('rubro')); }
+    if (t === 'edificio') { q = 'un seguro para mi edificio o comunidad'; if (v('edificio')) l.push('Edificio: ' + v('edificio')); }
+    var algo = f.elements.algo.value.trim();
+    return 'Hola Silvia' + (n ? ', soy ' + n + (c ? ', de ' + c : '') : c ? ', te escribo de ' + c : '') + '. Quiero cotizar ' + q + '.' +
+      (l.length ? '\n\n' + l.join('\n') : '') + (algo ? '\n\n' + algo : '');
+  }
+
+  // El botón de abajo: cambia lo que dice, nunca de lugar
+  function rotulo() {
+    sigue.textContent = enviando ? 'Enviando…' : ahora === 'listo' ? (como === 'correo' ? 'Cerrar' : 'Abrir WhatsApp otra vez') : ahora !== '3' ? 'Continuar' : v('via') === 'correo' ? 'Enviar por correo' : 'Enviar por WhatsApp';
+    if (enviando) sigue.setAttribute('aria-disabled', 'true'); else sigue.removeAttribute('aria-disabled');
+  }
+  var ahora = '1', saliendo = false, enviando = false, como = '', PREVIO = { 2: '1', 3: '2' };
+
+  function poner() {
+    var t = v('tipo'), nuevo = f.elements.nuevo.checked;
+    [].forEach.call(f.querySelectorAll('[data-tipo]'), function (g) { g.hidden = g.dataset.tipo !== t; });
+    f.querySelector('[data-nuevo]').hidden = !nuevo;
+    f.querySelector('[data-con-patente]').hidden = nuevo;
+    f.querySelector('[data-contacto]').hidden = v('via') !== 'correo';
+    rotulo();
+    if (!t) return;
+    f.querySelector('[data-titulo]').textContent = TITULO[t];
+    globo.textContent = mensaje();
+  }
+
+  function marcar(e, txt) {
+    document.getElementById('e-' + e.name).textContent = txt;
+    if (txt) e.setAttribute('aria-invalid', 'true'); else e.removeAttribute('aria-invalid');
+  }
+  function revisar(e) {
+    var x = e.value.trim(), falta = '';
+    if (e.dataset.pide && !x) falta = e.dataset.pide;
+    else if (e.name === 'patente' && !/^[A-Z0-9]{5,6}$/.test(patente(x))) falta = 'Revisa la patente: son 5 o 6 letras y números.';
+    else if (e.name === 'rut' && x && !rutBueno(x)) falta = 'Revisa el RUT, hay un número que no calza.';
+    marcar(e, falta);
+    return !falta;
+  }
+  // Sólo se revisa el paso que está a la vista
+  function campos() { return [].filter.call(f.querySelectorAll('[data-pide], [name="rut"]'), function (e) { return !e.closest('[hidden]'); }); }
+  function contacto() { return [f.elements.telefono, f.elements.correo]; }
+
+  f.addEventListener('input', function (ev) {
+    poner();
+    if (ev.target.name === 'tipo') document.getElementById('e-tipo').textContent = '';
+    if (contacto().some(function (e) { return e.getAttribute('aria-invalid'); })) contactoListo();
+    else if (ev.target.getAttribute('aria-invalid')) revisar(ev.target);   // el aviso se va apenas se corrige
+  });
+  f.addEventListener('change', poner);
+  f.addEventListener('focusout', function (ev) { var e = ev.target; if ((e.dataset.pide || e.name === 'rut') && e.value.trim()) revisar(e); });
+  f.elements.rut.addEventListener('blur', function () { if (this.value) { this.value = rut(this.value); revisar(this); poner(); } });
+
+  function enlace() { return 'https://wa.me/' + FONO + '?text=' + encodeURIComponent(mensaje()); }
+  function datosListos() {
+    if (ahora === '1') {
+      document.getElementById('e-tipo').textContent = v('tipo') ? '' : 'Elige una opción para continuar.';
+      return !!v('tipo');
+    }
+    var malos = campos().filter(function (e) { return !revisar(e); });
+    if (ahora === '3' && v('via') === 'correo') malos = malos.concat(contactoListo());
+    if (malos.length) malos[0].focus();
+    return !malos.length;
+  }
+  // Qué se ve: paso '1', '2', '3' o 'listo'. El botón «atrás» del teléfono vuelve un paso.
+  function mostrar(x) {
+    var vuelve = x < ahora, num = x === 'listo' ? 3 : +x, h;
+    ahora = x;
+    f.hidden = x === 'listo'; listo.hidden = x !== 'listo';
+    [].forEach.call(f.querySelectorAll('[data-paso]'), function (p) { p.hidden = p.dataset.paso !== x; });
+    d.dataset.paso = x; d.dataset.va = num; d.dataset.sentido = vuelve ? 'atras' : 'adelante';
+    d.querySelector('[data-n]').textContent = num;
+    z.textContent = '';
+    rotulo();
+    caja.scrollTop = 0;
+    h = [].filter.call(d.querySelectorAll('h2'), function (e) { return !e.closest('[hidden]'); })[0];
+    if (d.open) h.focus({ preventScroll: true });
+  }
+  // «Atrás» vuelve un paso; en el primero, cierra
+  function atras() { var x = PREVIO[ahora]; if (x) mostrar(x); return !!x; }
+  function entrada() { history.pushState({ cotizar: 1 }, ''); }
+  window.addEventListener('popstate', function () {
+    if (saliendo) { saliendo = false; return; }
+    if (!d.open) return;
+    if (atras()) entrada(); else d.close();
+  });
+  d.addEventListener('close', function () { if (history.state && history.state.cotizar) { saliendo = true; history.back(); } });
+  var esc = false;
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') esc = true; });
+  d.addEventListener('cancel', function (e) { if (!esc && PREVIO[ahora]) { e.preventDefault(); atras(); } esc = false; });   // «atrás» en Android
+  d.querySelector('[data-volver]').addEventListener('click', atras);
+  function fin(x) {
+    como = x;
+    [].forEach.call(listo.children, function (e) { e.hidden = e.dataset.fin !== x; });
+    mostrar('listo');
+  }
+  function whatsapp() { window.open(enlace(), '_blank', 'noopener'); fin('whatsapp'); }
+
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (enviando || !datosListos()) return;
+    if (ahora !== '3') { poner(); return mostrar(ahora === '1' ? '2' : '3'); }
+    if (v('via') === 'correo') porCorreo(); else whatsapp();
+  });
+  sigue.addEventListener('click', function (ev) {   // al final el mismo botón cierra o vuelve a abrir WhatsApp
+    if (ahora !== 'listo') return;
+    ev.preventDefault();
+    if (como === 'correo') d.close(); else whatsapp();
+  });
+  [].forEach.call(d.querySelectorAll('[data-ir]'), function (b) { b.addEventListener('click', function () { mostrar(b.dataset.ir); }); });
+
+  // Por correo hay que saber dónde responder: basta con uno de los dos
+  function contactoListo() {
+    var t = f.elements.telefono, c = f.elements.correo, n = t.value.replace(/\D/g, ''), x = c.value.trim();
+    marcar(t, n || t.value.trim() ? (n.length >= 8 && n.length <= 15 ? '' : 'Revisa el teléfono, faltan o sobran números.') : x ? '' : 'Escribe tu teléfono o tu correo.');
+    marcar(c, x && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(x) ? 'Revisa el correo. Se escribe así: nombre@correo.cl' : '');
+    return contacto().filter(function (e) { return e.getAttribute('aria-invalid'); });
+  }
+
+  function fallo(txt) {
+    var a = document.createElement('a');
+    z.textContent = txt + ' ';
+    a.href = enlace(); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Enviar por WhatsApp';
+    z.appendChild(a);
+    z.scrollIntoView({ block: 'nearest' });
+  }
+
+  var ultimo = '', id = '';
+  function porCorreo() {
+    if (!SERVICIO) { fallo('Esta maqueta todavía no está conectada al correo de Silvia.'); return; }
+
+    // Sólo viaja lo que se ve en pantalla
+    var o = { clave: CLAVE, sitio: f.elements.sitio.value, tipo: v('tipo'), nombre: v('nombre'), comuna: v('comuna'), algo: f.elements.algo.value.trim(),
+      telefono: f.elements.telefono.value.trim(), correo: f.elements.correo.value.trim() };
+    [].forEach.call(f.querySelector('[data-tipo="' + o.tipo + '"]').querySelectorAll('input[name]'), function (e) {
+      if (e.closest('[data-con-patente][hidden], [data-nuevo][hidden]') || e.type === 'checkbox') return;
+      var x = v(e.name);
+      o[e.name] = e.name === 'patente' ? patente(x) : e.name === 'rut' ? rut(x) : x;
+    });
+    // Mismo envío, mismo número: si se repite por mala señal, a Silvia le llega una vez
+    var firma = JSON.stringify(o);
+    if (firma !== ultimo) { ultimo = firma; id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
+    o.id = id;
+
+    var corte = new AbortController(), reloj = setTimeout(function () { corte.abort(); }, 25000);
+    enviando = true; rotulo();
+    z.textContent = '';
+    // text/plain: así el navegador no hace la consulta previa que Google no acepta
+    fetch(SERVICIO, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o), signal: corte.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw r;
+        listo.querySelector('[data-donde]').textContent = o.correo ? 'a ' + o.correo : 'al ' + o.telefono;
+        ultimo = '';
+        fin('correo');
+      })
+      .catch(function () { fallo('No se pudo enviar por correo. Tus datos siguen aquí: prueba otra vez o mándalos así:'); })
+      .then(function () { clearTimeout(reloj); enviando = false; rotulo(); });
+  }
+
+  d.querySelector('.cotizar-cerrar').addEventListener('click', function () { d.close(); });
+  d.addEventListener('mousedown', function (e) { if (e.target === d) d.close(); });   // tocar afuera
+
+  [].forEach.call(document.querySelectorAll('[data-cotizar]'), function (a) {
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      var t = a.dataset.cotizar;
+      if (t) f.elements.tipo.value = t;
+      if (enviando) return d.showModal();
+      poner();
+      d.showModal();
+      entrada();
+      mostrar(t ? '2' : '1');   // desde una tarjeta ya se sabe qué quiere asegurar
+    });
+  });
+  poner();
+})();
+</script>
+
+<script>
+/* Portada del teléfono: al elegir una cosa cambian la palabra, el color y el objeto que flota sobre Pepe */
+(function () {
+  var caja = document.querySelector('.mv-b'); if (!caja) return;
+  var botones = [].slice.call(caja.querySelectorAll('.mv-elige button')), cosas = caja.querySelectorAll('.mv-cosas img');
+  var palabra = caja.querySelector('.mv-titular b'), cotiza = caja.querySelector('.mv-boton'), i = 0, reloj;
+  function pon(n, tocado) {
+    var antes = i; i = (n + botones.length) % botones.length; var b = botones[i];
+    caja.dataset.va = b.dataset.tipo;
+    botones.forEach(function (x, k) { x.setAttribute('aria-checked', k === i); x.tabIndex = k === i ? 0 : -1; cosas[k].classList.toggle('va', k === i); cosas[k].classList.toggle('fue', k === antes && k !== i); });
+    palabra.textContent = b.dataset.palabra; caja.querySelector('.mv-cubre').textContent = b.dataset.cubre;
+    if (palabra.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) palabra.animate([{ transform: 'translateY(0.35em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(0.23,1,0.32,1)' });
+    cotiza.textContent = 'Cotizar ' + b.dataset.mi; cotiza.dataset.cotizar = b.dataset.tipo;
+    if (tocado) { van = 99; clearInterval(reloj); }
+  }
+  botones.forEach(function (b, k) {
+    b.addEventListener('click', function () { pon(k, true); });
+    b.addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pon(i + d, true); botones[i].focus(); } });
+  });
+  var x0 = null;
+  caja.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  caja.addEventListener('touchend', function (e) { var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) pon(i + (d < 0 ? 1 : -1), true); }, { passive: true });
+  /* una sola vuelta, recién cuando se ve, para que se note que son seis */
+  var van = 0;
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(function (e, o) {
+    if (!e[0].isIntersecting) return; o.disconnect();
+    reloj = setInterval(function () { if (++van > botones.length) return clearInterval(reloj); pon(i + 1); }, 2400);
+  }, { threshold: 0.6 }).observe(caja);
+  pon(+(new URLSearchParams(location.search).get('ver') || 0));
+})();
+</script>
+<script>
+/* Los tres pasos se arman al llegar a ellos, una sola vez */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var v = document.querySelectorAll('.vi');
+  var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('listo'); o.unobserve(e.target); } }); }, { threshold: 0.45 });
+  [].forEach.call(v, function (x) { x.classList.add('espera'); o.observe(x); });
+})();
+</script>
+</body>
+</html>
