@@ -1583,17 +1583,19 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
 
 /* Computador: a la izquierda el avance, a la derecha la hoja */
 @media (min-width: 900px) {
-  body { padding: 0 0 108px; }
-  body > .hoja { display: grid; grid-template: auto 1fr / minmax(280px, 380px) minmax(0, 640px); column-gap: clamp(40px, 6vw, 96px); justify-content: center; padding: 0 40px; min-height: calc(100dvh - 108px); }
-  body > .hoja > .cab { display: flex; grid-column: 1 / -1; padding: 24px 0 16px; }
-  .fx-lado { display: block; position: sticky; top: 82px; align-self: start; height: calc(100dvh - 98px - 82px); overflow: clip; }
+  html { overflow-y: scroll; overscroll-behavior-y: none; }
+  body { --cab: 82px; --pie: 98px; padding: 0; }
+  body > .hoja { display: grid; grid-template: auto 1fr / minmax(280px, 380px) minmax(0, 640px); column-gap: clamp(40px, 6vw, 96px); justify-content: center; padding: 0 40px; min-height: 100dvh; }
+  body > .hoja > .cab { display: flex; grid-column: 1 / -1; position: sticky; top: 0; z-index: 21; box-sizing: border-box; height: var(--cab); margin: 0; padding: 24px 0 16px; background: #2442b4; }
+  .fx-lado { display: block; position: sticky; top: var(--cab); align-self: start; height: calc(100dvh - var(--cab)); overflow: clip; }
+  .fx-pepe { bottom: calc(var(--pie) - 34px); }
   body > .hoja .pasos { position: static; margin-top: 24px; padding: 0; background: none; }
   body > .hoja .paso-cuenta { grid-column: 2; padding: 0; }
   body > .hoja .paso-titulo { grid-column: 1 / -1; grid-row: 3; margin-top: 24px !important; font-size: clamp(2.5rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.045em; }
   .fx-tit { display: block; }
-  .fx-hoja { padding: 44px 48px 48px; border-radius: 40px; margin-bottom: 24px; align-self: start; }
-  .fx-hoja .seccion.paso { min-height: 340px; }
-  body > .barra { background: #fff; padding: 22px 0; }
+  .fx-hoja { padding: 44px 48px 48px; border-radius: 40px; margin-bottom: calc(var(--pie) + 24px); align-self: start; }
+  .fx-hoja .seccion.paso { min-height: 300px; }
+  body > .barra { background: #fff; box-sizing: border-box; height: var(--pie); padding: 22px 0; }
   body > .barra .barra-dentro { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 640px); column-gap: clamp(40px, 6vw, 96px); justify-content: center; max-width: none; padding: 0 40px; }
   body > .barra .btn.principal { grid-column: 2; }
   .fx-inicio { flex-direction: row; align-items: center; justify-content: center; gap: 6vw; padding: 0 6vw; }
@@ -1617,6 +1619,16 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
 .fx-maqueta { margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; background: #fff1cc; font-size: 1rem; line-height: 1.35; }
 .fx-inicio button.fx-segundo { min-height: 46px; margin-top: 4px; background: none; color: #2442b4; font-size: 1rem; font-weight: 500; }
 .chip-prueba { display: none !important; }
+
+/* Quién recibe el pago: ya viene resuelto, no hay nada que marcar */
+.fx-ben { margin-top: 20px; }
+.fx-ben-linea { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; border-top: 1px solid #e4ebfd; font-size: 1rem; line-height: 1.35; }
+.fx-ben + .nota { margin-top: 6px !important; }
+.fx-ben button { flex: none; min-height: 46px; padding: 0; border: 0; background: none; color: #4b5675; font: 400 1rem/1.2 Geist, sans-serif; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+.fx-ben .campos { margin-top: 14px !important; }
+.fx-ben:has(#hay-beneficiario:checked) .fx-ben-linea { padding-top: 14px; }
+.fx-ben:has(#hay-beneficiario:checked) .fx-ben-no, .fx-ben:not(:has(#hay-beneficiario:checked)) .fx-ben-si { display: none; }
+html:has(#zona-mapa.completa) { overflow: hidden; }
 
 /* ===== Mapa: igual que el resto del formulario ===== */
 body > .hoja #mapa { height: 250px; }
@@ -1873,22 +1885,16 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
          seguro va a nombre de" y decía "El seguro va a favor de": leídas
          seguidas parecían la misma pregunta hecha dos veces. Son distintas:
          una es de quién es el seguro, la otra es quién cobra si se quema. -->
-    <div class="aparte">
-      <h3 class="aparte-tit">Beneficiario</h3>
-      <p class="nota">Es quien recibe el pago del seguro. Lo normal es que sea el mismo
-        asegurado: en ese caso no marques nada.</p>
-      <div class="confirmo">
-        <input type="checkbox" id="hay-beneficiario">
-        <label for="hay-beneficiario">El beneficiario es otro: un banco u otra persona
-          <br><span class="pista">Márcala sólo si un banco, o quien financió la siembra, te pidió quedar como beneficiario.</span></label>
-      </div>
+    <div class="fx-ben"><input type="checkbox" id="hay-beneficiario" hidden>
+      <div class="fx-ben-linea fx-ben-no"><span>El pago del seguro es para ti.</span><button type="button" data-ben="si">Cambiar</button></div>
+      <div class="fx-ben-linea fx-ben-si"><span>Sólo si un banco, o quien financió la siembra, te pidió recibir el pago.</span></div>
       <div class="campos" id="campos-beneficiario" hidden>
         <label class="celda"><span>Nombre del beneficiario</span>
           <input type="text" id="ben_nombre" data-mayus autocapitalize="characters"></label>
         <label class="celda"><span>RUT del beneficiario</span>
           <input type="text" id="ben_rut" data-mayus autocapitalize="characters"></label>
       </div>
-    </div>
+      <button type="button" class="fx-ben-si" data-ben="no">No, el pago es para mí</button></div>
   <p class="nota" style="margin:20px 0 0">Lo que escribas le llega a Silvia Rodríguez, corredora de seguros,
       que lo usa para cotizar y tramitar tu seguro con HDI Seguros.</p></section>
 
@@ -7004,6 +7010,11 @@ body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4
     $("#campos-beneficiario").hidden = !hay;
     if (!hay) { $("#ben_nombre").value = ""; $("#ben_rut").value = ""; }
   }
+  $$("[data-ben]").forEach((b) => b.addEventListener("click", () => {
+    const c = $("#hay-beneficiario"), si = b.dataset.ben === "si";
+    c.checked = si; c.dispatchEvent(new Event("change", { bubbles: true }));
+    (si ? $("#ben_nombre") : $('[data-ben="si"]')).focus();
+  }));
   $("#hay-beneficiario").addEventListener("change", () => { sincronizarBeneficiario(); guardar(); });
 
   /* Se arma cada vez que se entra al último paso, no una sola vez: si la
