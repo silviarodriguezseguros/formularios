@@ -1617,6 +1617,130 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
 .fx-maqueta { margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; background: #fff1cc; font-size: 1rem; line-height: 1.35; }
 .fx-inicio button.fx-segundo { min-height: 46px; margin-top: 4px; background: none; color: #2442b4; font-size: 1rem; font-weight: 500; }
 .chip-prueba { display: none !important; }
+
+/* ===== Mapa: igual que el resto del formulario ===== */
+body > .hoja #mapa { height: 250px; }
+body > .hoja #zona-mapa:not(.completa) #mapa { cursor: pointer; }
+#zona-mapa:not(.completa) :is(.leaflet-control-zoom, .mx-rotulo) { display: none; }
+.mx-abrir { position: absolute; left: 50%; bottom: 26px; z-index: 1000; translate: -50% 0; min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: #ffcc55; color: #131a3a; font: 600 1.0625rem/1.1 Geist, sans-serif; letter-spacing: -0.015em; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 20px rgba(9,20,60,.35); }
+.mx-abrir.hecho { background: #fff; color: #2442b4; }
+#zona-mapa:not(.completa) .leaflet-bottom.leaflet-right { right: 16px; }
+.mx-lista { margin-top: 14px; }
+.mx-fila { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 64px; padding: 8px 0; border: 0; border-bottom: 1px solid #e4ebfd; background: none; color: #131a3a; font: 500 1.0625rem/1.25 Geist, sans-serif; letter-spacing: -0.01em; text-align: left; cursor: pointer; }
+.mx-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); font-weight: 600; font-size: 1rem; color: #131a3a; }
+.mx-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-nom small { display: block; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; font-size: 0.9375rem; font-weight: 400; color: #4b5675; }
+.mx-est { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: #e6eeff; color: #2442b4; font-size: 1rem; }
+.mx-fila.hecho .mx-est { padding: 0; background: none; color: #4b5675; }
+.mx-est svg { width: 20px; height: 20px; fill: none; stroke: #2442b4; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+body > .hoja .btn.mx-otro { width: 100%; margin-top: 16px; border-color: transparent; background: #e6eeff; }
+.mx-via { margin-top: 8px; text-align: center; }
+.mx-via button { min-height: 46px; padding: 0 10px; border: 0; background: none; color: #4b5675; font: 400 1rem/1.2 Geist, sans-serif; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+.mx-via button[aria-pressed="true"] { display: none; }
+
+#zona-mapa.completa { background: #2442b4; }
+.mx-cab { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: 6px var(--orilla) 0; padding-top: calc(6px + env(safe-area-inset-top, 0px)); color: #fff; }
+#btn-salir { display: grid; place-items: center; width: 44px; height: 46px; margin-left: -14px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+#btn-salir::before { content: ""; width: 12px; height: 12px; border-left: 2.5px solid; border-bottom: 2.5px solid; border-radius: 2px; rotate: 45deg; translate: 3px 0; }
+#mx-tit { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 46px; margin: 0; padding: 0; border: 0; background: none; color: #fff; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.03em; text-transform: none; outline: none; }
+#mx-tit i { flex: none; width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; }
+#mx-tit span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#mx-cuenta { padding-left: 14px; font-size: 1rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#mx-avance { grid-column: 1 / -1; display: flex; gap: 5px; align-items: center; height: 16px; }
+#mx-avance i { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.28); transition: background .2s; }
+#mx-avance i.hecho { background: #ffcc55; }
+#mx-avance i.ahora { background: #fff; }
+#zona-mapa.completa .marco-mapa { border-radius: 26px 26px 0 0; overflow: hidden; background: #dfe3e8; }
+body > .hoja #zona-mapa.completa #mapa { height: auto; border-radius: 0; font-family: inherit; }
+#zona-mapa.completa .leaflet-bottom.leaflet-right { top: auto; bottom: 0; }
+#zona-mapa .leaflet-top.leaflet-left { top: auto; bottom: 12px; left: 2px; }
+#zona-mapa .leaflet-control-zoom, #zona-mapa .leaflet-control-zoom a { border: 0; }
+#zona-mapa .leaflet-control-zoom a { width: 46px !important; height: 46px !important; line-height: 46px !important; background: #fff !important; color: #131a3a; }
+#zona-mapa .leaflet-control-zoom { border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(9,20,60,.28); }
+@media (pointer: coarse) { #zona-mapa .leaflet-control-zoom { display: none; } }
+
+.mx-guia { position: absolute; left: 12px; right: 70px; top: 12px; z-index: 1000; display: flex; align-items: center; gap: 12px; min-height: 64px; max-width: 420px; padding: 10px 16px 10px 12px; border-radius: 20px; background: #fff; color: #131a3a; pointer-events: none; box-shadow: 0 6px 22px rgba(9,20,60,.28); }
+.mx-guia p { margin: 0; font-size: 1.0625rem; line-height: 1.28; letter-spacing: -0.01em; text-wrap: pretty; }
+.mx-guia b { font-weight: 600; }
+.mx-dibujo { flex: none; width: 40px; height: 40px; overflow: visible; }
+.mx-dibujo path { fill: #dfe9ff; stroke: #2442b4; stroke-width: 2; stroke-linejoin: round; opacity: 0; }
+.mx-dibujo circle { fill: #fff; stroke: #b9c8f3; stroke-width: 2.2; }
+.mx-dibujo:is(.k1,.k2,.k3,.k4) circle:nth-of-type(1), .mx-dibujo:is(.k2,.k3,.k4) circle:nth-of-type(2), .mx-dibujo:is(.k3,.k4) circle:nth-of-type(3), .mx-dibujo.k4 circle:nth-of-type(4) { fill: #2442b4; stroke: #2442b4; }
+.mx-dibujo.k4 path { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .mx-dibujo.k0 circle { animation: mx-toca 3.6s infinite; }
+  .mx-dibujo.k0 circle:nth-of-type(2) { animation-delay: .45s; }
+  .mx-dibujo.k0 circle:nth-of-type(3) { animation-delay: .9s; }
+  .mx-dibujo.k0 circle:nth-of-type(4) { animation-delay: 1.35s; }
+  .mx-dibujo.k0 path { animation: mx-cierra 3.6s infinite; }
+  @keyframes mx-toca { 0% { fill: #fff; stroke: #b9c8f3; } 5%, 50% { fill: #2442b4; stroke: #2442b4; } 62%, 100% { fill: #fff; stroke: #b9c8f3; } }
+  @keyframes mx-cierra { 0%, 44% { opacity: 0; } 50%, 76% { opacity: 1; } 84%, 100% { opacity: 0; } }
+  .mx-guia.llama { animation: mx-llama .36s; }
+  @keyframes mx-llama { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+}
+.mx-lado { position: absolute; right: 12px; top: 12px; z-index: 1000; display: grid; gap: 10px; }
+.mx-lado button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #131a3a; cursor: pointer; box-shadow: 0 4px 16px rgba(9,20,60,.28); }
+.mx-lado svg, .mx-busca svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.mx-busca { position: absolute; left: 12px; right: 12px; top: 12px; z-index: 1100; max-width: 520px; padding: 8px; border-radius: 22px; background: #fff; box-shadow: 0 10px 30px rgba(9,20,60,.35); }
+.mx-busca[hidden] { display: none !important; }
+.mx-busca > div { display: flex; gap: 4px; }
+body > .hoja .mx-busca input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 0; border-radius: 14px; background: #eef3ff; font: 400 1.0625rem Geist, sans-serif; }
+.mx-busca button { display: grid; place-items: center; width: 46px; border: 0; background: none; color: #131a3a; cursor: pointer; }
+.mx-busca ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 46vh; overflow-y: auto; }
+.mx-busca li { padding: 11px 14px; border-radius: 14px; font-size: 1.0625rem; line-height: 1.3; cursor: pointer; }
+.mx-busca li + li { border-top: 1px solid #e4ebfd; }
+.mx-busca li small { display: block; font-size: 0.9375rem; color: #4b5675; }
+.mx-busca li.aviso { color: #4b5675; cursor: default; }
+.con-busca :is(.mx-guia, .mx-lado) { visibility: hidden; }
+
+#mapa path.tirador:not(.mx-halo) { pointer-events: none; }
+.mx-pie { flex: none; padding: 10px 0 calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; }
+.mx-pie > div { display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; padding: 0 var(--orilla); }
+.mx-pie button { min-height: 54px; padding: 0 8px; border: 0; border-radius: 999px; font: 600 1.125rem/1.15 Geist, sans-serif; letter-spacing: -0.015em; cursor: pointer; transition: transform .16s ease-out, background .16s, color .16s; }
+.mx-pie button:active { transform: scale(.97); }
+.mx-no { background: #e6eeff; color: #2442b4; font-size: 1.0625rem !important; font-weight: 500 !important; white-space: nowrap; }
+.mx-si { background: #2442b4; color: #fff; }
+.mx-si[aria-disabled="true"] { background: #e9ecf4; color: #6b7392; }
+
+.leaflet-tooltip.mx-rotulo { padding: 4px 10px; border: 0; border-radius: 999px; background: #fff; color: #131a3a; font: 600 0.875rem/1.2 Geist, sans-serif; letter-spacing: -0.01em; box-shadow: 0 2px 10px rgba(9,20,60,.35); }
+.leaflet-tooltip.mx-rotulo.mx-callado { visibility: hidden; }
+.leaflet-tooltip.rotulo-referencia { border-radius: 999px; padding: 6px 12px; background: #131a3a; font-size: 0.875rem; }
+.leaflet-tooltip-top.rotulo-referencia::before { border-top-color: #131a3a; }
+
+/* Agregar un potrero: una pantalla más del formulario */
+#zona-mapa .ficha-potrero { inset: 0; z-index: 1200; max-height: none; display: flex; flex-direction: column; gap: 14px; padding: 22px var(--orilla) 0; border: 0; border-radius: 26px 26px 0 0; background: #fff; color: #131a3a; box-shadow: none; }
+#zona-mapa .ficha-potrero[hidden] { display: none; }
+#zona-mapa .ficha-potrero > b { display: none; }
+#zona-mapa.con-ficha .mx-pie { display: none !important; }
+#zona-mapa .ficha-potrero label, #zona-mapa .ficha-monto { gap: 6px; font-size: 1rem; font-weight: 500; color: #131a3a; }
+#zona-mapa .ficha-potrero input { background: #fff; color: #131a3a; width: 100%; }
+#zona-mapa .ficha-potrero input::placeholder { color: #6b7392; }
+#zona-mapa .ficha-par { gap: 10px; }
+#zona-mapa .ficha-monto b { min-height: 50px; color: #131a3a; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.03em; }
+#zona-mapa .ficha-monto { align-self: start; }
+#zona-mapa .ficha-aviso { font-size: 1rem; line-height: 1.4; color: #4b5675; }
+#zona-mapa .ficha-sug { background: #fff; border: 0; border-radius: 16px; padding: 6px; box-shadow: 0 18px 40px rgba(9,20,82,.28); }
+#zona-mapa .ficha-sug li { color: #131a3a; border-radius: 12px; font-size: 1rem; }
+#zona-mapa .ficha-sug li small { color: #4b5675; }
+#zona-mapa .ficha-sugerible li.activa, #zona-mapa .ficha-sug li:hover { background-color: #eef3ff; }
+#zona-mapa .ficha-sugerible li.puesta { background-image: none; font-weight: 600; }
+#zona-mapa .ficha-sugerible .abre-lista { height: 48px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%232442b4' stroke-width='1.7'/></svg>"); }
+#zona-mapa .ficha-pie { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; margin: auto calc(var(--orilla) * -1) 0; padding: 10px var(--orilla) calc(12px + env(safe-area-inset-bottom, 0px)); background: #fff; }
+body > .hoja #zona-mapa .ficha-pie .btn { min-height: 54px; border: 0; font-size: 1.0625rem; background: #e6eeff; color: #2442b4; }
+body > .hoja #zona-mapa .ficha-pie .btn.principal { background: #2442b4; color: #fff; font-size: 1.125rem; font-weight: 600; opacity: 1; }
+body > .hoja #zona-mapa .ficha-pie .btn.principal:disabled { background: #e9ecf4; color: #6b7392; }
+@media (max-width: 359px) { .mx-pie > div { grid-template-columns: 1fr 1fr; } .mx-no { font-size: 1rem !important; } }
+@media (min-width: 900px) {
+  body > .hoja #mapa { height: 320px; }
+  .mx-cab, .mx-pie > div { width: 100%; max-width: 720px; margin-inline: auto; }
+  .mx-cab { padding-bottom: 8px; }
+  #mx-tit { font-size: 1.375rem; }
+  .mx-guia { left: 20px; top: 20px; }
+  .mx-lado { right: 20px; top: 20px; }
+  .mx-busca { left: auto; right: 20px; top: 20px; width: 420px; }
+  #zona-mapa .ficha-potrero { padding-inline: max(var(--orilla), calc(50% - 300px)); }
+  #zona-mapa .ficha-pie { margin-inline: 0; padding-inline: 0; }
+}
 </style>
 </head>
 <body>
@@ -1878,80 +2002,39 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
 
   <!-- 4 -->
   <section class="seccion paso" data-titulo="Dónde está cada potrero" aria-labelledby="paso-titulo">
-    <p class="nota" id="nota-via">HDI pide un croquis con la ubicación de la siembra.</p>
-
-    <!-- Decían "Lo marco en el mapa" y "Ya tengo una imagen": tan largas que
-         en el teléfono se ponían una encima de la otra y dejaban de leerse
-         como dos caras de la misma elección. Cortas y del mismo ancho. -->
-    <div class="eleccion">
-      <span class="eleccion-rotulo" id="rot-croquis">¿Cómo entregas el croquis?</span>
-      <div class="pildoras par" id="via-croquis" role="group" aria-labelledby="rot-croquis">
-        <button type="button" data-via="mapa" aria-pressed="true">Lo dibujo</button>
-        <button type="button" data-via="imagen" aria-pressed="false">Subo una foto</button>
-      </div>
-    </div>
-
+    <p class="nota" id="nota-via"></p>
     <div id="via-imagen" hidden>
-      <p class="nota">Sube la foto donde se vea dónde está la siembra.</p>
       <div class="croquis-caja">
         <button type="button" class="btn principal" id="btn-croquis">Elegir la foto</button>
-        <p id="croquis-nombre-2">Todavía no hay croquis.</p>
+        <p id="croquis-nombre-2">Una foto donde se vea dónde está la siembra.</p>
       </div>
     </div>
-
     <div id="via-mapa">
-
-    <!-- Hubo un botón «Abrir el mapa y marcar» acá. Sobra: el mapa se abre
-         tocándolo, y lo dice encima de él. Un botón que repite lo que ya se
-         puede hacer es una decisión de más. -->
-    <p class="mapa-ayuda solo-chico" id="mapa-ayuda">Toca el mapa y marca las esquinas de cada potrero. El croquis se arma solo.</p>
-
+    <p id="mapa-ayuda" hidden></p>
     <div id="zona-mapa">
-      <!-- El "Listo" tenía una barra entera para él solo: 62 px de mapa
-           gastados en un botón. Va en la misma fila del buscador, y el
-           buscador pierde la palabra "Buscar" a cambio de una lupa. En esta
-           pantalla lo único que importa es el mapa. -->
-      <div class="cinta buscador solo-grande">
-        <input type="search" id="buscar" aria-label="Buscar un lugar en el mapa" placeholder="Buscar un lugar"
-               autocomplete="off" enterkeyhint="search">
-        <button type="button" class="btn redondo" id="btn-buscar" aria-label="Buscar" title="Buscar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L21 21"/>
-          </svg>
-        </button>
-        <button type="button" class="btn principal" id="btn-salir">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>
-          Listo
-        </button>
+      <div class="mx-cab solo-grande">
+        <button type="button" id="btn-salir" aria-label="Volver al formulario"></button>
+        <h2 id="mx-tit" tabindex="-1"></h2>
+        <span id="mx-cuenta"></span>
+        <div id="mx-avance" aria-hidden="true"></div>
       </div>
-
-      <ul class="resultados" id="resultados" hidden></ul>
-
-      <!-- Arriba del mapa no va nada más que los potreros: con cuatro o cinco
-           la fila se llena y necesita correrse de lado. El total de hectáreas
-           se fue a la banda de abajo, que ya muestra cifras. -->
-      <!-- El «+» va FUERA de la fila que se corre: con quince potreros, el
-           botón de agregar quedaba al final de un scroll y no se encontraba.
-           Los números se corren por debajo y él se queda fijo a la derecha. -->
-      <div class="turnos-fila solo-grande">
-        <div class="turnos" id="turnos"></div>
-        <button type="button" class="mas" id="btn-mas-potrero"
-                title="Agregar otro potrero" aria-label="Agregar otro potrero">+</button>
-      </div>
-
       <div class="marco-mapa">
         <div id="mapa"></div>
-        <p class="pista-flotante" id="pista" hidden></p>
-        <!-- El mapa chico es una miniatura: tocarlo abre el grande. Antes
-             tocarlo clavaba el punto azul del predio, que no es lo que nadie
-             espera al tocar un mapa. -->
-        <span class="toca-mapa solo-chico">Toca el mapa para marcar</span>
-
-        <!-- Un potrero que nace acá dentro no tiene nombre ni cultivo, y sin
-             cultivo no hay precio. En vez de mandar a la persona de vuelta al
-             formulario —perdiendo el lugar del mapa— se le piden las tres
-             cosas acá mismo, apenas termina de dibujarlo. Va arriba y no
-             abajo porque abajo lo tapa el teclado del teléfono. -->
+        <p id="pista" hidden></p>
+        <button type="button" class="mx-abrir solo-chico" id="mx-abrir">Marcar en el mapa</button>
+        <div class="mx-guia solo-grande" id="mx-guia">
+          <svg class="mx-dibujo" id="mx-dibujo" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 12 35 8l2 26-28 3z"/><circle cx="8" cy="12" r="4.5"/><circle cx="35" cy="8" r="4.5"/><circle cx="37" cy="34" r="4.5"/><circle cx="9" cy="37" r="4.5"/></svg>
+          <p id="mx-texto" aria-live="polite"></p>
+        </div>
+        <div class="mx-lado solo-grande">
+          <button type="button" id="mx-lupa" aria-label="Buscar un lugar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 21 21"/></svg></button>
+          <button type="button" id="mx-ir" aria-label="Volver a mi predio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 1.8v3.7M12 18.5v3.7M1.8 12h3.7M18.5 12h3.7"/></svg></button>
+        </div>
+        <div class="mx-busca solo-grande" id="mx-busca" hidden>
+          <div><input type="search" id="buscar" aria-label="Buscar un lugar en el mapa" placeholder="Comuna o pueblo" autocomplete="off" enterkeyhint="search">
+          <button type="button" id="mx-cerrar-busca" aria-label="Cerrar el buscador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+          <ul id="resultados" hidden></ul>
+        </div>
         <div class="ficha-potrero" id="ficha-potrero" hidden>
           <b id="ficha-tit">Potrero nuevo</b>
           <label><span>Nombre</span>
@@ -1976,69 +2059,23 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
               <input type="text" id="ficha-precio" inputmode="decimal" enterkeyhint="done"></label>
             <p class="ficha-monto"><span>Monto</span><b id="ficha-monto">UF 0,00</b></p>
           </div>
-          <p class="ficha-aviso" id="ficha-aviso">Faltan el cultivo y el rinde: sin ellos no se calcula el monto.</p>
+          <p class="ficha-aviso" id="ficha-aviso">Para agregarlo, escribe al menos el cultivo y el rinde.</p>
           <div class="ficha-pie">
             <button type="button" class="btn" id="ficha-despues">Cancelar</button>
-            <button type="button" class="btn principal" id="ficha-ok">Guardar</button>
+            <button type="button" class="btn principal" id="ficha-ok">Agregar</button>
           </div>
         </div>
-        <!-- Deshacer es lo que más se aprieta mientras se dibuja, y la mano
-             ya está sobre el mapa: va bajo el zoom, no en la barra de abajo,
-             que así nunca se parte en dos filas. -->
-        <button type="button" class="mapa-flotante" id="btn-deshacer" aria-label="Deshacer" title="Deshacer" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 010 10h-6M4 9l4-4M4 9l4 4"/></svg>
-        </button>
+        
       </div>
-
-      <!-- Estos dos botones ERAN un interruptor de «cómo voy a dibujar», y
-           mientras tanto el dedo ya dibujaba sobre el mapa: no se podía correr
-           el mapa para buscar el potrero. Ahora el mapa se mueve siempre y
-           estos dos son el acto de empezar: «dibujar con el dedo» y «dibujar
-           punto por punto». Siguen midiendo lo mismo y en el mismo lugar. -->
-      <div class="cinta abajo solo-grande">
-        <!-- Hubo dos maneras de marcar, a dedo y por esquinas. La de a dedo
-             se fue: el mismo gesto servía para correr el mapa y para dibujar,
-             que es donde se equivoca cualquiera. Con una sola manera, el botón
-             puede ocupar la barra entera y decir qué potrero va a dibujar. -->
-        <button type="button" class="btn principal ancho" id="btn-dibujar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 6h0M19 6h0M19 18h0M5 18h0" stroke-width="3.4" stroke-linecap="round"/>
-            <path d="M5 6h14v12H5z" stroke-dasharray="3 3"/>
-          </svg>
-          <span id="dibujar-texto">Dibujar el potrero</span>
-        </button>
-        <button type="button" class="btn" id="btn-cancelar" hidden>Cancelar</button>
-        <!-- Decía «Cerrar potrero» y nadie sabía qué se cerraba: suena a cerrar
-             el mapa. Lo que hace es dar por terminado ESE potrero. -->
-        <button type="button" class="btn principal" id="btn-cerrar" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>
-          <span id="cerrar-texto">Ya está</span>
-        </button>
-        <!-- Con un potrero marcado, la barra dice cuál es y ofrece las dos
-             cosas que se le pueden hacer, del mismo tamaño: cambiarle los
-             datos o volver a dibujarlo. Antes «Dibujarlo de nuevo» era un
-             botón chico y solitario al lado de un «Dibujar el potrero 4»
-             enorme, y no se entendía que fueran lo mismo. -->
-        <span class="cual-potrero" id="cual-potrero" hidden></span>
-        <button type="button" class="btn" id="btn-editar" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14.5 5.5l4 4"/></svg>
-          Editar datos
-        </button>
-        <button type="button" class="btn" id="btn-rehacer" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 010 10h-6M4 9l4-4M4 9l4 4"/></svg>
-          Dibujar de nuevo
-        </button>
-      </div>
+      <div class="mx-pie solo-grande"><div><button type="button" class="mx-no" id="mx-no"></button><button type="button" class="mx-si" id="mx-si"></button></div></div>
     </div>
-
-
-    <div class="siembras" id="siembras"></div>
-
+    <div class="mx-lista" id="siembras"></div>
+    <button type="button" class="btn mx-otro" id="mx-otro">+ Agregar otro potrero</button>
       <input type="file" id="croquis" accept="image/*" hidden>
-      <p class="nota" style="margin-top:12px">El croquis se arma solo con lo que dibujaste
-        y se adjunta al documento: no tienes que hacer nada más. Dibuja cada potrero
-        donde está de verdad: es para que HDI ubique la siembra. Las hectáreas que
-        valen son las que escribiste.</p>
+    </div>
+    <div class="mx-via" id="via-croquis" role="group" aria-label="Cómo mostrar dónde está la siembra">
+      <button type="button" data-via="mapa" aria-pressed="true">Prefiero marcarlo en el mapa</button>
+      <button type="button" data-via="imagen" aria-pressed="false">Prefiero subir una foto</button>
     </div>
   </section>
 
@@ -2193,7 +2230,7 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
   </div>
 </dialog>
 
-<script>(function(){var f=window.fetch;window.fetch=function(d){return String(d).indexOf("propuesta.invalid")>0?new Promise(function(r){setTimeout(function(){r(new Response(JSON.stringify({ok:true,folio:"EJEMPLO",latitud:"-36.627664",longitud:"-71.841567"})))},900)}):f.apply(this,arguments)}})()</script>
+<script>(function(){var f=window.fetch;window.fetch=function(d){return String(d).indexOf("propuesta.invalid")>0?new Promise(function(r){setTimeout(function(){r(new Response(JSON.stringify({ok:true,folio:"EJEMPLO",latitud:"-36.617500",longitud:"-71.852000"})))},900)}):f.apply(this,arguments)}})()</script>
 <script>
 (function () {
   "use strict";
@@ -3019,8 +3056,8 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
     /* Una sola línea, la misma de siempre, que cambia con el monto. No se
        agrega un aviso aparte: quien no tiene que dibujar lo lee y sigue. */
     $("#nota-via").textContent = croquisObligatorio()
-      ? "HDI pide un croquis con la ubicación de la siembra."
-      : "El croquis es opcional: tu monto no pasa de UF 10.000.";
+      ? "Marca en el mapa dónde está cada potrero. HDI lo pide para ubicar la siembra."
+      : "Marca en el mapa dónde está cada potrero. Es opcional, porque tu monto no pasa de UF 10.000.";
 
     const g = grupoComuna();
     if (!g) {
@@ -3558,7 +3595,7 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
       radius: 8, color: "#ffffff", weight: 3, fillColor: "#161616", fillOpacity: 1,
       interactive: false,
     }).addTo(mapa);
-    referencia.bindTooltip(traidasSII ? "Tu predio, según el SII" : "El punto que escribiste", {
+    referencia.bindTooltip("Tu predio", {
       permanent: true, direction: "top", offset: [0, -10], className: "rotulo-referencia",
     });
   }
@@ -3816,9 +3853,10 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
     $("#ficha-precio").dataset.aMano =
       fila && fila.querySelector(".p-precio").dataset.aMano === "si" ? "si" : "";
     $("#ficha-sug").hidden = true;
-    $("#ficha-ok").textContent = fichaCreando ? "Crear" : "Guardar";
+    $("#ficha-ok").textContent = fichaCreando ? "Agregar" : "Guardar";
     $("#ficha-potrero").hidden = false;
     mirarFicha();
+    pintarGuia();
     $("#ficha-nombre").focus();
   }
 
@@ -3826,6 +3864,7 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
     $("#ficha-potrero").hidden = true;
     fichaDe = -1;
     fichaCreando = false;
+    pintarGuia();
   }
 
   /* Sin cultivo no hay precio del quintal, y sin rinde no hay monto: un
@@ -3947,7 +3986,7 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
       // Cada punto puesto se puede agarrar y correr en el momento.
       puntos.forEach((p, i) => {
         const t = L.circleMarker(p, {
-          radius: 8, color: tono, weight: 3, fillColor: "#11161b", fillOpacity: .4,
+          radius: 10, color: tono, weight: 4, fillColor: "#fff", fillOpacity: 1,
           className: "tirador",
         }).addTo(lineaTmp);
         hacerArrastrable(t, (ll) => {
@@ -4043,7 +4082,7 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
     s.vertices.forEach((v, i) => {
       // Del color de su potrero, para saber cuál se está corrigiendo.
       const t = L.circleMarker(v, {
-        radius: 8, color: s.color, weight: 3, fillColor: "#11161b", fillOpacity: .4,
+        radius: 10, color: s.color, weight: 4, fillColor: "#fff", fillOpacity: 1,
         className: "tirador",
       }).addTo(tiradores);
       hacerArrastrable(t, (ll) => { s.vertices[i] = [ll.lat, ll.lng]; avisar(); }, alSoltar);
@@ -4058,11 +4097,11 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
       s.vertices.forEach((v, i) => {
         const w = s.vertices[(i + 1) % s.vertices.length];
         const a = mapa.latLngToContainerPoint(v), b = mapa.latLngToContainerPoint(w);
-        if (a.distanceTo(b) < 44) return;
+        if (a.distanceTo(b) < 80) return;
         const medio = [(v[0] + w[0]) / 2, (v[1] + w[1]) / 2];
         const t = L.circleMarker(medio, {
           radius: 6, color: s.color, weight: 2, opacity: .8,
-          fillColor: "#11161b", fillOpacity: .2, className: "tirador medio",
+          fillColor: "#fff", fillOpacity: .55, className: "tirador medio",
         }).addTo(tiradores);
         /* Si lo arrastra, la esquina nace en el primer movimiento y sigue al
            dedo. Si sólo lo toca, nace en la mitad del lado y queda ahí. */
@@ -4530,6 +4569,343 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && enPantallaCompleta) salir();
     });
+  }
+
+  /* ===================== MAPA GUIADO (propuesta) =====================
+     Un potrero por pantalla, una instrucción y un solo botón, igual que el resto del
+     formulario. Estas funciones reemplazan a las de arriba que llevan el mismo nombre. */
+  let fase = "marcar";            // marcar · corregir · revisar
+  let recien = "";                // el potrero que se acaba de terminar
+  const saltados = new Set();
+  const comoSeLlamaPotrero = (i) => nombrePropio(i) || `Potrero ${i + 1}`;
+  const indices = () => $$(".potrero").map((_, i) => i);
+  const porMarcar = () => indices().filter((i) => !marcado(i));
+
+  function ayuda() { pintarGuia(); }
+  function pintarTurnos() { pintarGuia(); }
+  function botonesDibujo() { pintarGuia(); }
+  function acomodarFlotantes() {}
+
+  /* El nombre de cada potrero va escrito sobre su figura. */
+  function rotular() {
+    if (!mapa) return;
+    siembras.forEach((s) => {
+      const t = esc(comoSeLlamaPotrero(s.potrero));
+      if (!s.capa.getTooltip()) s.capa.bindTooltip(t, { permanent: true, direction: "center", className: "mx-rotulo" });
+      if (s.capa.mxTexto !== t) { s.capa.mxTexto = t; s.capa.setTooltipContent(t); }
+      const tt = s.capa.getTooltip();
+      const m = s.vertices.length;
+      tt.setLatLng([s.vertices.reduce((a, v) => a + v[0], 0) / m, s.vertices.reduce((a, v) => a + v[1], 0) / m]);
+      const el = tt.getElement();
+      if (el) el.classList.toggle("mx-callado", fase !== "revisar" && s.potrero === turno);
+    });
+  }
+
+  function poner(sel, html) { const e = $(sel); if (e.mxHtml !== html) { e.mxHtml = html; e.innerHTML = html; } }
+
+  function pintarGuia() {
+    rotular();
+    if (!enPantallaCompleta) return;
+    const n = indices().length, k = puntos.length, conFicha = !$("#ficha-potrero").hidden;
+    $("#zona-mapa").classList.toggle("con-ficha", conFicha);
+    const enUno = fase !== "revisar" && !conFicha;
+    poner("#mx-tit", conFicha ? "Nuevo potrero" : enUno
+      ? `<i style="background:${colorDe(turno)}"></i><span>${esc(comoSeLlamaPotrero(turno))}</span>` : "Revisa tus potreros");
+    poner("#mx-cuenta", enUno ? `${turno + 1} de ${n}` : "");
+    poner("#mx-avance", indices().map((i) => {
+      const hecho = marcado(i) && !(fase === "marcar" && i === turno);
+      return `<i class="${hecho ? "hecho" : enUno && i === turno ? "ahora" : ""}"></i>`;
+    }).join(""));
+
+    let txt, si = "Listo", no, lista = true;
+    const faltan = porMarcar();
+    if (fase === "marcar") {
+      lista = k >= 3;
+      no = k ? "Borrar punto" : "Saltar";
+      txt = k === 0 ? (recien ? `<b>${esc(recien)} ya quedó.</b> Ahora toca las esquinas de ${esc(comoSeLlamaPotrero(turno))}.`
+                              : "Toca las esquinas del potrero, una por una.")
+        : k === 1 ? "Ahora toca la esquina que sigue."
+        : k === 2 ? "Toca otra esquina más."
+        : "Si le falta una esquina, tócala. Si no, aprieta Listo.";
+    } else if (fase === "corregir") {
+      no = "Borrar dibujo";
+      txt = "Arrastra los puntos para corregir el dibujo.";
+    } else {
+      si = "Terminar";
+      no = faltan.length ? "Marcar el resto" : "Agregar potrero";
+      txt = faltan.length
+        ? `<b>${faltan.length === 1 ? "Queda 1 potrero" : `Quedan ${faltan.length} potreros`} sin marcar:</b> ${esc(faltan.slice(0, 2).map(comoSeLlamaPotrero).join(" y "))}${faltan.length > 2 ? " y más" : ""}.`
+        : `<b>Ya ${n === 1 ? "marcaste tu potrero" : `están los ${n} potreros`}.</b> Para corregir uno, tócalo.`;
+    }
+    poner("#mx-texto", txt);
+    $("#mx-dibujo").setAttribute("class", "mx-dibujo k" + (fase === "marcar" ? Math.min(k, 4) : 4));
+    $("#mx-no").textContent = no;
+    $("#mx-si").textContent = si;
+    $("#mx-si").setAttribute("aria-disabled", String(!lista));
+  }
+
+  /* Los puntos se agarran con el dedo: se ven de 20 px pero responden en 40. */
+  function hacerArrastrable(punto, alMover, alSoltar) {
+    let agarrado = false;
+    const medio = /medio/.test(punto.options.className);
+    const halo = L.circleMarker(punto.getLatLng(), { radius: medio ? 15 : 20, stroke: false, fillOpacity: 0, className: "tirador mx-halo" }).addTo(mapa);
+    if (medio) halo.bringToBack();     // si se pisan, gana la esquina
+    punto.on("remove", () => halo.remove());
+    const mover = (e) => {
+      if (!agarrado) return;
+      e.preventDefault();
+      const t = e.touches ? e.touches[0] : e, r = mapa.getContainer().getBoundingClientRect();
+      const ll = mapa.containerPointToLatLng(L.point(t.clientX - r.left, t.clientY - r.top));
+      punto.setLatLng(ll); halo.setLatLng(ll);
+      alMover(ll);
+    };
+    const soltar = () => {
+      if (!agarrado) return;
+      agarrado = false;
+      mapa.dragging.enable();
+      document.removeEventListener("mousemove", mover);
+      document.removeEventListener("touchmove", mover);
+      if (alSoltar) alSoltar();
+    };
+    const tomar = (e) => {
+      agarrado = true;
+      mapa.dragging.disable();
+      L.DomEvent.stop(e);
+      document.addEventListener("mousemove", mover);
+      document.addEventListener("touchmove", mover, { passive: false });
+      document.addEventListener("mouseup", soltar, { once: true });
+      document.addEventListener("touchend", soltar, { once: true });
+    };
+    halo.on("mousedown", (e) => tomar(e.originalEvent));
+    const el = halo.getElement();
+    if (el) el.addEventListener("touchstart", tomar, { passive: false });
+  }
+
+  function marcarPotrero(i) {
+    dejarTrazo();
+    quitarTiradores();
+    turno = i; fase = "marcar"; accion = "dibujando";
+    puntos = (borradores.get(i) || []).slice();
+    borradores.delete(i);
+    dibujarTemporal();
+    pintarGuia();
+  }
+
+  function corregirPotrero(i, encuadrar) {
+    const s = siembras.find((x) => x.potrero === i);
+    if (!s) { marcarPotrero(i); return; }
+    dejarTrazo();
+    turno = i; fase = "corregir"; accion = "mover"; recien = "";
+    if (encuadrar) mapa.fitBounds(s.capa.getBounds(), { padding: [60, 90], maxZoom: ZOOM_TOPE, animate: false });
+    mostrarTiradores(s);
+    pintarGuia();
+  }
+
+  function verTodos() {
+    if (!siembras.length) { const p = puntoEscrito(); if (p) mapa.setView(p, 16); return; }
+    /* Si faltan potreros se deja aire alrededor: el que sigue suele estar al lado. */
+    mapa.fitBounds(L.latLngBounds(siembras.flatMap((x) => x.vertices)).pad(porMarcar().length ? .6 : 0),
+      { paddingTopLeft: [14, 92], paddingBottomRight: [14, 30], maxZoom: ZOOM_TOPE });
+  }
+
+  function revisar() {
+    dejarTrazo();
+    quitarTiradores();
+    fase = "revisar"; accion = "mover"; recien = "";
+    if (siembras.length) verTodos();
+    pintarGuia();
+  }
+
+  /* El que sigue sin marcar; si no queda ninguno, a revisar. */
+  function seguir(desde) {
+    const n = indices().length;
+    for (let k = 0; k < n; k++) {
+      const i = (desde + k) % n;
+      if (!marcado(i) && !saltados.has(i)) { marcarPotrero(i); return; }
+    }
+    revisar();
+  }
+
+  function seleccionar(i) { recien = ""; if (marcado(i)) corregirPotrero(i); else marcarPotrero(i); }
+
+  function apretarSi() {
+    if (fase === "revisar") { salir(); return; }
+    if (fase === "corregir") { const i = turno; quitarTiradores(); seguir(i + 1); return; }
+    if (puntos.length < 3) {
+      const g = $("#mx-guia"); g.classList.remove("llama"); void g.offsetWidth; g.classList.add("llama");
+      return;
+    }
+    const i = turno;
+    sincronizarTrazo();
+    saltados.delete(i);
+    dejarTrazo();
+    recien = comoSeLlamaPotrero(i);
+    seguir(i + 1);
+  }
+
+  function apretarNo() {
+    if (fase === "revisar") {
+      if (porMarcar().length) { saltados.clear(); seguir(0); } else abrirFicha(-1, 0);
+      return;
+    }
+    if (fase === "corregir") {
+      const i = turno;
+      confirmar("¿Borrar este dibujo?", `<p>Se borra el dibujo de <b>${esc(comoSeLlamaPotrero(i))}</b> y lo marcas otra vez. Los datos del potrero no se borran.</p>`,
+        "Sí, borrar", () => {
+          const k = siembras.findIndex((x) => x.potrero === i);
+          if (k < 0) return;
+          quitarTiradores();
+          mapa.removeLayer(siembras[k].capa);
+          siembras.splice(k, 1);
+          alCambiarLoDibujado(); pintarSiembras(); volcarHectareas(); marcadorTotal(); guardar();
+          marcarPotrero(i);
+        });
+      return;
+    }
+    if (puntos.length) { puntos.pop(); sincronizarTrazo(); dibujarTemporal(); return; }
+    saltados.add(turno); recien = "";
+    seguir(turno + 1);
+  }
+
+  /* En la hoja: todos los potreros, marcados o no. Tocar uno lo abre en el mapa. */
+  function pintarSiembras() {
+    rotular();
+    const cont = $("#siembras");
+    if (!cont) return;
+    cont.innerHTML = "";
+    $$(".potrero").forEach((p, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const hecho = marcado(i);
+      b.className = "mx-fila" + (hecho ? " hecho" : "");
+      const v = (c) => p.querySelector(c).value.trim();
+      const bajo = [v(".p-cultivo"), v(".p-has") && `${v(".p-has")} ha`].filter(Boolean).join(", ");
+      b.innerHTML = `<span class="mx-num" style="--c:${colorDe(i)}">${i + 1}</span>`
+        + `<span class="mx-nom">${esc(comoSeLlamaPotrero(i))}${bajo ? `<small>${esc(bajo)}</small>` : ""}</span>`
+        + `<span class="mx-est">${hecho ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Marcado' : "Marcar"}</span>`;
+      b.addEventListener("click", () => ampliar(i));
+      cont.appendChild(b);
+    });
+    const f = porMarcar().length, n = indices().length;
+    $("#mx-abrir").textContent = f === n ? "Marcar en el mapa" : f ? "Seguir marcando" : "Ver o corregir";
+    $("#mx-abrir").classList.toggle("hecho", !f);
+  }
+
+  function previaEnElPredio() {
+    if (!pasos[paso] || !pasos[paso].contains($("#mapa"))) return;
+    pintarSiembras();
+    if (!mapa || enPantallaCompleta || viaCroquis !== "mapa" || siembras.length) return;
+    mapa.invalidateSize();
+    const escrito = puntoEscrito();
+    if (!escrito) { quitarReferencia(); return; }
+    mapa.setView(escrito, 16);
+    mostrarReferencia(escrito);
+  }
+
+  function encuadrarPotreros() {
+    if (!mapa || !siembras.length || enPantallaCompleta) return;
+    mapa.invalidateSize();
+    // abajo queda libre el lugar del botón amarillo
+    mapa.fitBounds(L.latLngBounds(siembras.flatMap((x) => x.vertices)),
+      { paddingTopLeft: [24, 24], paddingBottomRight: [24, 92], maxZoom: 16, animate: false });
+  }
+
+  /* En la hoja el mapa es una foto: si se pudiera mover, el dedo que baja por la
+     página se quedaría pegado en él. */
+  function mapaVivo(si) {
+    ["dragging", "touchZoom", "scrollWheelZoom", "boxZoom", "keyboard"].forEach((h) => {
+      if (mapa[h]) mapa[h][si ? "enable" : "disable"]();
+    });
+  }
+
+  function abrirBuscador(si) {
+    $("#mx-busca").hidden = !si;
+    $("#zona-mapa").classList.toggle("con-busca", si);
+    if (si) $("#buscar").focus(); else $("#resultados").hidden = true;
+  }
+
+  function ampliar(cual) {
+    if (enPantallaCompleta || !mapa) return;
+    if (!$$(".potrero").length) agregarPotrero();
+    enPantallaCompleta = true; accion = "mover"; fase = "revisar"; recien = ""; saltados.clear();
+    if (!entradaMapa) { try { history.pushState({ mapa: 1 }, ""); entradaMapa = true; } catch {} }
+    $("#zona-mapa").classList.add("completa");
+    document.body.style.overflow = "hidden";
+    inertizarFondo(true);
+    mapaVivo(true);
+    mapa.invalidateSize();
+    if (siembras.length) verTodos();
+    centrarEnElPredio();
+    if (typeof cual === "number") { if (marcado(cual)) corregirPotrero(cual, true); else marcarPotrero(cual); }
+    else if (porMarcar().length) seguir(0);
+    else revisar();
+    if (cual === "nuevo") abrirFicha(-1, 0);
+    else $("#mx-tit").focus({ preventScroll: true });
+  }
+
+  function salir(porAtras) {
+    dejarTrazo();
+    enPantallaCompleta = false; accion = "mover"; fase = "revisar";
+    nacidosEnElMapa.clear();
+    cerrarFicha();
+    abrirBuscador(false);
+    if (entradaMapa) { entradaMapa = false; if (!porAtras) { try { history.back(); } catch {} } }
+    inertizarFondo(false);
+    quitarTiradores();
+    $("#zona-mapa").classList.remove("completa", "con-ficha");
+    document.body.style.overflow = "";
+    mapaVivo(false);
+    pintarSiembras();
+    setTimeout(() => { mapa.invalidateSize(); encuadrarPotreros(); }, 60);
+  }
+
+  function iniciarMapa() {
+    if (typeof L === "undefined") {
+      $("#mapa").innerHTML = '<p style="padding:20px;font-size:16px;color:#4b5675">No se pudo cargar el mapa; puede que no haya internet. Puedes subir una foto.</p>';
+      return;
+    }
+    mapa = L.map("mapa", { center: CHILLAN, zoom: 13, zoomControl: true, doubleClickZoom: false });
+    L.tileLayer(TILES, { maxZoom: 19, maxNativeZoom: ZOOM_TOPE, crossOrigin: "anonymous",
+      attribution: "Esri, Maxar, Earthstar Geographics, HERE, Garmin" }).addTo(mapa);
+    ROTULOS.forEach((u) => L.tileLayer(u, { maxZoom: 19, maxNativeZoom: ZOOM_TOPE, crossOrigin: "anonymous" }).addTo(mapa));
+    mapa.attributionControl.setPrefix(false);
+    mapaVivo(false);
+    mapa.on("click", (e) => {
+      if (!enPantallaCompleta) { ampliar(); return; }
+      if (!$("#mx-busca").hidden) { abrirBuscador(false); return; }
+      const t = e.originalEvent && e.originalEvent.target;
+      if (t && t.classList && t.classList.contains("tirador")) return;
+      const { lat, lng } = e.latlng;
+      if (fase === "marcar") { puntos.push([lat, lng]); recien = ""; sincronizarTrazo(); dibujarTemporal(); return; }
+      const s = siembraEn(lat, lng);
+      if (s && !(fase === "corregir" && s.potrero === turno)) corregirPotrero(s.potrero);
+    });
+    mapa.on("zoomend", () => { if (editando) mostrarTiradores(editando); });
+
+    $("#btn-salir").addEventListener("click", () => {
+      if (!$("#ficha-potrero").hidden) cerrarFicha(); else salir();
+    });
+    $("#mx-abrir").addEventListener("click", () => ampliar());
+    $("#mx-otro").addEventListener("click", () => ampliar("nuevo"));
+    $("#mx-si").addEventListener("click", apretarSi);
+    $("#mx-no").addEventListener("click", apretarNo);
+    $("#mx-ir").addEventListener("click", verTodos);
+    $("#mx-lupa").addEventListener("click", () => abrirBuscador($("#mx-busca").hidden));
+    $("#mx-cerrar-busca").addEventListener("click", () => abrirBuscador(false));
+    $("#resultados").addEventListener("click", (e) => { if (e.target.closest("li:not(.aviso)")) abrirBuscador(false); });
+    $("#buscar").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); buscarLugar($("#buscar").value); } });
+    $("#buscar").addEventListener("input", () => { if (!$("#buscar").value.trim()) $("#resultados").hidden = true; });
+
+    $("#ficha-ok").addEventListener("click", guardarFicha);
+    $("#ficha-despues").addEventListener("click", cerrarFicha);
+    $("#ficha-precio").addEventListener("input", () => { $("#ficha-precio").dataset.aMano = "si"; });
+    ["#ficha-cultivo", "#ficha-rinde", "#ficha-has", "#ficha-precio"].forEach((id) => $(id).addEventListener("input", mirarFicha));
+    conectarCultivoDeLaFicha();
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !enPantallaCompleta || $("#dlg").open) return;
+      if (!$("#ficha-potrero").hidden) cerrarFicha(); else if (!$("#mx-busca").hidden) abrirBuscador(false); else salir();
+    });
+    pintarSiembras();
   }
 
   /* ---------- Generar la imagen del croquis ---------- */
@@ -6842,7 +7218,7 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
           opcional; la latitud y la longitud van igual, son obligatorias). */
   const EN_PRUEBAS = true;
   const CASOS_DE_PRUEBA = ["una propuesta", "dos propuestas", "sin croquis"];
-  let casoDePrueba = -1;
+  let casoDePrueba = 1;
 
   if (EN_PRUEBAS) {
     $("#btn-rellenar").hidden = false;
@@ -6885,8 +7261,8 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
     poner("pre_dir", "Camino El Roble");
     poner("pre_num", "s/n");
     poner("pre_rol", "123-45");
-    poner("pre_lat", "-36,627664");
-    poner("pre_lon", "-71,841567");
+    poner("pre_lat", "-36,617500");
+    poner("pre_lon", "-71,852000");
 
     // Arranca la semana que viene, que es lo más parecido a un caso real.
     const f = new Date(); f.setDate(f.getDate() + 7);
@@ -6902,8 +7278,6 @@ html:has(.fx-inicio:not([hidden])) { overflow: hidden; }
       { nombre: "El Llano", cultivo: "Trigo", has: "12,5", rinde: "70" },
       { nombre: "La Vega", cultivo: "Avena", has: "8", rinde: "60" },
       { nombre: "El Robledal", cultivo: "Cebada", has: "9,5", rinde: "55" },
-      { nombre: "Los Maitenes", cultivo: "Trigo semilla certificada", has: "15", rinde: "80" },
-      { nombre: "La Quebrada", cultivo: "Raps", has: "19", rinde: "40" },
     ];
     /* Para dos propuestas basta agrandar dos potreros: El Llano y Los
        Maitenes pasan de UF 12.000 cada uno y no caben juntos en una. */
