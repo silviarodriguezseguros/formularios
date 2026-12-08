@@ -1182,26 +1182,41 @@
   .dlg h2:focus { outline: none; }
   .sin-dialogo dialog { max-height: calc(100% - 32px); overflow: auto; }
 
-  /* ---------- Traer la latitud y la longitud del SII ----------
-     Va dentro de la ventana del «?». Una caja gris con la comuna, las dos
-     partes del rol y el botón; debajo, plegados, los pasos para hacerlo a
-     mano, que se abren solos si la búsqueda no resulta. */
-  .sii-buscar {
-    display: grid; gap: 10px; margin: 0 0 6px; padding: 12px;
+  /* ---------- Rol del predio con «Buscar en el SII» ----------
+     El campo y el botón van en una fila y comparten alto. Debajo, la línea
+     que dice para qué sirve y, cuando el SII contesta, el resultado: un
+     texto solo si es un aviso, una caja si es la pregunta «¿es el tuyo?»
+     (ahí hay que contestar algo, por eso se separa del resto). */
+  .celda > span.rol-fila { display: flex; gap: 8px; align-items: stretch; }
+  .rol-fila input { flex: 1 1 auto; min-width: 0; }
+  /* Es el botón que hay que tocar en este paso: va relleno y con la lupa
+     (Carlos, 8-12-2026: «que se vea más atractivo de tocar»). Cuando la
+     latitud y la longitud ya están escritas vuelve a ser un botón corriente:
+     ya no hace falta llamar la atención sobre él.
+     Ancho fijo: al pasar a «Buscando…» el botón no cambia de tamaño. */
+  .rol-fila .btn { flex: 0 0 auto; min-width: 11rem; white-space: nowrap; padding: 0 14px; }
+  .rol-fila .btn svg {
+    width: 1.125rem; height: 1.125rem; flex: 0 0 auto;
+    fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round;
+  }
+  .rol-fila .btn[hidden], .rol-pista[hidden], .rol-estado[hidden] { display: none; }
+  .rol-pista { grid-column: 1 / -1; margin: -6px 0 0; font-size: 0.8125rem; color: var(--texto-2); }
+  .rol-estado { grid-column: 1 / -1; display: grid; gap: 10px; font-size: 0.9062rem; color: var(--texto); }
+  .rol-estado p { margin: 0; }
+  .rol-estado.bien { color: var(--ok); font-weight: 500; }
+  .rol-estado.mal { color: var(--alerta); font-weight: 500; }
+  .rol-estado.pregunta {
+    gap: 12px; padding: 12px;
     border: 1px solid var(--borde); border-radius: 10px; background: var(--fondo);
   }
-  .sii-buscar[hidden] { display: none; }
-  .dlg .sii-buscar p { margin: 0; color: var(--texto); }
-  .sii-rol { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
-  .dlg .sii-buscar .sii-estado { font-weight: 500; }
-  .dlg .sii-buscar .sii-estado.bien { color: var(--ok); }
-  .dlg .sii-buscar .sii-estado.mal { color: var(--alerta); }
-  .sii-estado[hidden] { display: none; }
-  .sii-a-mano summary {
-    font-size: 0.9062rem; font-weight: 600; cursor: pointer; color: var(--texto);
-    min-height: 2.75rem; line-height: 2.75rem;
+  .rol-estado .aqui {
+    font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+    padding: 10px 0; margin: -10px 0;
+    text-decoration: underline; text-underline-offset: 3px;
   }
-  .sii-a-mano ol { margin-top: 2px; }
+  .rol-estado .aqui:focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; border-radius: 4px; }
+  .rol-estado .acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rol-estado .acciones .btn { flex: 1 1 8rem; }
   .sii-fuente { grid-column: 1 / -1; margin: 0; font-size: 0.8125rem; color: var(--texto-2); }
   .sii-fuente[hidden] { display: none; }
   .dlg .acciones { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
@@ -1504,12 +1519,30 @@
            2026): el predio se ubica por la latitud y la longitud, y un camino
            rural casi nunca aparece en un buscador. Lo que se escribe acá no
            sale del teléfono hasta que se envía la solicitud. -->
-      <label class="celda ancho"><span>Dirección del predio</span>
+      <label class="celda"><span>Dirección del predio</span>
         <input type="text" id="pre_dir" data-mayus autocapitalize="characters" maxlength="60" autocomplete="off"></label>
       <label class="celda"><span>N° del predio <span class="pista">— o s/n</span></span>
         <input type="text" id="pre_num" data-mayus autocapitalize="characters" maxlength="10" placeholder="s/n"></label>
-      <label class="celda"><span>Rol del predio <span class="pista">— sale en el aviso de contribuciones</span></span>
-        <input type="text" id="pre_rol" data-mayus autocapitalize="characters" placeholder="Ej. 123-45"></label>
+      <!-- El rol es el camino corto a la latitud y la longitud (Carlos,
+           8-12-2026): se escribe, se toca «Buscar en el SII» y los dos
+           números se llenan solos. Es opcional: quien no lo tiene, o ya sabe
+           los números, los escribe a mano más abajo. Se acepta como venga en
+           el aviso de contribuciones («00105-00097») y queda como «105-97».
+           El botón y la línea de ayuda aparecen sólo si hay servicio
+           (SERVICIO_SII). El teclado es el de texto y no el numérico porque
+           el numérico del iPhone no trae guion. -->
+      <label class="celda ancho"><span>Rol del predio <span class="pista">— sale en el aviso de contribuciones</span></span>
+        <span class="rol-fila">
+          <input type="text" id="pre_rol" inputmode="text" maxlength="13" autocomplete="off" placeholder="Ej. 123-45">
+          <button type="button" class="btn principal" id="rol-buscar" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8L21 21"/></svg>
+            <span id="rol-buscar-txt">Buscar en el SII</span>
+          </button>
+        </span></label>
+      <p class="rol-pista" id="rol-pista" hidden>Con el rol se traen del SII la latitud y la longitud. Si no lo tienes, escríbelas a mano.</p>
+      <!-- Acá sale lo que contestó el SII: la pregunta «¿es el tuyo?», el
+           «Listo» o por qué no resultó. -->
+      <div class="rol-estado" id="rol-estado" role="status" aria-live="polite" hidden></div>
       <!-- HDI pide la latitud y la longitud copiadas del mapa del SII (su
            instructivo, paso 6). El «?» abre una ventana (más abajo, el
            <dialog id="ayuda-coords">) con la explicación de cómo sacarlas.
@@ -1520,11 +1553,11 @@
            avalúo que TAPA el mapa, y hay que tocar «Ocultar» para ver el
            globo con el rol y, debajo, la latitud y después la longitud. Ese
            «Ocultar» es el paso que nadie adivina. -->
-      <label class="celda"><span>Latitud <span class="pista">— cópiala del SII</span>
+      <label class="celda"><span>Latitud <span class="pista">— del SII</span>
           <button type="button" class="ayuda-btn" data-ayuda="ayuda-coords" aria-haspopup="dialog"
                   aria-label="De dónde se sacan la latitud y la longitud">?</button></span>
         <input type="text" id="pre_lat" inputmode="text" placeholder="-39,727664"></label>
-      <label class="celda"><span>Longitud <span class="pista">— también del SII</span>
+      <label class="celda"><span>Longitud <span class="pista">— del SII</span>
           <button type="button" class="ayuda-btn" data-ayuda="ayuda-coords" aria-haspopup="dialog"
                   aria-label="De dónde se sacan la latitud y la longitud">?</button></span>
         <input type="text" id="pre_lon" inputmode="text" placeholder="-73,041567"></label>
@@ -1875,39 +1908,23 @@
   </div>
 </dialog>
 
-<!-- Ventana del signo «?» de la latitud y la longitud.
-     Así como está escrita es la versión sin servicio: sólo los pasos a mano.
-     Si hay servicio (SERVICIO_SII), prepararSII() muestra además la caja para
-     traer los números con el rol y deja los pasos plegados. -->
+<!-- Ventana del signo «?» de la latitud y la longitud: los pasos para
+     sacarlas a mano del mapa del SII. La búsqueda con el rol ya no vive acá
+     (estuvo un día, el 7-12-2026): pasó al campo «Rol del predio». -->
 <dialog id="ayuda-coords" aria-labelledby="ayuda-coords-tit">
   <div class="dlg">
     <h2 id="ayuda-coords-tit" tabindex="-1">De dónde se sacan la latitud y la longitud</h2>
     <p id="sii-intro">Del mapa del Servicio de Impuestos Internos (SII), buscando el predio por su rol. Los dos datos son obligatorios.</p>
-    <div class="sii-buscar" id="sii-buscar" hidden>
-      <p id="sii-comuna"></p>
-      <p>El rol son dos números separados por un guion, como 123-45.</p>
-      <div class="sii-rol">
-        <label class="celda"><span>Manzana <span class="pista">— el 123</span></span>
-          <input type="text" id="sii_manzana" inputmode="numeric" maxlength="13" autocomplete="off"></label>
-        <label class="celda"><span>Predio <span class="pista">— el 45</span></span>
-          <input type="text" id="sii_predio" inputmode="numeric" maxlength="5" autocomplete="off"></label>
-      </div>
-      <button type="button" class="btn principal" id="sii-traer">Traer del SII</button>
-      <p class="sii-estado" id="sii-estado" role="status" aria-live="polite" hidden></p>
-    </div>
-    <details class="sii-a-mano" id="sii-a-mano" open>
-      <summary>Cómo sacarlas a mano en el mapa del SII</summary>
-      <ol>
-        <li>Abre el <a href="https://www4.sii.cl/mapasui/internet/#/contenido/index.html" target="_blank" rel="noopener">mapa del SII</a>. Si sale un aviso, toca «Aceptar».</li>
-        <li>Toca la lupa, que es el último dibujo de arriba a la derecha.</li>
-        <li>Pon la comuna y escribe el rol en dos partes: lo que va antes del guion en «Manzana» y lo que va después en «Predio». Toca «Buscar».</li>
-        <li>Sale una ficha con el avalúo del predio. Ahí no están los números: <b>toca «Ocultar»</b> para que se vea el mapa.</li>
-        <li>En el mapa queda un globo con el rol y, debajo, dos números. El primero es la latitud y el segundo la longitud.</li>
-        <li>Cópialos en el formulario en ese mismo orden y con el signo menos. Por ejemplo: -39,727664 y -73,041567.</li>
-      </ol>
-    </details>
+    <ol>
+      <li>Abre el <a href="https://www4.sii.cl/mapasui/internet/#/contenido/index.html" target="_blank" rel="noopener">mapa del SII</a>. Si sale un aviso, toca «Aceptar».</li>
+      <li>Toca la lupa, que es el último dibujo de arriba a la derecha.</li>
+      <li>Pon la comuna y escribe el rol en dos partes: lo que va antes del guion en «Manzana» y lo que va después en «Predio». Toca «Buscar».</li>
+      <li>Sale una ficha con el avalúo del predio. Ahí no están los números: <b>toca «Ocultar»</b> para que se vea el mapa.</li>
+      <li>En el mapa queda un globo con el rol y, debajo, dos números. El primero es la latitud y el segundo la longitud.</li>
+      <li>Cópialos en el formulario en ese mismo orden y con el signo menos. Por ejemplo: -39,727664 y -73,041567.</li>
+    </ol>
     <div class="acciones">
-      <button type="button" class="btn principal" id="sii-cerrar" data-cerrar>Entendido</button>
+      <button type="button" class="btn principal" data-cerrar>Entendido</button>
     </div>
   </div>
 </dialog>
@@ -2095,17 +2112,29 @@
        lista: cada potrero va a la propuesta de número más bajo que todavía
        deje completar el reparto. Así los primeros llenan la 1, y uno que se
        agrega después cae donde haya espacio sin desordenar a los demás.
+     Ajustes del 8-12-2026 (Carlos: «sólo los ajustes pequeños por ahora»):
+     - la menor cantidad se busca también con muchos potreros. Antes, con
+       más de 14, se ponía cada uno en el primer lugar donde cupiera y podía
+       salir una propuesta de más;
+     - si en ese reparto una propuesta queda tan chica que pagaría la prima
+       mínima (cada propuesta es un seguro aparte, con su mínima), se busca
+       otro con la misma cantidad donde ninguna la pague. Si no existe, se
+       deja el primero. Para eso llegan `primas` (la prima neta de cada
+       potrero) y `primaMinima`; sin ellas no se mira.
+     Agrupar por cercanía en el mapa (lo ideal según la corredora) quedó
+     para más adelante: por ahora la cercanía es el orden de la lista.
      No se guarda ninguna asignación: se vuelve a calcular cada vez, con los
      mismos datos sale siempre lo mismo. No toca la página, para poder
      probarla aparte.
      Devuelve las propuestas como listas de posiciones de `montos`. */
-  function repartir(montos, tope) {
+  function repartir(montos, tope, primas, primaMinima) {
     const n = montos.length;
     if (!n) return [];
     // Un poco de holgura: 12,5 × 70 × 0,7 no da exacto en la máquina.
     const HOLGURA = 1e-6;
     const total = montos.reduce((a, m) => a + m, 0);
     if (total <= tope + HOLGURA) return [montos.map((_, i) => i)];
+    const conPrimas = Array.isArray(primas) && primas.length === n && primaMinima > 0;
 
     /* ¿Cabe el potrero en una propuesta con esta carga? Una vacía recibe
        cualquiera, y la que tiene uno que pasa del tope ya no recibe a nadie.
@@ -2114,16 +2143,18 @@
        y el aviso parpadearía a medio escribir. */
     const cabe = (carga, usada, m) => !usada || m <= 0 || carga + m <= tope + HOLGURA;
 
+    // Las propuestas se numeran por su primer potrero de la lista.
     const armar = (asignada) => {
       const props = [];
       asignada.forEach((b, i) => { (props[b] = props[b] || []).push(i); });
-      return props;
+      return props.filter(Boolean).sort((a, b) => a[0] - b[0]);
     };
 
-    // Con muchos potreros la búsqueda exacta se pone lenta: primer lugar donde quepa.
-    const primerLugar = () => {
+    // Reparto rápido: cada potrero, en el orden dado, al primer lugar donde quepa.
+    const primerLugar = (orden) => {
       const cargas = [], usadas = [], asignada = [];
-      montos.forEach((m, i) => {
+      (orden || montos.map((_, i) => i)).forEach((i) => {
+        const m = montos[i];
         let b = 0;
         while (b < cargas.length && !cabe(cargas[b], usadas[b], m)) b++;
         if (b === cargas.length) { cargas.push(0); usadas.push(false); }
@@ -2131,7 +2162,6 @@
       });
       return armar(asignada);
     };
-    if (n > 14) return primerLugar();
 
     /* Búsqueda exacta. Se prueba con K propuestas, desde la menor cantidad
        posible hacia arriba. Para cada K, los potreros se van poniendo en
@@ -2153,16 +2183,21 @@
       menorResto[i] = m > 0 && m <= tope ? Math.min(menorResto[i + 1], m) : menorResto[i + 1];
     }
 
-    let pasos = 0;
-    const LIMITE = 300000;      // por si acaso: nunca dejar la página pegada
+    /* Por si acaso: nunca dejar la página pegada. Cada búsqueda tiene su
+       límite y entre todas hay un total. Si una se corta, no quedó
+       demostrado que con esa cantidad no se pueda. */
+    const LIMITE = 300000;
+    let presupuesto = 900000;
 
-    for (let K = desde; K <= n; K++) {
-      const cargas = [], usadas = [], asignada = [];
-      let corto = false;
+    /* `sinMinima`: además, ninguna propuesta puede quedar bajo la prima mínima. */
+    const buscar = (K, sinMinima) => {
+      const cargas = [], usadas = [], asignada = [], prima = [];
+      const tope_pasos = Math.min(LIMITE, presupuesto);
+      let pasos = 0, corto = false;
 
       const probar = (i) => {
-        if (i === n) return true;
-        if (++pasos > LIMITE) { corto = true; return false; }
+        if (i === n) return !sinMinima || prima.every((x) => x + HOLGURA >= primaMinima);
+        if (++pasos > tope_pasos) { corto = true; return false; }
         // Los que pasan del tope necesitan una propuesta vacía cada uno.
         if (restoGrande[i] > K - cargas.length) return false;
         // Lo que queda tiene que caber en el espacio libre que todavía sirve.
@@ -2173,40 +2208,81 @@
         });
         if (restoChico[i] > libre + HOLGURA) return false;
 
-        const m = montos[i];
+        const m = montos[i], pm = sinMinima ? primas[i] : 0;
         const probadas = [];
         for (let b = 0; b <= cargas.length && b < K; b++) {
           const nueva = b === cargas.length;
           if (!nueva && !cabe(cargas[b], usadas[b], m)) continue;
           /* Dos propuestas con la misma carga son intercambiables: si en la
              primera no resultó, en la otra tampoco va a resultar. */
-          const carga = nueva ? 0 : cargas[b];
-          if (!nueva && probadas.some((c) => Math.abs(c - carga) <= HOLGURA)) continue;
-          probadas.push(carga);
-          if (nueva) { cargas.push(0); usadas.push(false); }
-          const antes = cargas[b], usadaAntes = usadas[b];
-          cargas[b] += m; usadas[b] = true; asignada[i] = b;
+          const carga = nueva ? 0 : cargas[b], llevaba = nueva ? 0 : prima[b];
+          if (!nueva && probadas.some((c) => Math.abs(c[0] - carga) <= HOLGURA
+              && Math.abs(c[1] - llevaba) <= HOLGURA)) continue;
+          probadas.push([carga, llevaba]);
+          if (nueva) { cargas.push(0); usadas.push(false); prima.push(0); }
+          const antes = cargas[b], usadaAntes = usadas[b], primaAntes = prima[b];
+          cargas[b] += m; usadas[b] = true; prima[b] += pm; asignada[i] = b;
           if (probar(i + 1)) return true;
-          cargas[b] = antes; usadas[b] = usadaAntes;
-          if (nueva) { cargas.pop(); usadas.pop(); }
+          cargas[b] = antes; usadas[b] = usadaAntes; prima[b] = primaAntes;
+          if (nueva) { cargas.pop(); usadas.pop(); prima.pop(); }
           if (corto) return false;
         }
         return false;
       };
 
-      if (probar(0)) return armar(asignada);
-      if (corto) return primerLugar();
+      const ok = probar(0);
+      presupuesto -= pasos;
+      return { ok, corto, props: ok ? armar(asignada) : null };
+    };
+
+    let mejor = null, sinDemostrar = false;
+    for (let K = desde; K <= n && presupuesto > 0; K++) {
+      const r = buscar(K, false);
+      if (r.ok) { mejor = r.props; break; }
+      if (r.corto) sinDemostrar = true;
     }
-    return primerLugar();
+    if (!mejor || sinDemostrar) {
+      /* Alguna búsqueda se cortó: se compara con dos repartos rápidos —por
+         orden de la lista y de mayor a menor— y se queda el de menos
+         propuestas. A igual cantidad gana el que respeta el orden. */
+      const deMayorAMenor = montos.map((_, i) => i).sort((a, b) => montos[b] - montos[a] || a - b);
+      [primerLugar(), primerLugar(deMayorAMenor)].forEach((otro) => {
+        if (!mejor || otro.length < mejor.length) mejor = otro;
+      });
+    }
+
+    if (conPrimas) {
+      const primaDe = (g) => g.reduce((a, i) => a + primas[i], 0);
+      if (mejor.some((g) => primaDe(g) + HOLGURA < primaMinima)) {
+        const r = buscar(mejor.length, true);
+        if (r.ok) mejor = r.props;
+      }
+    }
+    return mejor;
   }
   /* REPARTIR:FIN */
 
   /* Las propuestas de la solicitud, con los potreros de datosPotreros().
      Ojo: datosPotreros() deja fuera los que no tienen hectáreas, así que la
      ficha de cada uno es `n - 1`, no su posición en esa lista. */
+  /* El reparto se pide muchas veces seguidas con los mismos datos (cada vez
+     que se recalcula algo): se recuerda el último. Con `var` porque esta
+     función puede correr antes de que la página llegue a esta línea. */
+  var memoReparto = { clave: "", grupos: null };
   function propuestas() {
     const ps = datosPotreros();
-    const grupos = repartir(ps.map((p) => p.monto), TOPE);
+    const montos = ps.map((p) => p.monto);
+    /* La prima neta de cada potrero, igual que la calcula primaDetalle():
+       sirve para no dejar una propuesta pagando la prima mínima. Mientras no
+       se sepa la comuna o los días, no hay tasa y eso no se mira. */
+    let primas;
+    try {
+      const g = grupoComuna(), tasa = g && dias ? TASAS[g][dias] : 0;
+      if (tasa) primas = montos.map((m) => r2(m * tasa / 100));
+    } catch {}
+    const clave = montos.join("|") + "#" + (primas ? primas.join("|") : "");
+    if (memoReparto.clave !== clave) memoReparto = { clave, grupos: repartir(montos, TOPE, primas, PRIMA_MINIMA) };
+    const grupos = memoReparto.grupos;
     return grupos.map((g, k) => {
       const potreros = g.map((i) => ps[i]);
       return {
@@ -2226,6 +2302,11 @@
   function htmlReparto(lista) {
     return "<p>HDI asegura hasta UF 20.000 por propuesta, y un potrero no se puede partir. "
       + "Las envías juntas, con una sola firma.</p>"
+      /* Lo ideal, dice la corredora, es que los potreros vecinos queden en
+         la misma propuesta. El reparto sigue el orden de la lista, así que
+         basta con decirlo (8-12-2026). */
+      + "<p>Se reparten en el orden de la lista: anota seguidos los potreros que están juntos en el campo, "
+      + "para que queden en la misma propuesta cuando quepan.</p>"
       + '<ul class="lista-propuestas">'
       + lista.map((p) => `<li><b>Propuesta ${p.n} · ${uf(p.monto)}</b>${nombresDe(p)}`
         // Sólo un potrero solo puede pasar del tope: los demás se reparten bajo él.
@@ -2862,7 +2943,7 @@
     $$("#via-croquis button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.via === v)));
     $("#via-mapa").hidden = v !== "mapa";
     $("#via-imagen").hidden = v !== "imagen";
-    if (v === "mapa" && mapa) setTimeout(() => mapa.invalidateSize(), 60);
+    if (v === "mapa" && mapa) setTimeout(() => { mapa.invalidateSize(); previaEnElPredio(); }, 60);
     guardar();
   }
 
@@ -3222,7 +3303,7 @@
       radius: 8, color: "#ffffff", weight: 3, fillColor: "#161616", fillOpacity: 1,
       interactive: false,
     }).addTo(mapa);
-    referencia.bindTooltip("El punto que escribiste", {
+    referencia.bindTooltip(traidasSII ? "Tu predio, según el SII" : "El punto que escribiste", {
       permanent: true, direction: "top", offset: [0, -10], className: "rotulo-referencia",
     });
   }
@@ -4003,6 +4084,22 @@
      pueden traer el punto de una dirección elegida de esa lista. */
   let puntoElegido = null;
 
+  /* El mapa chico del paso «Dónde está cada potrero» también parte en la
+     latitud y la longitud del formulario, con su marca (Carlos, 8-12-2026:
+     «que el mapa por defecto me lleve a la latitud y longitud marcada en el
+     formulario, es importante»). Antes eso pasaba recién al abrir el mapa
+     grande, y el chico mostraba Chillán. Mientras no haya nada dibujado: con
+     potreros, el mapa muestra los potreros. */
+  function previaEnElPredio() {
+    if (!mapa || enPantallaCompleta || viaCroquis !== "mapa" || siembras.length) return;
+    if (!pasos[paso] || !pasos[paso].contains($("#mapa"))) return;
+    mapa.invalidateSize();
+    const escrito = puntoEscrito();
+    if (!escrito) { quitarReferencia(); return; }
+    mapa.setView(escrito, 16);
+    mostrarReferencia(escrito);
+  }
+
   /* La primera vez que se abre el mapa, si ya escribió la comuna del predio
      se parte ahí en vez de en Chillán: era lo más incómodo de todo. */
   let yaCentrado = false, ultimoEscrito = "";
@@ -4019,7 +4116,9 @@
         yaCentrado = true;
         mapa.setView(escrito, 16);
         mostrarReferencia(escrito);
-        ayuda("El mapa quedó en la latitud y la longitud que escribiste. " + instruccionBase(), true);
+        ayuda((traidasSII
+          ? "El mapa quedó en tu predio, según el SII. "
+          : "El mapa quedó en la latitud y la longitud que escribiste. ") + instruccionBase(), true);
       }
       /* La marca vuelve aunque el mapa no se mueva: se pudo haber ido porque
          dibujó un potrero y lo borró, o porque escribió mal el número y lo
@@ -5577,7 +5676,11 @@
     e.preventDefault();
     const v = document.getElementById(b.dataset.ayuda);
     if (!v || v.open) return;
-    if (v.id === "ayuda-coords") prepararSII();
+    if (v.id === "ayuda-coords") {
+      v.querySelector("#sii-intro").textContent = SERVICIO_SII
+        ? "Lo más corto es escribir el rol del predio y tocar «Buscar en el SII»: se llenan solas. Si eso no resultó, se sacan a mano del mapa del Servicio de Impuestos Internos (SII). Los dos datos son obligatorios."
+        : "Del mapa del Servicio de Impuestos Internos (SII), buscando el predio por su rol. Los dos datos son obligatorios.";
+    }
     v.showModal();
     v.scrollTop = 0;
     const tit = v.querySelector("h2");
@@ -5594,12 +5697,20 @@
   });
 
   /* ================= LATITUD Y LONGITUD DESDE EL SII =================
-     Idea de Carlos (7-12-2026): quien no sabe los números los pide acá mismo,
-     en la ventana del «?», con la comuna y el rol. El formulario le pregunta
-     a un servicio aparte (SERVICIO_SII), que le pregunta al mapa del SII y
-     devuelve sólo la latitud y la longitud. Al llegar, se escriben solas en
-     los dos campos. Si no llegan —el SII no contesta, cambió, o el servicio
-     está en pausa— se abren los pasos para sacarlas a mano en el SII.
+     Idea de Carlos (7 y 8-12-2026): la persona escribe el rol del predio,
+     toca «Buscar en el SII» y la latitud y la longitud se llenan solas. El
+     formulario le pregunta a un servicio aparte (SERVICIO_SII), que le
+     pregunta al mapa del SII y devuelve la latitud, la longitud y el nombre
+     que el SII tiene para ese predio.
+
+     Ese nombre es la revisión: si no se parece al nombre o a la dirección
+     que la persona ya escribió, se le pregunta «el predio de este rol es
+     tal, ¿es el tuyo?» antes de llenar nada. Así un rol mal escrito no
+     termina asegurando el campo del vecino.
+
+     El rol es opcional. Si no llega nada —no hay señal, el SII no contesta,
+     el servicio está en pausa— los dos números se escriben a mano; el «?»
+     explica cómo sacarlos del mapa del SII.
 
      `traidasSII` recuerda lo que se trajo, para mostrar bajo los campos de
      dónde salió (el aviso del SII pide citar la fuente). Si la persona cambia
@@ -5608,6 +5719,21 @@
      de que la página llegue a esta línea. Con `let` eso sería un error, que
      guardar() se traga, y el borrador no se guardaría. */
   var traidasSII = null, buscandoSII = false;
+  // Lo que contestó el SII y la persona todavía no confirma.
+  var pendienteSII = null;
+
+  /* Cómo es un rol: dos números, manzana y predio, separados por un guion.
+     Cada uno tiene hasta cinco cifras y no es cero. No tiene dígito
+     verificador: mirándolo sólo se sabe si tiene la forma; si existe lo dice
+     el SII. Los ceros de adelante del aviso de contribuciones («00105-00097»)
+     no cuentan. Se acepta espacio, punto, coma o barra en vez del guion,
+     porque no todos los teclados lo tienen a mano. */
+  function partesRol(texto) {
+    const m = /^\s*0*(\d{1,5})[\s\-–—.\/,]+0*(\d{1,5})\s*$/.exec(String(texto || ""));
+    if (!m) return null;
+    const manzana = parseInt(m[1], 10), predio = parseInt(m[2], 10);
+    return manzana && predio ? { manzana, predio, rol: `${manzana}-${predio}` } : null;
+  }
 
   function pintarFuenteSII() {
     const nota = $("#sii-fuente");
@@ -5616,137 +5742,219 @@
     if (!vale) traidasSII = null;
     nota.hidden = !vale;
     nota.textContent = vale
-      ? `Traídas del SII para el rol ${traidasSII.rol} de ${traidasSII.comuna}. Fuente: www.sii.cl, Cartografía Digital SII Mapas.`
+      ? `Traídas del SII para el rol ${traidasSII.rol} de ${traidasSII.comuna}${traidasSII.predio ? ` (${traidasSII.predio})` : ""}. Fuente: www.sii.cl, Cartografía Digital SII Mapas.`
       : "";
+    // El botón de buscar llama la atención mientras falte alguno de los dos números.
+    $("#rol-buscar").classList.toggle("principal", !$("#pre_lat").value.trim() || !$("#pre_lon").value.trim());
   }
   ["pre_lat", "pre_lon"].forEach((id) => $("#" + id).addEventListener("input", pintarFuenteSII));
 
-  function estadoSII(texto, clase) {
-    const e = $("#sii-estado");
-    e.textContent = texto || "";
+  // Un aviso bajo el rol. Sin texto, lo borra.
+  function estadoRol(texto, clase) {
+    const e = $("#rol-estado");
+    e.textContent = "";
+    e.className = "rol-estado" + (clase ? " " + clase : "");
     e.hidden = !texto;
-    e.className = "sii-estado" + (clase ? " " + clase : "");
-  }
-
-  // Deja la ventana lista cada vez que se abre.
-  function prepararSII() {
-    const con = !!SERVICIO_SII;
-    $("#sii-buscar").hidden = !con;
-    $("#sii-a-mano").open = !con;
-    $("#ayuda-coords-tit").textContent = con
-      ? "¿No sabes la latitud y la longitud?"
-      : "De dónde se sacan la latitud y la longitud";
-    $("#sii-intro").textContent = con
-      ? "Las puedes traer acá mismo del mapa del Servicio de Impuestos Internos (SII), con el rol del predio. Los dos datos son obligatorios."
-      : "Del mapa del Servicio de Impuestos Internos (SII), buscando el predio por su rol. Los dos datos son obligatorios.";
-    const traer = $("#sii-traer"), cerrar = $("#sii-cerrar");
-    traer.classList.add("principal");
-    cerrar.classList.toggle("principal", !con);
-    cerrar.textContent = con ? "Cerrar" : "Entendido";
-    if (!con) return;
-
-    const com = comunaCanonica(), linea = $("#sii-comuna");
-    linea.textContent = "";
-    if (com) {
-      const b = document.createElement("b");
-      b.textContent = MAYUS(com);
-      linea.append("Comuna: ", b);
-    } else {
-      linea.textContent = "Primero elige la región y la comuna del predio, que están más arriba en este paso.";
+    if (texto) {
+      const p = document.createElement("p");
+      p.textContent = texto;
+      e.appendChild(p);
     }
-    traer.disabled = !com || buscandoSII;
-    // El rol ya escrito en el paso manda: se reparte en sus dos partes.
-    const rol = /^\s*0*(\d{1,5})\s*-\s*0*(\d{1,5})\s*$/.exec(V("pre_rol"));
-    if (rol) { $("#sii_manzana").value = rol[1]; $("#sii_predio").value = rol[2]; }
-    quitarMalo($("#sii_manzana")); quitarMalo($("#sii_predio"));
-    if (!buscandoSII) estadoSII("");
+    return e;
   }
 
-  async function traerDelSII() {
-    if (buscandoSII || !SERVICIO_SII) return;
-    const m = $("#sii_manzana"), p = $("#sii_predio");
-    const com = comunaCanonica();
-    const numero = (e) => (/^\d{1,5}$/.test(e.value.trim()) ? parseInt(e.value.trim(), 10) : 0);
-    quitarMalo(m); quitarMalo(p);
-    estadoSII("");
-    const queFalta = (e) => (e.value.trim() ? "Sólo números, sin letras" : "Falta este número");
-    if (!numero(m)) ponerMalo(m, queFalta(m));
-    if (!numero(p)) ponerMalo(p, queFalta(p));
-    if (!com || !numero(m) || !numero(p)) return;
-    const manzana = String(numero(m)), predio = String(numero(p));
+  /* Un aviso que además ofrece qué hacer: volver a intentar y/o abrir la
+     ventana con los pasos para sacar los números a mano. Antes el aviso
+     decía «el «?» explica dónde salen» y había que adivinar cuál «?»
+     (Carlos, 8-12-2026: «esta instrucción no es muy buena»). */
+  function estadoRolConSalida(antes, toque, despues, clase) {
+    const caja = estadoRol(antes, clase);
+    const p = caja.querySelector("p");
+    const aqui = document.createElement("button");
+    aqui.type = "button"; aqui.className = "aqui"; aqui.textContent = toque;
+    aqui.addEventListener("click", () => $(".ayuda-btn").click());
+    p.append(aqui, despues);
+    return caja;
+  }
 
-    const traer = $("#sii-traer"), cerrar = $("#sii-cerrar");
+  /* ¿El nombre del SII es el que la persona escribió? Se comparan las
+     palabras que distinguen a un predio: fuera las de relleno («fundo»,
+     «parcela», «lote»…), las de una o dos letras y el nombre de la comuna,
+     que el SII suele poner al final. Calzan si las de uno están todas en el
+     otro: «FUNDO BARROS BLANCOS» y «BARROS BLANCOS LT A Y B» son el mismo. */
+  const RELLENO_PREDIO = new Set(["FUNDO", "PARCELA", "PARCELAS", "PARCELACION", "HIJUELA", "HIJUELAS",
+    "LOTE", "LOTES", "SITIO", "PREDIO", "RESERVA", "RESTO", "CAMINO", "SECTOR", "RUTA",
+    "LOS", "LAS", "DEL", "UNO", "DOS", "TRES"]);
+  function palabrasPredio(texto, comuna) {
+    const fuera = new Set(sinTilde(comuna).toUpperCase().split(/[^A-Z0-9]+/));
+    return sinTilde(texto).toUpperCase().split(/[^A-Z0-9]+/)
+      .filter((w) => w.length >= 3 && !RELLENO_PREDIO.has(w) && !fuera.has(w));
+  }
+  function seParecen(a, b, comuna) {
+    const A = palabrasPredio(a, comuna), B = palabrasPredio(b, comuna);
+    if (!A.length || !B.length) return false;
+    const dentro = (x, y) => x.every((w) => y.includes(w));
+    return dentro(A, B) || dentro(B, A);
+  }
+
+  // Escribe en el formulario lo que trajo el SII.
+  function aceptarSII(dato) {
+    pendienteSII = null;
+    traidasSII = dato;
+    const la = $("#pre_lat"), lo = $("#pre_lon");
+    la.value = dato.lat; lo.value = dato.lon;
+    [la, lo].forEach((e) => {
+      quitarMalo(e);
+      e.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    pintarFuenteSII();
+    guardar();
+    estadoRol(`Listo: ya quedaron escritas la latitud y la longitud ${dato.predio ? "de " + dato.predio : "del rol " + dato.rol}.`, "bien");
+  }
+
+  // «El predio de este rol es tal. ¿Es el tuyo?»
+  function preguntarSII(dato) {
+    pendienteSII = dato;
+    const caja = estadoRol(" ", "pregunta");
+    const p = caja.querySelector("p");
+    const nombre = document.createElement("b");
+    nombre.textContent = dato.predio;
+    p.textContent = "";
+    p.append(`Según el SII, el predio del rol ${dato.rol} en ${dato.comuna} se llama `, nombre, ". ¿Es el tuyo?");
+    const fila = document.createElement("div");
+    fila.className = "acciones";
+    const si = document.createElement("button");
+    si.type = "button"; si.className = "btn principal"; si.textContent = "Sí, es el mío";
+    si.addEventListener("click", () => aceptarSII(dato));
+    const no = document.createElement("button");
+    no.type = "button"; no.className = "btn"; no.textContent = "No es el mío";
+    no.addEventListener("click", () => {
+      pendienteSII = null;
+      estadoRol("Entonces el rol o la comuna no están bien escritos. Corrígelos y busca de nuevo.");
+      $("#pre_rol").focus();
+    });
+    fila.append(si, no);
+    caja.appendChild(fila);
+    // El foco va a la respuesta: en el teléfono esto además baja el teclado
+    // y deja la pregunta a la vista.
+    try { si.focus(); } catch {}
+  }
+
+  async function buscarRol() {
+    if (buscandoSII || !SERVICIO_SII) return;
+    const campo = $("#pre_rol"), boton = $("#rol-buscar");
+    pendienteSII = null;
+    estadoRol("");
+    delete campo.dataset.letras;
+    quitarMalo(campo);
+    if (!campo.value.trim()) { ponerMalo(campo, "Escribe el rol para buscarlo"); campo.focus(); return; }
+    const pedido = partesRol(campo.value);
+    if (!pedido) { ponerMalo(campo, "Son dos números con un guion, como 123-45"); campo.focus(); return; }
+    campo.value = pedido.rol;
+    const com = comunaCanonica();
+    if (!com) {
+      estadoRol("Primero elige la región y la comuna del predio, que están más arriba.", "mal");
+      ($("#pre_comuna").disabled ? $("#pre_region") : $("#pre_comuna")).focus();
+      return;
+    }
+
     buscandoSII = true;
-    traer.disabled = true;
-    traer.textContent = "Buscando en el SII…";
-    estadoSII("");
+    boton.disabled = true;
+    $("#rol-buscar-txt").textContent = "Buscando…";
     let r = null;
     try {
-      r = await postear({ clave: CLAVE_SII, comuna: com, manzana, predio, sitio: "" }, 25000, SERVICIO_SII);
+      r = await postear({ clave: CLAVE_SII, comuna: com, manzana: String(pedido.manzana), predio: String(pedido.predio), sitio: "" }, 25000, SERVICIO_SII);
     } catch { r = null; }
     buscandoSII = false;
-    traer.disabled = false;
-    traer.textContent = "Traer del SII";
+    boton.disabled = false;
+    $("#rol-buscar-txt").textContent = "Buscar en el SII";
+
+    // Si mientras tanto cambió el rol o la comuna, esta respuesta ya no sirve.
+    const ahora = partesRol(campo.value);
+    if (!ahora || ahora.rol !== pedido.rol || comunaCanonica() !== com) return;
 
     // Sólo se acepta lo que tiene forma de latitud y longitud de Chile.
     const forma = /^-\d{1,2}\.\d{1,8}$/;
     if (r && r.ok && forma.test(String(r.latitud)) && forma.test(String(r.longitud))) {
-      const la = $("#pre_lat"), lo = $("#pre_lon");
-      const lat = String(r.latitud).replace(".", ","), lon = String(r.longitud).replace(".", ",");
-      traidasSII = { lat, lon, rol: `${manzana}-${predio}`, comuna: MAYUS(com) };
-      la.value = lat; lo.value = lon;
-      const rolCampo = $("#pre_rol");
-      const cambiados = [la, lo];
-      if (!rolCampo.value.trim()) { rolCampo.value = `${manzana}-${predio}`; cambiados.push(rolCampo); }
-      cambiados.forEach((e) => {
-        quitarMalo(e);
-        e.dispatchEvent(new Event("input", { bubbles: true }));
-      });
-      pintarFuenteSII();
-      guardar();
-      estadoSII(`Listo: latitud ${lat} y longitud ${lon}. Ya quedaron escritas en el formulario.`, "bien");
-      // Lo que sigue es cerrar: el botón principal pasa a ser ése.
-      traer.classList.remove("principal");
-      cerrar.classList.add("principal");
-      cerrar.textContent = "Listo";
+      const dato = {
+        lat: String(r.latitud).replace(".", ","), lon: String(r.longitud).replace(".", ","),
+        rol: pedido.rol, comuna: MAYUS(com),
+        predio: MAYUS(typeof r.predio === "string" ? r.predio : "").replace(/\s+/g, " ").trim().slice(0, 80),
+      };
+      // Si el SII no trae nombre no hay nada que confirmar; si el nombre es
+      // el que la persona ya escribió, tampoco hace falta preguntar.
+      if (!dato.predio || seParecen(dato.predio, V("pre_nombre"), com) || seParecen(dato.predio, V("pre_dir"), com)) {
+        aceptarSII(dato);
+      } else {
+        preguntarSII(dato);
+      }
       return;
     }
     if (r && r.motivo === "no-encontrado") {
-      estadoSII(`El SII no tiene el rol ${manzana}-${predio} en ${MAYUS(com)}. Revisa los dos números y la comuna.`, "mal");
+      estadoRol(`El SII no tiene el rol ${pedido.rol} en ${MAYUS(com)}. Revisa el rol y la comuna.`, "mal");
       return;
     }
-    // No llegó: quedan los pasos para hacerlo a mano en el mapa del SII.
-    estadoSII("No se pudieron traer en este momento. Las puedes sacar a mano en el mapa del SII, con los pasos de más abajo.", "mal");
-    const pasos = $("#sii-a-mano");
-    pasos.open = true;
-    try { pasos.scrollIntoView({ block: "nearest" }); } catch {}
+    estadoRolConSalida("No se pudo consultar al SII. Intenta de nuevo o ", "revisa aquí", " cómo sacarlas a mano.", "mal");
   }
-  $("#sii-traer").addEventListener("click", traerDelSII);
-  /* La manzana y el predio son sólo números. Las letras no entran: se sacan
-     al escribirlas y el campo lo dice (Carlos, 7-12-2026: «si alguien pone
-     letras dile que son sólo números»). Y si alguien pega el rol entero en
-     el primer campo («00105-00097»), se reparte en los dos. */
-  ["sii_manzana", "sii_predio"].forEach((id) => $("#" + id).addEventListener("input", (ev) => {
+
+  /* Si después de buscar cambia el rol o la comuna, lo traído era de otro
+     predio: se borra (sólo si siguen siendo los números del SII; lo que la
+     persona escribió a mano no se toca) y hay que buscar de nuevo. */
+  function alCambiarRolOComuna() {
+    // `restaurando` se declara más abajo: si algo dispara esto antes, no es
+    // una restauración.
+    let enRestauracion = false;
+    try { enRestauracion = restaurando; } catch {}
+    if (enRestauracion) return;
+    const r = partesRol($("#pre_rol").value), com = MAYUS(comunaCanonica());
+    const otro = (d) => !r || r.rol !== d.rol || com !== d.comuna;
+    if (pendienteSII && otro(pendienteSII)) { pendienteSII = null; estadoRol(""); }
+    if (traidasSII && otro(traidasSII)) {
+      const la = $("#pre_lat"), lo = $("#pre_lon");
+      const sonLasDelSII = la.value.trim() === traidasSII.lat && lo.value.trim() === traidasSII.lon;
+      traidasSII = null;
+      if (sonLasDelSII) {
+        la.value = ""; lo.value = "";
+        [la, lo].forEach((e) => e.dispatchEvent(new Event("input", { bubbles: true })));
+        estadoRol("Cambiaste el rol o la comuna: busca de nuevo para traer la latitud y la longitud.");
+      } else {
+        estadoRol("");
+      }
+      pintarFuenteSII();
+    } else if (!pendienteSII && !traidasSII && !buscandoSII) {
+      estadoRol("");
+    }
+  }
+
+  if (SERVICIO_SII) {
+    $("#rol-buscar").hidden = false;
+    $("#rol-pista").hidden = false;
+    $("#rol-buscar").addEventListener("click", buscarRol);
+  }
+  /* En el rol sólo entran números y el separador. Las letras se sacan al
+     escribirlas y el campo lo dice (Carlos, 7-12-2026: «si alguien pone
+     letras dile que son sólo números»). */
+  $("#pre_rol").addEventListener("input", (ev) => {
     const e = ev.target;
-    const rol = /^\s*0*(\d{1,5})\s*-\s*0*(\d{1,5})\s*$/.exec(e.value);
-    if (rol) {
-      $("#sii_manzana").value = rol[1]; $("#sii_predio").value = rol[2];
-      quitarMalo($("#sii_manzana")); quitarMalo($("#sii_predio"));
-      return;
-    }
-    /* Quien escribe el rol de corrido («105-») sigue en el otro campo. */
-    if (e.id === "sii_manzana" && /^\s*\d+\s*-\s*$/.test(e.value)) {
-      e.value = e.value.replace(/\D/g, ""); quitarMalo(e);
-      $("#sii_predio").focus();
-      return;
-    }
-    const limpio = e.value.replace(/\D/g, "");
-    if (limpio !== e.value) { e.value = limpio; ponerMalo(e, "Sólo números, sin letras"); }
-    else quitarMalo(e);
-  }));
-  ["sii_manzana", "sii_predio"].forEach((id) => $("#" + id).addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { e.preventDefault(); traerDelSII(); }
-  }));
+    const limpio = e.value.replace(/[^\d\s\-–—.\/,]/g, "");
+    /* El aviso de las letras se queda mientras la persona sigue escribiendo
+       (si se fuera con el número siguiente, nadie alcanzaría a leerlo) y se
+       va al salir del campo. Cualquier otro aviso se va al corregir. */
+    if (limpio !== e.value) { e.value = limpio; e.dataset.letras = "1"; ponerMalo(e, "Sólo números y el guion, sin letras"); }
+    else if (!e.dataset.letras) quitarMalo(e);
+    alCambiarRolOComuna();
+  });
+  // Al salir del campo queda escrito como es: «00105-00097» pasa a «105-97».
+  $("#pre_rol").addEventListener("blur", (ev) => {
+    const e = ev.target, r = partesRol(e.value);
+    if (r && e.value !== r.rol) e.value = r.rol;
+    if (e.dataset.letras) { delete e.dataset.letras; quitarMalo(e); }
+  });
+  $("#pre_rol").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && SERVICIO_SII) { e.preventDefault(); buscarRol(); }
+  });
+  ["input", "change"].forEach((ev) => $("#pre_comuna").addEventListener(ev, alCambiarRolOComuna));
+  $("#pre_region").addEventListener("change", alCambiarRolOComuna);
 
   /* ================= TODO EN MAYÚSCULAS =================
      Lo que la persona escribe a mano queda en mayúsculas en el campo mismo,
@@ -5880,7 +6088,7 @@
     if (d.coordsDelMapa) { $("#pre_lat").value = ""; $("#pre_lon").value = ""; }
     const s = d.coordsSII;
     traidasSII = s && typeof s.lat === "string" && typeof s.lon === "string"
-      ? { lat: s.lat, lon: s.lon, rol: String(s.rol || ""), comuna: String(s.comuna || "") } : null;
+      ? { lat: s.lat, lon: s.lon, rol: String(s.rol || ""), comuna: String(s.comuna || ""), predio: String(s.predio || "") } : null;
     pintarFuenteSII();
     llenarComunas((d.campos || {}).pre_region, (d.campos || {}).pre_comuna);
     /* El modo guardado no se restaura: ya no es un ajuste que la persona
@@ -6202,6 +6410,11 @@
       faltan.push("elegir la comuna del predio de las que aparecen al escribir");
       marcar("pre_comuna", "Elige una comuna de la lista");
     }
+    // El rol es opcional, pero si va tiene que tener forma de rol.
+    if (s.contains($("#pre_rol")) && V("pre_rol") && !partesRol(V("pre_rol"))) {
+      faltan.push("el rol del predio: son dos números con un guion, como 123-45. Si no lo sabes, déjalo en blanco");
+      marcar("pre_rol", "Dos números con un guion, como 123-45, o en blanco");
+    }
     if (s.contains($("#pre_lat"))) {
       if (coordenadasMalas()) {
         faltan.push("la latitud y la longitud: son dos números como -36,627664 y -71,841567, las dos con el signo menos");
@@ -6228,16 +6441,28 @@
       if (viaCroquis === "imagen") {
         // La foto subida sirve para todas las propuestas.
         if (!croquisArchivo) faltan.push("la foto del croquis");
-      } else if (lista.length <= 1) {
-        if (!siembras.length) faltan.push("marcar los potreros en el mapa");
       } else {
-        /* Cada propuesta lleva su propio croquis, sólo con sus potreros: la
-           que pasa de UF 10.000 necesita al menos uno de los suyos dibujado. */
-        lista.forEach((p) => {
-          if (p.monto > SIN_CROQUIS_HASTA
-              && !siembras.some((x) => p.indices.includes(x.potrero)))
-            faltan.push(`marcar en el mapa al menos un potrero de la propuesta ${p.n} (${nombresDe(p)})`);
-        });
+        /* Cuando el croquis es obligatorio (sobre UF 10.000) tiene que mostrar
+           TODOS los potreros, no uno solo (Carlos, 8-12-2026: «debería
+           dibujar todos los potreros»). Antes bastaba con uno y el croquis
+           salía incompleto. Se dice por su nombre cuáles faltan. */
+        const comoSeLlamaElPotrero = (i) => nombrePropio(i) || `el potrero ${i + 1}`;
+        const sinDibujar = (indices) => indices.filter((i) => !marcado(i));
+        const enLista = (f) => f.map(comoSeLlamaElPotrero).join(", ");
+        if (lista.length <= 1) {
+          const todos = lista.length === 1 ? lista[0].indices : $$(".potrero").map((_, i) => i);
+          const f = sinDibujar(todos);
+          if (f.length === todos.length) faltan.push("marcar los potreros en el mapa");
+          else if (f.length) faltan.push(`marcar en el mapa ${f.length === 1 ? "el potrero que falta" : "los potreros que faltan"}: ${enLista(f)}`);
+        } else {
+          /* Cada propuesta lleva su propio croquis, sólo con sus potreros:
+             la que pasa de UF 10.000 necesita todos los suyos dibujados. */
+          lista.forEach((p) => {
+            if (p.monto <= SIN_CROQUIS_HASTA) return;
+            const f = sinDibujar(p.indices);
+            if (f.length) faltan.push(`marcar en el mapa todos los potreros de la propuesta ${p.n}: ${f.length === 1 ? "falta" : "faltan"} ${enLista(f)}`);
+          });
+        }
       }
     }
     if (s.contains($("#grupo-estanque")) && !estanque)
@@ -6252,6 +6477,8 @@
   function irAPaso(n) {
     paso = Math.max(0, Math.min(pasos.length - 1, n));
     pintarPasos();
+    // Al llegar al paso del mapa, el mapa chico ya está en el predio.
+    setTimeout(previaEnElPredio, 60);
     guardar();
     window.scrollTo({ top: 0, behavior: "auto" });
   }
@@ -6447,7 +6674,7 @@
   mostrarUF();
   pintarPasos();
   // Leaflet se carga con defer, así que el mapa se arma cuando la página terminó.
-  const arrancar = () => { iniciarMapa(); repintarGuardadas(); };
+  const arrancar = () => { iniciarMapa(); repintarGuardadas(); previaEnElPredio(); };
   if (document.readyState === "complete") arrancar();
   else window.addEventListener("load", arrancar);
 })();
