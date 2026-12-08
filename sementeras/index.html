@@ -1823,11 +1823,14 @@
        dos botones de término pegados, y el de al lado borra la solicitud. Se
        bajó hasta el final, en letra chica, y sigue preguntando antes de
        borrar nada. Empezar otra después de enviar se ofrece en la pantalla
-       del final, que es cuando corresponde. -->
+       del final, que es cuando corresponde.
+       8-12-2026: sólo salía en el último paso y con el nombre «Empezar una
+       solicitud nueva», y quien quería limpiar el formulario no lo encontraba.
+       Ahora va al pie de todos los pasos y dice lo que hace. -->
   <section class="seccion" id="seccion-extra">
-    <button type="button" class="btn sutil" id="btn-nueva">Empezar una solicitud nueva</button>
-    <p class="nota">Cada predio lleva su propia solicitud. Esto borra lo que hay
-      escrito ahora; lo que ya enviaste no se toca.</p>
+    <button type="button" class="btn sutil" id="btn-nueva">Borrar todo y empezar de nuevo</button>
+    <p class="nota">Pregunta antes de borrar. Lo que ya enviaste no se toca.
+      Cada predio lleva su propia solicitud.</p>
   </section>
 
   <!-- Esto vivía arriba y empujaba los pasos fuera de la primera pantalla.
@@ -1890,7 +1893,7 @@
 
 <dialog id="dlg-nueva" aria-labelledby="dlg-nueva-tit">
   <div class="dlg">
-    <h2 id="dlg-nueva-tit">Empezar una solicitud nueva</h2>
+    <h2 id="dlg-nueva-tit">Borrar y empezar de nuevo</h2>
     <p id="dlg-nueva-aviso"></p>
     <div class="elegir">
       <button type="button" class="opcion" id="nueva-mismo">
@@ -6314,8 +6317,9 @@
   function pintarPasos() {
     pasos.forEach((s, i) => { s.hidden = i !== paso; });
     const ultimo = paso === pasos.length - 1;
+    // «Borrar todo y empezar de nuevo» va al pie de todos los pasos.
     const extra = $("#seccion-extra");
-    if (extra) extra.hidden = !ultimo;
+    if (extra) extra.hidden = false;
     const n = pasos.length;
     maxPaso = Math.max(maxPaso, paso);
     $("#paso-titulo").textContent = pasos[paso].dataset.titulo || "";
