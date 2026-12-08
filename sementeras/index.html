@@ -5042,8 +5042,13 @@
 
       <div class="seccion-legal">
         <h2>Deducible</h2>
-        <p class="legal">10% de la pérdida con un mínimo de UF 50.-</p>
-        <p class="legal">25% de la pérdida con un mínimo de UF 200.- en comunas de mayor riesgo (ver listado)</p>
+        <!-- Tres líneas de un renglón cada una: la hoja 1 con seis potreros
+             tiene menos de 2 mm de holgura, y esta columna no puede quedar
+             más alta que la de Coberturas (8-12-2026). El mínimo de UF 250
+             está en los Términos y Condiciones de HDI, punto 1.1. -->
+        <p class="legal">10% de la pérdida, mínimo UF 50.-</p>
+        <p class="legal">25% de la pérdida, mínimo UF 200.- en comunas de mayor riesgo (ver listado)</p>
+        <p class="legal">25% de la pérdida, mínimo UF 250.- en Collipulli, Ercilla, Galvarino y Mulchén</p>
         ${g ? `<p class="legal">Según la comuna declarada corresponde: ${esc(TASAS[g].ded)}.</p>` : ""}
       </div>
       </div>
