@@ -1504,6 +1504,8 @@ body > .hoja .potrero { padding: 18px; border: 0; border-radius: 24px; backgroun
 body > .hoja .potrero .fila-cab b { font-size: 1.125rem; letter-spacing: -0.02em; }
 body > .hoja .potrero .campos.tres { gap: 14px 10px; margin-top: 0; }
 body > .hoja .potrero .celda > span { font-size: 0.9375rem !important; }
+/* Teléfono angosto: hectáreas, rinde y precio en una sola línea, para que las tres casillas queden parejas */
+@media (max-width: 389px) { body > .hoja .potrero .celda:not(.media) > span { font-size: 0.8125rem !important; } }
 body > .hoja .potrero input { padding: 0 12px; background: #fff; }
 body > .hoja .potrero .monto { border-top: 1px solid var(--borde); font-size: 1rem; }
 body > .hoja .total { margin-top: 24px; border: 0; border-radius: 28px; background: var(--azul); color: #fff; display: flex; flex-direction: column; padding: 8px 4px; }
